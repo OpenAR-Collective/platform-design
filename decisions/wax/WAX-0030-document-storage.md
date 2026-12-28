@@ -2,9 +2,9 @@
 id: WAX-0030
 title: "Document Storage"
 status: Accepted
-version: 1.0
+version: 2.0
 area: wax
-date: 2026-08-30
+date: 2026-12-27
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -13,7 +13,7 @@ license: CC-BY-4.0
 
 ## Decision
 
-Wax will store documents by separating the document aggregate from the document bytes. The document aggregate, metadata, content hash, references, lifecycle events, retention class, and an optional encryption key reference, lives in the core database and is hash-chained like any other aggregate. The bytes live behind a pluggable storage provider that may be a filesystem or network path, a cloud object store, or an external document repository the agency already operates. A document is referenced by aggregates through a typed, labeled, many-to-many relationship. The document is immutable once stored; it is never edited, only superseded or destroyed.
+Wax will store documents by separating the document aggregate from the document bytes. The document aggregate, metadata, content hash, references, lifecycle events, retention class, and an optional encryption key reference, lives in the core database and is hash-chained like any other aggregate. The bytes live behind a pluggable storage provider that may be a filesystem or network path, a cloud object store, or an external document repository the agency already operates. A document is referenced by aggregates through a typed, labeled, many-to-many relationship. The document is immutable once stored; it is never edited, only superseded or destroyed. Viewing or fetching a document will take read access to every aggregate that references it, through a read permission that each module declares. Reading a document that no aggregate references, or the duplicate-document audit, will take a reserved permission.
 
 ## The Cut: Aggregate Apart From Bytes
 
@@ -39,21 +39,25 @@ A document is linked to the aggregates that use it through a many-to-many bridge
 
 Documents diverge from core.event on destruction. Crypto-shredding alone does not satisfy a document retention obligation, because the encrypted bytes still occupy disk. Document destruction therefore deletes the bytes to reclaim the space and records a destruction event, leaving a tamper-evident tombstone: the document existed, here was its content hash, here is what it was attached to, and here is when and under what policy it was destroyed. Where optional encryption is in use, key destruction remains as defense in depth and as the instant-unreadable step when a consumer is erased, but byte deletion is what reclaims the disk. Retention classes and legal holds govern eligibility, and a hold overrides a class. The scheduled destruction sweep is a recurring Job Scheduler job that finds eligible documents and destroys them.
 
+A document that is detached from a record while a legal hold on the record stands stays protected until the hold is released, so detaching is no way around a hold. Releasing a hold returns its documents to their ordinary retention, and one whose period has already passed can be destroyed at the next sweep.
+
 ## Shared Documents and Most-Restrictive Retention
 
 Because a document may be referenced by many aggregates, its destruction eligibility is computed across the whole reference set rather than from a single timer. A validation document shared by a set of debts cannot be destroyed when one debt's retention lapses if the others still require it, and a legal hold on any one referencing aggregate freezes the document for all of them. A shared document is destroyable only when no remaining reference requires it and no hold touches it anywhere, the document analog of most-restrictive-wins. The Job Scheduler sweep evaluates that condition before deleting any bytes.
 
 ## Optional Encryption and the Intake Pipeline
 
-Document encryption is optional, not mandatory, because an agency may want its documents readable on disk for direct browsing or for its own external tooling. When encryption is enabled, HiveAR holds the keys, and intake becomes an asynchronous step: a document arrives, is queued, is encrypted into the store, and has its metadata updated, so encrypting a large recording never blocks an upload. That intake queue is the first instance of a document processing pipeline running on the platform's standard SKIP LOCKED claim model; later processing steps such as optical character recognition, transcription, and virus scanning extend the same rail. The MVP has no pipeline because it performs no processing; it points at readable documents and does nothing to the bytes.
+Document encryption is optional, not mandatory, except for an imported file, which is always encrypted because it holds the data of many people. It is otherwise optional because an agency may want its documents readable on disk for direct browsing or for its own external tooling. When encryption is enabled, HiveAR holds the keys, and intake becomes an asynchronous step: a document arrives, is queued, is encrypted into the store, and has its metadata updated, so encrypting a large recording never blocks an upload. A document about one subject is encrypted under that subject's key. A document that covers many subjects, such as an imported file, is encrypted under a key of its own, so erasing one subject does not make it unreadable and does not remove the subject from it: that subject's data leaves such a document only when the document is destroyed. Users hold no keys. The platform opens a document for any user whom the access rules below admit. That intake queue is the first instance of a document processing pipeline running on the platform's standard SKIP LOCKED claim model; later processing steps such as optical character recognition, transcription, and virus scanning extend the same rail. The MVP has no pipeline because it performs no processing; it points at readable documents and does nothing to the bytes.
 
 ## Access Control Is the Application's, Disk Security Is the Agency's
 
-The application enforces who may view or fetch a document through HiveAR role-based access control, resolved across every aggregate that references the document, and serves the bytes without exposing a durable public URL. Securing the byte store at the filesystem or object-store layer is the agency's responsibility and prerogative; an agency that wants its documents browsable on disk by its own IT staff is free to arrange that. HiveAR governs access through the application and does not govern the agency's filesystem.
+The application enforces who may view or fetch a document through the role-based access control of [Wax Design Decision 18](WAX-0018-access-control.md), and serves the bytes without exposing a durable public URL. Wax's document gate resolves access across every aggregate that references the document: a caller needs read access to each of them, through a read permission that each module declares. [Wax Design Decision 29](WAX-0029-tasking.md) makes a task attachment a reference, so a task counts among those aggregates. Access is most-restrictive-wins, as destruction eligibility is: adding a reference to a document that already has one never widens who may read it. A document that no aggregate references is read only by a holder of the reserved permission that [Wax Design Decision 18](WAX-0018-access-control.md) defines for what no declared permission covers. Besides read access to the referencing aggregates, fetching a document's content takes the permission core.document_content.read, which the read-only role does not hold.
+
+Securing the byte store at the filesystem or object-store layer is the agency's responsibility and prerogative; an agency that wants its documents browsable on disk by its own IT staff is free to arrange that. HiveAR governs access through the application and does not govern the agency's filesystem.
 
 ## Duplicate Detection, Not Deduplication
 
-The platform does not deduplicate document bytes in storage, because per-subject encryption means identical plaintext encrypts to different ciphertext, so storage-level deduplication would buy little and complicate erasure. Because the content hash of every document is already recorded, a duplicate-document audit report is provided in v2 that surfaces documents sharing a content hash. Agencies find and manage their own duplicates; the platform never silently collapses them.
+The platform does not deduplicate document bytes in storage, because per-subject encryption means identical plaintext encrypts to different ciphertext, so storage-level deduplication would buy little and complicate erasure. Because the content hash of every document is already recorded, a duplicate-document audit report is provided in v2 that surfaces documents sharing a content hash. Agencies find and manage their own duplicates; the platform never silently collapses them. Reading the report takes the same reserved permission as a document that no aggregate references.
 
 ## Interoperation With Document Management Systems
 
@@ -61,9 +65,9 @@ Rich document-management capability, optical character recognition, full-text an
 
 ## Implementation Phasing
 
-**Wax v2 (core):** The document aggregate and lifecycle events, filesystem-or-path and cloud object byte stores, HiveAR-managed and external-reference custody, typed many-to-many references, content-hash integrity, retention classes and legal holds, destruction by byte deletion with a tombstone, the cross-reference most-restrictive destruction rule, application-layer access control, and the duplicate-document audit report.
+**Wax v2 (core):** The document aggregate and lifecycle events, filesystem-or-path and cloud object byte stores, HiveAR-managed and external-reference custody, typed many-to-many references, content-hash integrity, retention classes and legal holds, destruction by byte deletion with a tombstone, the cross-reference most-restrictive destruction rule, application-layer access control, the duplicate-document audit report, and the encryption of imported files.
 
-**Wax v2 enhancement or v3:** Optional document encryption with HiveAR key custody and the asynchronous intake processing pipeline. The timing is low-stakes because the capability is additive.
+**Wax v2 enhancement or v3:** Optional encryption of other documents with HiveAR key custody and the asynchronous intake processing pipeline. The timing is low-stakes because the capability is additive.
 
 **Wax v3+:** Database-blob storage as a discouraged option, and the rich document-management capabilities, delivered through interoperation with a mature open-source document repository rather than built in HiveAR. The selection of a repository to integrate with, and the depth of that integration, is the v3+ decision.
 
@@ -74,6 +78,8 @@ Rich document-management capability, optical character recognition, full-text an
 Documents are aggregates, and bytes are not. The aggregate, its references, and its hash live in the core database and flow through command handlers into core.event. The bytes live behind the storage provider interface, and no code path may assume a particular byte store.
 
 References are typed and many-to-many. A document is attached to an aggregate through the reference bridge with a type and label, never by embedding the document in the aggregate. The same document may be referenced by many aggregates at once.
+
+A reference also governs who reads a document. A module declares a read permission for its aggregates, and viewing or fetching a document takes that permission for every aggregate that references it, so attaching a document to a record places it under that record's read access too.
 
 Destruction deletes bytes and keeps the tombstone. Reclaiming disk space is the point of document destruction, so destruction removes the bytes while preserving the document's event history and content hash. A shared document is destroyed only when no reference requires it and no hold applies.
 

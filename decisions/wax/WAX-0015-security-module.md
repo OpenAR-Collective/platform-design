@@ -2,9 +2,9 @@
 id: WAX-0015
 title: "Security Module"
 status: Accepted
-version: 1.1
+version: 1.2
 area: wax
-date: 2026-10-11
+date: 2026-12-27
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -31,11 +31,13 @@ All of the following operations are implemented exclusively inside the WSM. No c
 >
 > **PII field decryption**: accepts ciphertext and a subject identifier, returns plaintext or a typed inaccessible indicator if the subject's key has been destroyed.
 >
-> **Key generation**: generates per-subject encryption keys on first encounter with a new subject identifier. Keys are generated inside the WSM and stored in the WSM's key store. They never leave the WSM in plaintext.
+> **Reporting sessions**: on a reader's request, checks that the reader holds the permission to open a reporting session, which the read-only role does not hold, records the opening as an event, and issues a one-time token. The reader's database session redeems the token, the redemption is recorded as an event too, and the session receives a short-lived key that the read layer's decryption function uses, as described in [Wax Design Decision 16](WAX-0016-data-access-architecture-read-layer-and-direct-query-interface.md). The session's key is kept where only the schema owner can read it and ends with the database session, and the organization's reader master key is sealed under it, by a seal that also binds the organization the session was opened for, in a table kept out of the write-ahead log, base backups, and replicas. Each organization has a reader master key of its own. A reporting session that opens personal data lasts 15 minutes by default and one hour at most, and destroying a subject's key still erases the subject's data for every session. Because a reporting session is the one mechanism that ties a reader to an organization, the module also opens reporting sessions of a second kind, which last longer and open no personal data, for readers that read only what is not personal.
+>
+> **Key generation**: generates per-subject encryption keys on first encounter with a new subject identifier. Keys are generated inside the WSM and stored in the WSM's key store, encrypted by the master key that [Wax Design Decision 14](WAX-0014-encryption-and-data-protection.md) keeps in a key service. They never leave the WSM in plaintext.
 >
 > **Key lifecycle management**: assigns retention dates to subject keys, executes scheduled key destruction per the retention workflow, and records every lifecycle event to the key audit log.
 >
-> **Key destruction**: destroys a subject's encryption key on schedule or via the break-glass process. Records the destruction to the tamper-evident key audit log with a timestamp and the authorizing path.
+> **Key destruction**: destroys a subject's encryption key on schedule or via the break-glass process. Records the destruction to the tamper-evident key audit log with a timestamp and the authorizing path. Refuses, on either path, a key that a legal hold covers. A domain layer can say that several subjects are one, as HiveAR does for the linked records of a person, and the keys of all of them are then destroyed together or not at all.
 >
 > **Event hash computation**: computes the SHA-256 hash of an event payload and prior_event_hash before the event is committed. Returns the hash values for storage in core.event. Application code cannot write an event that bypasses this computation.
 >
@@ -43,7 +45,7 @@ All of the following operations are implemented exclusively inside the WSM. No c
 >
 > **Checkpoint verification**: walks the checkpoint sequence, recomputes hashes, and verifies TSA tokens against the cached public certificate. Returns a structured verification report.
 >
-> **Break-glass authorization**: enforces the two-person authorization requirement for privileged chain operations. Collects the request, stores it pending approval, verifies the approving administrator's credential, and executes the authorized operation only after both conditions are satisfied.
+> **Break-glass authorization**: enforces the two-person authorization requirement for privileged chain operations, and the 24-hour wait that stands in for the second person in an agency of one, as [Wax Design Decision 13](WAX-0013-event-chain-integrity-and-tamper-evidence.md) provides. Collects the request, stores it pending approval, verifies the approving administrator's credential, and executes the authorized operation only after both conditions are satisfied.
 >
 > **Break record creation**: generates and stores the signed break record with RFC 3161 anchoring after a break-glass operation executes.
 >
@@ -59,7 +61,7 @@ When a key has been destroyed (as part of retention-triggered erasure), the WSM'
 
 ## The Interface Boundary as a Secondary Integrity Mechanism
 
-Because all cryptographic operations pass through the WSM, the WSM can enforce invariants that application code cannot circumvent through the normal interface. An event cannot be written to core.event without the WSM computing its hash. A key cannot be destroyed without the WSM recording the destruction. A break-glass operation cannot execute without two-person authorization passing through the WSM's enforcement logic.
+Because all cryptographic operations pass through the WSM, the WSM can enforce invariants that application code cannot circumvent through the normal interface. An event cannot be written to core.event without the WSM computing its hash. A key cannot be destroyed without the WSM recording the destruction. A break-glass operation cannot execute without the authorization that Wax Design Decision 13 requires passing through the WSM's enforcement logic.
 
 If an agency modifies application code in a way that attempts to write directly to tables the WSM owns, bypassing the interface, the WSM's internal hash chains detect the discrepancy at the next verification run. The bypass does not succeed silently. The architectural boundary between the WSM and the application is itself a detection mechanism.
 
