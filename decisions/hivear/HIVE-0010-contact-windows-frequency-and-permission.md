@@ -2,9 +2,9 @@
 id: HIVE-0010
 title: "Contact Windows, Frequency, and Permission"
 status: Proposed
-version: 0.1
+version: 0.2
 area: hivear
-date: 2026-11-12
+date: 2026-12-27
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -57,7 +57,7 @@ The third check answers a different question from the other two: not when or how
 >
 > **How long it lasts**: a permission can be time-boxed with a start and an end, and it can be revoked, as when a party withdraws consent or lifts a refusal. A revocation is recorded with its evidence in the same way, and every grant, refusal, change, and revocation is an event under [Wax Design Decision 1](../wax/WAX-0001-enriched-event-sourcing.md), so that the permission in force at any past moment can be shown.
 >
-> **Which debts it reaches**: a grant reaches only the debts it was given for. An inherited grant reaches the debts of the client whose agreement holds it, and a grant obtained directly reaches the debts the party gave it about, unless the party gave it more widely. A refusal reaches every debt of the party at the agency, unless the party limited it. Narrow grants and wide refusals are the cautious defaults, and a Compliance Pack can set a different reach where its jurisdiction's law does.
+> **Which debts it reaches**: a grant reaches only the debt it was given for. An inherited grant reaches the debt whose agreement with the client holds it and no other debt of that client, and when a party gives consent about several debts, a grant is recorded for each. A refusal reaches every debt of the party at the agency, unless the party limited it. This holds for a person with several linked records under [HiveAR Design Decision 2](HIVE-0002-entity-matching-golden-record-and-locale-aware-identity-resolution.md) as well: a refusal recorded on any of them follows the person, and a grant stays with its debt. Narrow grants and wide refusals are the cautious defaults. A Compliance Pack can narrow the reach of a grant further where its jurisdiction's law does, and it never widens one.
 >
 > **What a Compliance Pack says**: for every outbound channel, whether its jurisdiction requires permission before the channel is used, and how permission for that channel is obtained, revoked, tracked, and inherited, such as which sources count, what evidence each needs, how a revocation may be given and how soon it takes effect, and whether a grant inherited from a client's agreement counts. A setting can differ by how the contact is made and by the kind of contact point, as a window rule can, and it can say how long a grant stays good before it must be renewed or checked, such as against a register of reassigned telephone numbers. A Compliance Pack that configures this mechanism states its setting for every outbound channel, and the platform shows a pack that leaves a channel out as incomplete.
 >
@@ -65,9 +65,13 @@ The third check answers a different question from the other two: not when or how
 
 The permission check passes when no refusal on record blocks the contact and, where any governing pack or the agency's own rules require permission for the channel, a grant on record permits it. The agency's own rules can only narrow here too: an agency can require permission for a channel that its packs do not, or record a refusal that a client's contract calls for, but it cannot waive a requirement that a pack states. A rule that turns on the party's consent, such as a window's exception or a counter's exclusion, is satisfied only by a grant on record.
 
+## Who May Be Contacted
+
+The check does not refuse a contact because the party is not responsible for the debt. Agencies contact people other than the debtor for many reasons, such as asking for the debtor's correct contact information, which is part of skip tracing, and a caller can ask for it without saying why the agency is calling. Whether such a call discloses a debt to a third party depends on the jurisdiction and on what is said (needs verification). Any role on the debt under [HiveAR Design Decision 1](HIVE-0001-entity-data-model-person-business-and-entity-relationships.md) is therefore enough for the check to consider the contact, and the windows, limits, and permissions that apply to that role still decide it. What may be said to such a person and how often the person may be contacted are rules of a jurisdiction. They belong in its Compliance Pack, which can tell the roles apart, and they need verification by someone with compliance standing.
+
 ## Which Rules Apply
 
-The rules that apply to a contact are those of every Compliance Pack that governs the debt, such as the federal pack and the pack for the state in which the debtor lives, together with the agency's own rules. A rule names the debts it governs by their standardized properties under [HiveAR Design Decision 9](HIVE-0009-debt-type-structure-extension.md), such as the regulatory nature flag that each debt carries, consumer or commercial, so a rule written for consumer debt never reaches a debt flagged commercial. A contact is permitted only when all of them permit it, so the strictest window and the lowest limit govern, and no pack has to know about another. Which packs govern a debt, and how a federal pack and a state pack combine when they define the same thing differently, remain open questions, but windows and limits need no further choice under this rule.
+The rules that apply to a contact are those of every Compliance Pack that governs the debt, such as the federal pack and the pack for the state in which the debtor lives, together with the agency's own rules. A rule names the debts it governs by their standardized properties under [HiveAR Design Decision 9](HIVE-0009-debt-type-structure-extension.md), such as the regulatory nature flag that each debt carries, consumer or commercial, so a rule written for consumer debt never reaches a debt flagged commercial. A contact is permitted only when all of them permit it, so the strictest window and the lowest limit govern, and no pack has to know about another. A contact is refused while the pack for any level above a jurisdiction that governs the debt is missing, as when a state's pack is installed without the federal one, because the coverage check of [Wax Design Decision 8](../wax/WAX-0008-extensibility-construct-nomenclature.md) does not count the state as covered then, and a check that knew only the state's rules could permit what the federal rules do not. Which packs govern a debt, and how a federal pack and a state pack combine when they define the same thing differently, remain open questions, but windows and limits need no further choice under this rule.
 
 An agency can add its own rules in the same shapes, for a client's contract or for its own policy, and they can only narrow what is permitted. A Compliance Pack's values are the agency's to edit once installed, as Wax Design Decision 11 describes, so the platform will show wherever an agency's value is looser than the value its pack published, and every change to a value is versioned under [Wax Design Decision 21](../wax/WAX-0021-configuration-management-and-environment-lifecycle.md).
 
@@ -81,7 +85,7 @@ Every path that makes an outbound contact runs the check first: a collector's sc
 
 ## Overrides
 
-Whether a blocked contact can be overridden in the moment is an agency setting, and the core default is that it cannot. In an agency that allows overrides, settings at the user and group level, granted through the access control of [Wax Design Decision 18](../wax/WAX-0018-access-control.md), define which users may perform them, and such a user can make a contact that the check blocked, whether the block came from a window, a limit, or a permission. A rule cannot foresee every instruction a party gives, such as no calls on Saturdays except about a failed payment, and an override leaves such a case to a person's judgment. Each override covers one contact, is made by a person and never by an automated path such as a dialer campaign, and is recorded with the contact together with who made it, when, why, and the block it overrode, so that every override can be reviewed. An override reaches only the checks of this decision and never a hold that another decision places on a debt, such as the hold of [HiveAR Design Decision 13](HIVE-0013-compliance-coverage-for-collections.md) on a debt whose jurisdiction is not covered or the hold of HiveAR Design Decision 11 on a debt for which the organization lacks a required authorization.
+Whether a blocked contact can be overridden in the moment is an agency setting, and the core default is that it cannot. In an agency that allows overrides, settings at the user and group level, granted through the access control of [Wax Design Decision 18](../wax/WAX-0018-access-control.md), define which users may perform them, and such a user can make a contact that the check blocked, whether the block came from a window, a limit, or a permission. A rule cannot foresee every instruction a party gives, such as no calls on Saturdays except about a failed payment, and an override leaves such a case to a person's judgment. Each override covers one contact, is made by a person and never by an automated path such as a dialer campaign, and is recorded with the contact together with who made it, when, why, and the block it overrode, so that every override can be reviewed. An override does not reach the refusal of a contact while a pack is missing, because nobody can say then which rule is being overridden. It reaches only the checks of this decision and never a hold that another decision places on a debt, such as the hold of [HiveAR Design Decision 13](HIVE-0013-compliance-coverage-for-collections.md) on a debt whose jurisdiction is not covered or the hold of HiveAR Design Decision 11 on a debt for which the organization lacks a required authorization.
 
 ## Scope and What Branches Off
 
@@ -89,7 +93,7 @@ This decision defines the mechanisms and states no jurisdiction's values. The re
 
 ## Implementation Phasing
 
-**HiveAR v1 (MVP):** The window check, the frequency counter with quiet periods and exclusions, and the permission check, for calls, text messages, and email, with the evidence recorded with each contact and the next permitted moment returned. Grants and refusals by channel and by contact point or kind, with their own windows, start and end dates, revocation, and evidence, whether obtained directly or inherited from the client's agreement when the debt is placed. Each governing pack's permission setting for each channel, with the cautious default where a pack leaves one out. The agency's override setting, off by default, the user and group settings that say who may override, and every override recorded. The collector's screens and the work queues use the check. The United States values come from the federal Compliance Pack.
+**HiveAR v1 (MVP):** The window check, the frequency counter with quiet periods and exclusions, and the permission check, for calls, text messages, and email, with the evidence recorded with each contact and the next permitted moment returned. Grants and refusals by channel and by contact point or kind, with their own windows, start and end dates, revocation, and evidence, whether obtained directly or inherited from the client's agreement when the debt is placed, each grant for one debt. The refusal of a contact while a pack above a governing jurisdiction is missing. Each governing pack's permission setting for each channel, with the cautious default where a pack leaves one out. The agency's override setting, off by default, the user and group settings that say who may override, and every override recorded. The collector's screens and the work queues use the check. The United States values come from the federal Compliance Pack.
 
 **HiveAR v2:** The dialer, texting, and email integrations call the check as the communications module arrives. Visits, exceptions backed by recorded consent, the warning where an agency's value is looser than its pack's, the display of a pack that leaves a channel out, and the pack rules for how permission is obtained, revoked, tracked, and inherited beyond each channel's setting.
 
@@ -106,6 +110,10 @@ Every outbound contact path calls the check, vendor integrations included, and n
 A rule never works out a party's zone on its own. It asks the Locale Module for the candidate zones and applies the choice its Compliance Pack makes.
 
 A Compliance Pack that configures this mechanism states its permission setting for every outbound channel.
+
+A grant names the one debt it was given for, and no code carries it to another debt, whether of the same client or of a linked record.
+
+No code refuses a contact only because the party is not responsible for the debt.
 
 A permission records its source and its evidence, and a revocation is recorded the same way, so that no permission's history is lost.
 

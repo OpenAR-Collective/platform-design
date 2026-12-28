@@ -2,9 +2,9 @@
 id: HIVE-0001
 title: "Entity Data Model, Person, Business, and Entity Relationships"
 status: Accepted
-version: 2.1
+version: 2.2
 area: hivear
-date: 2026-11-13
+date: 2026-12-27
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -93,11 +93,21 @@ A second bridge table governs relationships between entity records and debt reco
 >
 > **is_primary**: boolean, whether this is the primary responsible party when multiple responsible parties exist.
 >
+> **end_date and end_reason_code_fk**: the first day on which the entity no longer holds the role, and the reason code for its end. Both are empty while the role is held.
+>
 > **created_at, updated_at, created_by_user_fk, updated_by_user_fk**: standard audit fields.
 
 Multiple relationship records between the same entity and the same debt are valid when the entity occupies multiple roles. A person who is both the responsible party and the patient on their own medical bill has two entity-to-debt relationship records for that debt. The is_responsible_party flag on each record determines whether each role contributes to entity aggregate balance calculations. The responsible-party role does. The patient role does not. No double-counting occurs because aggregates are computed by summing across debts where is_responsible_party is true, not across relationship records.
 
 When an agent works a person, they see all debts where that person has any entity-to-debt relationship, labeled by role. John is shown as Primary RP on Debt A, Co-Maker on Debt B, and Patient on Debt C (the last of which carries no liability). The agent works John with full visibility of all associations without needing to navigate through separate screens.
+
+### Releasing a Person from a Debt
+
+A person who was responsible for a debt can be released from it, as an agency may do because of a dispute, a bankruptcy, or a death, or when a client releases a co-signer. The role is ended, never deleted: its record stays on the debt with the date on which it ended and a reason code from the [Wax Design Decision 20](../wax/WAX-0020-reason-code-registry.md) registry, and the release is an event. The agency can then show who was responsible for the debt, from when, until when, and why that changed. From the end date on, the released role no longer counts toward the person's totals, no undirected payment of the person reaches the debt through it, and nothing treats the person as responsible for the debt. A request the person made not to be contacted stays in force.
+
+A release applies to the person and not to one record of the person. When several records are linked under [HiveAR Design Decision 2](HIVE-0002-entity-matching-golden-record-and-locale-aware-identity-resolution.md), they are one person, so the role ends for all of them.
+
+The last responsible person on a debt can be released too, since the only debtor may die or go through a bankruptcy. The debt then has nobody responsible for it, so it goes to a review queue and is held from collection until a person decides what becomes of it, such as closing it or adding another responsible party. What the law requires of a debt after a death or a bankruptcy is a rule of a jurisdiction and belongs in its Compliance Pack.
 
 ## Entity Aggregate Fields
 
@@ -135,7 +145,7 @@ Aggregate fields are calculated when they are read, not maintained by workflows.
 
 ## Implementation Phasing
 
-**HiveAR v1 (MVP):** Core implementation. ar.entity as the universal parent table. Person and Business subtypes with basic fields. Entity-to-debt relationships with role types (debtor, co-signer, guarantor, authorized contact). is_responsible_party flag on relationships. Entity aggregate fields (total balance, debt count) calculated when read. Entity-to-entity relationship table exists in the schema but can remain empty until v2 surfaces it in the UI.
+**HiveAR v1 (MVP):** Core implementation. ar.entity as the universal parent table. Person and Business subtypes with basic fields. Entity-to-debt relationships with role types (debtor, co-signer, guarantor, authorized contact). is_responsible_party flag on relationships. The end of a role with its date and reason, and the review of a debt that no responsible party is left on. Entity aggregate fields (total balance, debt count) calculated when read. Entity-to-entity relationship table exists in the schema but can remain empty until v2 surfaces it in the UI.
 
 **HiveAR v2:** Entity-to-entity relationships with UI. Business entity hierarchy support. Entity search and filtering. Materialized aggregate fields, if the open question on materialized calculations decides for them.
 
@@ -148,6 +158,8 @@ Aggregate fields are calculated when they are read, not maintained by workflows.
 Wax defines the entity scaffold only. Locale Module authors contribute name, address, and identity satellite tables. No module other than a Locale Module may contribute to the entity name or identity schema.
 
 The is_responsible_party flag on entity-to-debt relationships is the single source of truth for whether a relationship feeds entity aggregate balance calculations, and for which debts a payer's undirected money may reach under HiveAR Design Decision 7. Module authors who contribute new role types must declare whether the role is a responsible-party role in the role type registry.
+
+A role on a debt is ended with a date and a reason and is never deleted. Code that asks who is responsible for a debt reads the roles held on the day in question.
 
 Entity aggregate amount fields are calculated per currency, and no calculation adds amounts of different currencies.
 

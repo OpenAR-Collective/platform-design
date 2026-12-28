@@ -2,9 +2,9 @@
 id: HIVE-0002
 title: "Entity Matching, Golden Record, and Locale-Aware Identity Resolution"
 status: Accepted
-version: 2.1
+version: 3.0
 area: hivear
-date: 2026-10-11
+date: 2026-12-27
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -13,7 +13,7 @@ license: CC-BY-4.0
 
 ## Decision
 
-HiveAR will include an entity matching engine that identifies duplicate person and business entity records across the database, merges them into a single canonical record while preserving all source data, and maintains a programmatic golden record view that surfaces the best available value for each attribute based on source reliability and data recency, where a multi-field attribute such as a name or an address is selected as a whole unit, never assembled from components of different source records. Entity matching is locale-aware: the fields used for matching, the validation rules applied to those fields, and the scoring weights assigned to field matches are declared by Locale Modules rather than hardcoded in Wax. Merges are reversible with a full audit trail.
+HiveAR will include an entity matching engine that identifies duplicate person and business entity records across the database, merges them into a single canonical record while preserving all source data, and maintains a programmatic golden record view that surfaces the best available value for each attribute based on source reliability and data recency, where a multi-field attribute such as a name or an address is selected as a whole unit, never assembled from components of different source records. Entity matching is locale-aware: the fields used for matching, the validation rules applied to those fields, and the scoring weights assigned to field matches are declared by Locale Modules rather than hardcoded in Wax. Merges are reversible with a full audit trail. The golden record is the single definitive instance of a person: records that are linked are one person in every read, rule, and command, and records that nobody has linked are taken to be different people. A person holds the encryption keys of all their linked records, so erasing the person erases every one of them, and when records are separated each keeps its own key.
 
 ## The Problem Entity Matching Solves
 
@@ -55,6 +55,26 @@ The golden record view composes the canonical record attribute by attribute, not
 
 Nothing in this sequence overwrites anything. The Dayton address, the bare-initial name, and every other source value remain in the database, associated with the canonical record through the merge history, each with its source and timestamp accessible for any attribute where the caller requests it. When a regulator asks what address the agency had on file when a 2023 notice went out, the answer is retrievable, and an auditor can replay the full identity resolution history for the consumer, merges, unmerge, and golden record inputs included.
 
+## One Person Throughout
+
+While records are linked, no part of the platform treats them as more than one person. A contact with the person or a payment by the person can concern any debt that came in under any of the linked records, the person's totals count each of those debts once, and a release from a debt under [HiveAR Design Decision 1](HIVE-0001-entity-data-model-person-business-and-entity-relationships.md) releases the person. A refusal of contact recorded on one linked record follows the person to every debt. The one thing that does not follow the person is a grant of contact permission, which covers only the debt it was given for, as [HiveAR Design Decision 10](HIVE-0010-contact-windows-frequency-and-permission.md) provides.
+
+A second record that resembles the first and is not linked to it is taken to be somebody else. If the agency believes that the two are the same person, linking them is the way to say so. Whether a client's restrictions on the use of its data may keep a consumer's records apart is an open question in [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md).
+
+## Keys and Erasure
+
+Each record's personal data is encrypted under a key of its own, as [Wax Design Decision 15](../wax/WAX-0015-security-module.md) provides, and the record keeps that key through every merge and unmerge. The keys of a person's linked records form a keychain. No single key is made for the merged person, because it would lock the data of two records together and a later separation could not divide it.
+
+Erasing a person destroys every key on the keychain. A record whose key survived would keep the person readable, so an erasure never covers only some of the linked records. Records often carry different retention dates, because they came from different clients at different times, so a scheduled erasure waits until every linked record has passed its own date. Erasure is mostly done in batches, through the erasure job of [Wax Design Decision 28](../wax/WAX-0028-job-scheduler.md), and HiveAR gives that job two rules for collections:
+
+> **LEFT OUT**: a person with an open debt or an open dispute, or whom a legal hold covers through any linked record.
+>
+> **DOUBTFUL**: a person whose linked records disagree on a national identity number or a date of birth, or whose records were linked or separated recently, within a number of days that the agency sets. Destroying a key cannot be undone, so a possible wrong match is looked at first and is never erased automatically.
+
+## Separating Records
+
+When a person separates two records by hand, as may happen during a call or a review, HiveAR lists what was added while they were linked, such as notes, documents, contact values, payments, and releases from a debt. Each item stays on the record it was added to until the reviewer moves it to the other one. Moving an item records it anew on the other record, encrypted under that record's key, and withdraws it from the first. The original event is never rewritten, so what it holds stays encrypted under the first record's key and becomes unreadable only when that key is destroyed. A payment is not moved this way: it is corrected by reversing and applying it again under [HiveAR Design Decision 7](HIVE-0007-payment-application-and-waterfall.md), and what a separation does to a credit balance is an open question in [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md). The debt associations return to their state before the merge, and the list shows any that changed while the records were linked, so that a release, for example, can be put on the right person. If a later version separates records automatically, no list is made, and each item stays where it was added.
+
 ## Automatic Debt Closure for Unrecognized Jurisdictions
 
 The entity matching engine intersects with the coverage check for debts described in [HiveAR Design Decision 13](HIVE-0013-compliance-coverage-for-collections.md). When a new debt arrives with a debtor whose scope under that decision includes a jurisdiction that is not covered, and the agency's policy closes such debts rather than sending them to review, the debt is closed as unsupported before any collector activity begins. The closure fires at debt creation time, before entity matching runs. If the debt is later reopened once its jurisdictions are covered, entity matching runs at that point and any existing canonical person record is identified or created.
@@ -67,7 +87,7 @@ The specific matching algorithm (edit distance thresholds, phonetic matching lib
 
 **HiveAR v1 (MVP):** Not implemented; schema prepared. Entity primary keys must be UUIDs from day one. The entity-to-debt relationship table must support the canonical survivor pattern. The merge history table schema (ar.entity_merge) exists but remains empty, with columns for survivor, absorbed, merge_type, confidence_score, merged_by, merged_at.
 
-**HiveAR v2:** Basic entity matching: exact-match on a national identity number that a Locale Module declares, such as the SSN, and on name + DOB + address. Manual merge and unmerge with full audit trail. Golden record view (simple: most recent non-null value per field, no scoring).
+**HiveAR v2:** Basic entity matching: exact-match on a national identity number that a Locale Module declares, such as the SSN, and on name + DOB + address. Manual merge and unmerge with full audit trail, with linked records read as one person throughout, the keychain with erasure across it, and the list of what was added while records were linked after a manual unmerge. Golden record view (simple: most recent non-null value per field, no scoring).
 
 **HiveAR v3+:** Fuzzy and phonetic matching with confidence scoring. Locale-aware matching field registries. Automated matching with configurable thresholds. Full four-dimension scoring engine.
 
@@ -80,5 +100,9 @@ Locale Module authors must declare their entity matching field registry in the m
 The entity matching engine is a Wax component. Module authors may not implement alternative entity matching logic. They may influence matching behavior only through the declared matching field registry.
 
 The golden record view is generated by Wax based on the installed Locale Modules' satellite table schemas. Module authors may declare source reliability weights for data their Module contributes, which the golden record view incorporates.
+
+Code that asks about a person follows the person's linked records, whichever record it was given, and no code offers a choice of what applies to each linked record. A grant of contact permission is the one exception.
+
+No erasure reaches some of a person's linked records and not the others.
 
 Merge and unmerge operations produce core.event entries. All entity matching activity is part of the tamper-evident audit trail.
