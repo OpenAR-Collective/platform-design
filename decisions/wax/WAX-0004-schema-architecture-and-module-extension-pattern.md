@@ -2,9 +2,9 @@
 id: WAX-0004
 title: "Schema Architecture and Module Extension Pattern"
 status: Accepted
-version: 2.2
+version: 2.3
 area: wax
-date: 2026-11-12
+date: 2026-12-03
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -37,7 +37,7 @@ Independent release cycles are the primary benefit. Wax can publish a schema mig
 
 The core schema remains clean and auditable. A regulator, auditor, or new contributor can understand the core schema data model without encountering fields added by modules outside their scope of interest.
 
-Contributor ownership is unambiguous. A developer building a new module has a clear contract: read from core schema tables as needed, consume and emit events per the module contract standard, and own everything within your schema namespace. Nothing outside that namespace is yours to modify.
+Contributor ownership is unambiguous. A developer building a new module has a clear contract: read from core schema tables as needed, consume and emit events per the module contract standard, and own everything within your schema namespace. Nothing outside that namespace is yours to modify. The rows a module contributes to core and i18n tables, such as reference values and their translations, arrive only through the pack and seeding framework of [Wax Design Decision 8](WAX-0008-extensibility-construct-nomenclature.md) and [Wax Design Decision 11](WAX-0011-internationalization-architecture-and-reference-value-system.md), never through the module's migrations.
 
 ## Implementation Phasing
 
@@ -53,7 +53,7 @@ Contributor ownership is unambiguous. A developer building a new module has a cl
 
 Module satellite tables must declare a foreign key to the core schema table they extend. Orphaned extension records are a schema violation.
 
-No module migration script may reference or alter any table in the core schema.
+No module migration script writes outside the module's own schema. It never alters a table in another schema and never adds, changes, or removes rows in one; reference values, translations, and similar rows reach core and i18n tables only through the pack and seeding framework.
 
 Module schemas are named after the module, in verbose snake_case, consistent with the platform naming conventions ([Wax Design Decision 5](WAX-0005-naming-conventions.md)).
 

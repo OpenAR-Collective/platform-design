@@ -2,9 +2,9 @@
 id: WAX-0016
 title: "Data Access Architecture, Read Layer, and Direct Query Interface"
 status: Accepted
-version: 1.2
+version: 2.0
 area: wax
-date: 2026-10-11
+date: 2026-12-25
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -13,7 +13,7 @@ license: CC-BY-4.0
 
 ## Decision
 
-No INSERT, UPDATE, or DELETE operations are permitted on the platform's database tables by any user, tool, or connection other than the application's own service credentials operating through the command handler path. The database is a read surface for everyone except the application itself. All read access is provided through a view layer that transparently decrypts PII fields and resolves i18n labels using SECURITY DEFINER functions, presenting a clean SQL interface to authorized callers without exposing key material or requiring awareness of the underlying encryption and translation architecture.
+No INSERT, UPDATE, or DELETE operations are permitted on the platform's database tables by any user, tool, or connection other than the application's own service credentials operating through the command handler path. The database is a read surface for everyone except the application itself. All read access is provided through a view layer that resolves i18n labels and decrypts PII fields, presenting a clean SQL interface to authorized callers without exposing key material or requiring awareness of the underlying encryption and translation architecture. PII decrypts only in a database session that its reader has unlocked through a reporting session from the Security Module, and every other session reads PII as blank. Ending a reporting session ends the database session that redeemed it, and at each row a view checks the reporting session only for its organization and its expiry.
 
 ## The Write Surface: Application Only
 
@@ -25,13 +25,17 @@ No user account, no module, no BI tool, no administrative utility, and no direct
 
 Read access is provided through a view layer built on top of the authoritative state tables and read model tables. Every entity exposed for querying has a corresponding view. The view is the public SQL interface. The underlying table is an implementation detail that is not directly accessible to any read user or tool.
 
-PII fields in the underlying tables are stored as ciphertext using pgcrypto column-level encryption as established in [Wax Design Decision 14](WAX-0014-encryption-and-data-protection.md). The corresponding view column calls a SECURITY DEFINER function to decrypt the value before returning it. SECURITY DEFINER is a PostgreSQL mechanism that executes the function with the privileges of the function's owner rather than the calling user. The function owner has SELECT permission on the key table. The calling user does not. The key material is therefore only accessible through the function's controlled code path, enforced by PostgreSQL's own permission system rather than by application convention.
+PII fields in the underlying tables are stored encrypted, as established in [Wax Design Decision 14](WAX-0014-encryption-and-data-protection.md). The corresponding view column calls a decryption function that opens the value only for a database session its reader has unlocked. To unlock, a reader asks the Security Module, defined in [Wax Design Decision 15](WAX-0015-security-module.md), to open a reporting session, which takes a permission of its own that the read-only role does not hold, so access to personal data is always granted on purpose. The module checks the reader's access, records the opening as an event, and issues a one-time token. The reader's database session redeems the token, and the redemption is recorded as an event too. Redemption gives that one database session a short-lived key of its own, which the decryption function uses. A reporting session that opens personal data lasts 15 minutes by default and one hour at most. A session that has not unlocked, or whose reporting session has expired, reads every PII column as blank, and destroying a subject's key still erases that subject's data for every session, unlocked or not.
 
-The result is that a developer, a reporting user, or a BI tool can select a national identity number from person_view, such as the ssn column that the US Locale Module contributes, and receive the plaintext value for any row their role permits them to see, without any knowledge of encryption, without any session variable setup, and without any application code involvement. The decryption is invisible.
+The database session's key sits in a temporary table that only the schema owner can read and that ends with the database session, so a reader can never read the key that unlocks its own session. That key unseals the organization's reader master key, which opens the organization's personal data for reading. The reporting session keeps the reader master key sealed under the session's key in an unlogged table, on disk but out of the write-ahead log, base backups, and replicas. The seal also binds the organization the reporting session was opened for, so the sealed key can never be made to open another organization's data. Each organization has a reader master key of its own, so one organization's key opens nothing of another's.
 
-> **SECURITY DEFINER FUNCTION PROPERTIES**
+Ending a reporting session before it expires ends the database session that redeemed it, so a statement or cursor already running on that connection reads nothing more. At each row, a view checks the reporting session only for its organization and, against the clock, its expiry. Expiry therefore needs no database session to be ended. A read that is cut short, whether by an ending or by expiry, raises an error rather than returning fewer rows, although rows that a sort had already read may still be returned. Ending another login's database session takes a privilege, so the schema owner must be a superuser or a member of the PostgreSQL role pg_signal_backend.
+
+The result is that a developer, a reporting user, or a BI tool can select a national identity number from person_view, such as the ssn column that the US Locale Module contributes, and receive the plaintext value for any row their role permits them to see, after one unlock step for the session, without any knowledge of encryption, and without any application code involvement. After the unlock, the decryption is invisible.
+
+> **DECRYPTION FUNCTION PROPERTIES**
 >
-> The function is owned by a dedicated database role that holds SELECT on the key table. No other role has direct key table access. The function accepts the ciphertext column value and the subject primary key as parameters. It retrieves the subject's encryption key from the key table, decrypts the ciphertext, and returns the plaintext. If the subject's key has been destroyed (retention-triggered erasure per [Wax Design Decision 13](WAX-0013-event-chain-integrity-and-tamper-evidence.md)), the function returns a typed null with a metadata indicator distinguishing a destroyed-key null from a legitimately null field. Application code and BI tools can detect and handle this condition explicitly. The function is called within the view definition. The view consumer never calls the function directly. The decryption is an implementation detail of the view. SECURITY DEFINER functions execute with elevated privileges only for the specific operations they perform. They do not grant the calling user any other elevated access.
+> The function accepts the ciphertext column value and the subject primary key as parameters. It opens the value only with the key that the current database session holds from its reporting session, returns blank for a session that holds none, and never returns key material to the calling user. If the subject's key has been destroyed (retention-triggered erasure per [Wax Design Decision 13](WAX-0013-event-chain-integrity-and-tamper-evidence.md)), the function returns a typed null with a metadata indicator distinguishing a destroyed-key null from a legitimately null field. Application code and BI tools can detect and handle this condition explicitly. The function is called within the view definition. The view consumer never calls the function directly. The decryption is an implementation detail of the view. Functions that run with elevated privileges do so only for the specific operations they perform. They do not grant the calling user any other elevated access.
 
 ## i18n Label Resolution in Views
 
@@ -47,11 +51,13 @@ A database shows a stored amount at the scale of its column, which is not necess
 
 ## Row-Level Security as the Authorization Boundary
 
-SECURITY DEFINER functions handle the column-level concern: decrypting a field value for an authorized caller. Row-level security handles the row-level concern: determining which records a given principal is permitted to see at all. The two mechanisms are complementary and independent.
+The decryption function handles the column-level concern: decrypting a field value for a session its reader has unlocked. Row-level security handles the row-level concern: determining which records a given principal is permitted to see at all. The two mechanisms are complementary and independent.
 
-RLS policies on the underlying tables and views enforce that a principal only sees rows within their authorized scope: their organization, their assigned debts, their permitted debt types. The WSM's SECURITY DEFINER functions fire only for rows that RLS has already permitted. A principal cannot retrieve the decrypted national identity number for a record they are not authorized to see, because RLS prevents the record from appearing in their result set before the decryption function is ever called.
+RLS policies on the underlying tables and views enforce that a principal only sees rows within their authorized scope: their organization, their assigned debts, their permitted debt types. The decryption function fires only for rows that RLS has already permitted. A principal cannot retrieve the decrypted national identity number for a record they are not authorized to see, because RLS prevents the record from appearing in their result set before the decryption function is ever called.
 
 This provides defense in depth. A bug in the application layer that incorrectly grants a user access to a record they should not see would still need to pass through RLS before that record appears in any query result. RLS is enforced by the database, not by the application, and cannot be bypassed by any query the principal submits directly to the database.
+
+One side channel is accepted for v1 and documented here. A reader's query plan, as EXPLAIN ANALYZE reports it for a query on a view, shows how many rows the view's organization filter removed. That tells the reader something of another organization's row counts, whether a key exists in another organization when the plan uses an index lookup, and, through range conditions on an indexed column, something of the values another organization holds. The views do not hide plan output in v1, and the channel is to be revisited with the work on the views' performance.
 
 ## WSM Table Isolation
 
@@ -65,27 +71,27 @@ Read model tables are populated by projection workers that subscribe to the even
 
 ## UDT-Generated Views
 
-When an agency creates a user-defined table, the view generator produces a corresponding UDT view. For UDT fields marked as PII at definition time, the generated view includes the appropriate SECURITY DEFINER decryption call. For UDT fields backed by reference values, the generated view includes the appropriate i18n label resolution call. The UDT view presents the same transparent query interface as all other entity views. If the PII classification of a UDT field is changed after data has been written, the view must be regenerated and existing ciphertext must be migrated. This is a break-glass-level operation requiring administrative authorization.
+When an agency creates a user-defined table, the view generator produces a corresponding UDT view. For UDT fields marked as PII at definition time, the generated view includes the decryption call, which opens values only in an unlocked session. For UDT fields backed by reference values, the generated view includes the appropriate i18n label resolution call. The UDT view presents the same transparent query interface as all other entity views. If the PII classification of a UDT field is changed after data has been written, the view must be regenerated and existing ciphertext must be migrated. This is a break-glass-level operation requiring administrative authorization.
 
 ## BI Tools, Reporting Tools, and Direct SQL Access
 
-A BI tool, a reporting tool, or any direct SQL client connecting to the platform's database with valid read credentials can query the view layer and receive decrypted, translated data using standard SQL. No special client configuration is required beyond a valid database connection. The tool does not need to know about encryption, i18n, or the WSM. It connects, authenticates, queries views, and receives clean data.
+A BI tool, a reporting tool, or any direct SQL client connecting to the platform's database with valid read credentials can query the view layer and receive translated data using standard SQL, with PII decrypted once the session is unlocked. The one step beyond a valid database connection is a reporting session: the reader opens one, and the tool's database session redeems it. The reporting session is the one mechanism that ties a reader to an organization. A database session that holds no live reporting session sees no rows at all, and one that holds a live session sees only that session's organization, so no tool needs a database login of its own for each organization. A tool that reads only data that is not personal opens a reporting session of a second kind, which lasts longer and opens no personal data. The tool does not need to know about encryption, i18n, or the WSM. It connects, authenticates, unlocks, queries views, and receives clean data. A tool that holds its connection open, such as a business intelligence tool under [Wax Design Decision 32](WAX-0032-reporting-and-business-intelligence.md), must expect the server to close it when its reporting session is ended.
 
-The authenticated database credential determines which views the tool can access and which rows within those views RLS permits. A reporting user with a collector role sees only the debts within their assigned scope, with all PII decrypted and all labels translated. A supervisor role sees a broader scope. An administrative reporting role may see the full organization scope. The authorization model is the same for direct SQL clients as for the API: roles, organization scope, and RLS, all enforced by the database.
+The authenticated database credential determines which views the tool can access, and the reporting session its database session holds determines the organization whose rows RLS permits within them. A reporting user with a narrow role sees only the records within their assigned scope, with all labels translated and PII decrypted in an unlocked session. A supervisor role sees a broader scope. An administrative reporting role may see the full organization scope. The authorization model is the same for direct SQL clients as for the API: roles, organization scope, and RLS, all enforced by the database.
 
-Direct SQL clients cannot write to any table. They cannot access WSM internal tables. They cannot bypass RLS. They cannot call decryption functions directly except through the view definitions that expose them. Their access is read-only, scoped by their role, and transparent with respect to the underlying encryption and i18n architecture.
+Direct SQL clients cannot write to any table. They cannot access WSM internal tables. They cannot bypass RLS. They read PII only in a session they have unlocked, and only in rows RLS permits. Their access is read-only, scoped by their role, and transparent with respect to the underlying encryption and i18n architecture.
 
 ## What This Means for the Audit Trail
 
 The core.event table and the key audit log are not exposed through the standard view layer for general querying. Direct access to the event store is restricted to the compliance audit query interface described in [Wax Design Decision 2](WAX-0002-cqrs-model.md), which is exposed through a specific API endpoint available only to roles granted audit access. This preserves the integrity of the audit trail: a reporting user cannot inadvertently modify their perception of the event history by querying it through a BI tool, because the event tables are not in their accessible schema.
 
-A designated compliance auditor role may be granted read access to the event store view, which presents the event payload with PII fields decrypted through the same SECURITY DEFINER mechanism. The event hash and prior_event_hash fields are always returned in their raw form, allowing an auditor to independently verify the hash chain without relying on the application's verification tooling.
+A designated compliance auditor role may be granted read access to the event store view, which presents the event payload with PII fields decrypted through the same mechanism, in a session the auditor has unlocked. The event hash and prior_event_hash fields are always returned in their raw form, allowing an auditor to independently verify the hash chain without relying on the application's verification tooling. The auditor's view reads the event store one organization at a time, in that organization's scope and under the same row-level policies as every other reader, as [Wax Design Decision 18](WAX-0018-access-control.md) requires of all work that spans organizations. An auditor of several organizations reads each in turn, and nothing shows every organization's events at once.
 
 ## Implementation Phasing
 
 **Wax v1 (MVP):** Application-only write surface (all writes through command handlers). Basic database views for common read patterns. No SECURITY DEFINER functions (no PII encryption to decrypt). No RLS enforcement. BI tool access guidance deferred.
 
-**Wax v2:** SECURITY DEFINER functions for PII decryption and i18n label resolution. RLS policies. BI tool connection guidance.
+**Wax v2:** Reporting sessions that unlock PII decryption in the views, and SECURITY DEFINER functions for i18n label resolution. RLS policies reaching the views, beside those that Wax Design Decision 18 puts on the event store and the tables in v1. BI tool connection guidance.
 
 **Wax v3+:** UDT-generated views. Full read layer with all security boundaries enforced at the database level.
 
@@ -97,7 +103,7 @@ Module authors must not grant INSERT, UPDATE, or DELETE privileges on module-own
 
 Every entity or read model that module authors expose for querying must have a corresponding view. Direct table access for read users is not permitted. The view is the public SQL contract.
 
-Module authors must register PII fields in the field registry so the view generator can produce the correct SECURITY DEFINER decryption calls. A PII field exposed through a view without decryption is a data exposure defect.
+Module authors must register PII fields in the field registry so the view generator can produce the correct decryption calls. A PII field exposed through a view other than through the decryption call is a data exposure defect.
 
 Module authors must register reference value fields in the field registry so the view generator can produce the correct i18n label resolution calls. A reference value UUID exposed directly in a view without resolution is a usability defect.
 

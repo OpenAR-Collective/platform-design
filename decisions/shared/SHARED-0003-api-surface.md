@@ -2,9 +2,9 @@
 id: SHARED-0003
 title: "API Surface"
 status: Accepted
-version: 1.0
+version: 2.0
 area: shared
-date: 2026-08-30
+date: 2026-12-07
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -13,7 +13,7 @@ license: CC-BY-4.0
 
 ## Decision
 
-The HiveAR will expose a REST API as its published interface between the backend and all frontends. The API will be designed around use cases and read models rather than raw entity representations. Each endpoint serves a specific command or a specific query backed by a purpose-built read model. The API contract will be versioned. Breaking changes require a new version, not silent modification of existing endpoints.
+The HiveAR will expose a REST API as its published interface between the backend and all frontends. The API will be designed around use cases and read models rather than raw entity representations. Each endpoint serves a specific command or a specific query backed by a purpose-built read model. Wax keeps a generic command route as its own surface, through which every command that carries a permission, the framework's and the modules', is reached by name behind the access checks of [Wax Design Decision 18](../wax/WAX-0018-access-control.md), and a module may declare use-case routes in its manifest that map to its own commands. The API contract will be versioned. Breaking changes require a new version, not silent modification of existing endpoints.
 
 ## Rationale
 
@@ -38,11 +38,15 @@ REST endpoints are organized around commands and use-case-specific queries rathe
 | Query | GET /collector/{id}/queue | workflow.collector_queue_read_model |
 | Query | GET /reporting/aging | reporting.aging_read_model |
 
+Two kinds of command endpoint stand side by side. The generic command route is Wax's own surface: it accepts any registered command by its name, checks the caller's permission for that command, and dispatches it, so every command can be reached and is checked in one way. A module may also declare use-case routes in its manifest, each mapping a path, such as the payment posting above, to one of the module's own commands. A use-case route reaches its command through the same checks as the generic route, so declaring one adds a way in but no way around the checks.
+
+Every route a module contributes, whether a use-case route for one of its commands or a route for one of its queries, lies under the module's own prefix, /modules/{module identifier}/, below the API's version, so the payment posting above would be served at a path such as /api/v1/modules/{module identifier}/debt/{id}/post-payment. Module identifiers are unique and Wax serves nothing of its own under /modules/, so no module's route can collide with another module's or with one of Wax's. A parameter in a use-case route's path binds only a key, such as the debt's id in the payment posting, and every other value the command needs travels in the request body.
+
 Commands never return data beyond a success or failure acknowledgment. Queries never change state. This separation is enforced by convention and reinforced by the CQRS architecture described in [Wax Design Decision 2](../wax/WAX-0002-cqrs-model.md).
 
 ## Versioning
 
-The API version is included in the URL path: /api/v1/debt/{id}/collector-view. When a breaking change is required, a new version path is introduced. The prior version remains available for a documented deprecation period. Non-breaking additions (new optional fields in responses, new optional query parameters) do not require a version increment.
+The API version is included in the URL path: /api/v1/modules/{module identifier}/debt/{id}/collector-view. When a breaking change is required, a new version path is introduced. The prior version remains available for a documented deprecation period. Non-breaking additions (new optional fields in responses, new optional query parameters) do not require a version increment.
 
 ## Openapi Documentation
 
@@ -61,6 +65,8 @@ All endpoints will be documented using OpenAPI 3.x. The OpenAPI specification fi
 ## Implications For Contributors
 
 Every module that exposes new queries must provide a corresponding read model and a documented REST endpoint. Undocumented endpoints will not be accepted into the repository.
+
+A module that wants use-case routes declares them in its manifest, and each route maps to one of the module's own commands. Every route a module contributes, for commands and queries alike, lies under /modules/{module identifier}/, and a parameter in a use-case route's path binds only a key.
 
 Command endpoints must validate all inputs at the API layer before passing to command handlers. Validation rules belong to the API contract, not just to application logic.
 

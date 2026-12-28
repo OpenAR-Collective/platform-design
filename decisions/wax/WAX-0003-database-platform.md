@@ -2,9 +2,9 @@
 id: WAX-0003
 title: "Database Platform"
 status: Accepted
-version: 2.0
+version: 2.1
 area: wax
-date: 2026-11-13
+date: 2026-12-07
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -52,6 +52,8 @@ Wax uses no object-relational mapper. The command path locks the aggregate, chec
 ## Schema Migrations
 
 The schema changes only through hand-written SQL migrations: ordered SQL files, each applied once and in order by a small runner that records which files have run. Every object the schema needs is written as SQL that a reviewer reads in the pull request, including the event store's triggers and sequence, the grants of the runtime role, and the names that [Wax Design Decision 5](WAX-0005-naming-conventions.md) requires. An ORM's generated migrations cannot express the triggers, functions, grants, roles, and views among those objects, so a schema they owned would still need raw SQL for everything that enforces the event store's invariants. Each component owns its own migration files, as [Wax Design Decision 4](WAX-0004-schema-architecture-and-module-extension-pattern.md) provides for modules.
+
+Wax's own scripts run in one order on every installation. The runner refuses, before it runs anything, a core script numbered below one already applied, as happens when parallel branches merge out of number order. Applied late, such a script would run after higher-numbered scripts on an upgraded installation and before them on a fresh one, so the two installations would differ wherever both scripts touch the same object. No release may declare such a script safe to run out of order, so every new core script is numbered above every script before it.
 
 ## PostgreSQL-Specific Features Are Embraced
 

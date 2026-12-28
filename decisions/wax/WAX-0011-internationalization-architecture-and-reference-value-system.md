@@ -2,9 +2,9 @@
 id: WAX-0011
 title: "Internationalization Architecture and Reference Value System"
 status: Accepted
-version: 1.3
+version: 1.4
 area: wax
-date: 2026-11-12
+date: 2026-12-07
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -204,9 +204,13 @@ The Pack concept is also the Collective's primary tool for making HiveAR evaluab
 
 This matters for adoption. Weeks of configuration before a first evaluation would stand in its way. Packs compress that timeline to hours, creating a realistic first impression that a blank system cannot provide.
 
+## Module Seed Data
+
+A module delivers its own reference types and values, with their translations, as seed data: data the module declares beside its code, which Wax applies through the seeding framework rather than through the module's migrations. Wax applies a module's seed data when the module is installed and when its version changes, not on every migration run. Every value in a module's seed data is system-defined, as [Wax Design Decision 20](WAX-0020-reason-code-registry.md) defines a module's reason codes: the value is the module's rather than the agency's, the agency cannot retire it, and only a later version of the module changes it. Unlike the values of a Pack instance, which become the agency's own to adapt, a module's seed values stay with the module. An item of seed data needs a translation only in the installation's default locale, and translations in other locales are optional. A value that a later version of the module no longer names is retired, never deleted: it is set inactive, so it leaves every selection interface, and every record that carries it keeps it.
+
 ## Reversibility
 
-Every row contributed by a module or Pack to reference_values, any translation table, or any other core or i18n table carries an installed_by_module_fk reference pointing to that module's record in core.module. This foreign key is the connective tissue that makes the entire contribution system reversible. It is not optional and it is not a convention: a row without an installed_by_module_fk is an orphan with no known owner and cannot be safely managed.
+Every row contributed by a module or Pack to reference_values, any translation table, or any other core or i18n table carries an installed_by_module_fk reference pointing to that module's record in core.module. This foreign key is the connective tissue that makes the entire contribution system reversible. It is not optional and it is not a convention: a row without an installed_by_module_fk is an orphan with no known owner and cannot be safely managed. A module contributes such rows only through the pack and seeding framework, as data it declares, and never through its schema migrations, which write nothing outside the module's own schema ([Wax Design Decision 4](WAX-0004-schema-architecture-and-module-extension-pattern.md)).
 
 When a module is uninstalled, the system executes the following sequence before removing any data:
 
@@ -238,7 +242,7 @@ A Region Pack is the exception to blocking and to the rule that a partial uninst
 
 No module may store language-specific text in any core schema entity table or reference value table.
 
-Every reference value contributed by a module must include translation records for all installed language packs at installation time.
+Every reference value a module contributes through its seed data must carry a translation in the installation's default locale when the seed data is applied. Translations in the other installed locales are optional.
 
 Modules that fail to provide complete translations for all installed locales will be flagged as i18n non-compliant in the module registry ([Wax Design Decision 10](WAX-0010-module-registry.md)).
 

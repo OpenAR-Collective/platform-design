@@ -2,9 +2,9 @@
 id: WAX-0024
 title: "High Availability, Disaster Recovery, and Distributed Workloads"
 status: Accepted
-version: 2.1
+version: 2.2
 area: wax
-date: 2026-11-13
+date: 2026-12-27
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -119,6 +119,26 @@ pgBouncer provides connection pooling in front of PostgreSQL. Application instan
 
 The Collective does not prescribe the etcd/Consul/ZooKeeper selection, the replica count, the synchronous versus asynchronous replication mode, or the specific Patroni tuning parameters. These are infrastructure decisions agencies make based on their durability requirements, RPO targets, and operational capabilities. The Collective provides a reference configuration demonstrating a working topology. Agencies adapt it to their environment.
 
+## Starting on an Unexpected Database
+
+A database restored from a backup, or a copy of production started for development, carries every job, workflow, and message that was waiting when it was made. Started without a thought, it would do that work again and could contact real people. Wax therefore recognizes when it starts on a database that is not the one it was running on, and holds.
+
+Wax keeps in the database a mark of where that database lives: the identifier of the PostgreSQL cluster, PostgreSQL's own internal identifier of the database, the schemas Wax uses, and the timeline, which PostgreSQL changes when it recovers to a point in time. A database that was dropped and restored under the same name has a new internal identifier, so it is recognized. At startup it compares the mark with the database it finds. The mark is about the database and not about the servers that run the application, so new or replaced application servers that point at the same database change nothing, while another database on the same server does. A failover to a replica starts a new timeline too, so an agency that runs automatic failover says so in its deployment settings, and a new timeline alone then does not count. Such an agency sets the hold by hand after a recovery to a point in time, which looks the same. Moving to a new major version of PostgreSQL usually creates a new cluster identifier and raises the hold, as a planned move does.
+
+> **WHILE THE HOLD STANDS**
+>
+> **Held**: scheduled jobs, workflows, pending events, erasure, and everything that leaves the installation, such as messages and files, whether a person or the system starts it.
+>
+> **Open**: signing in, reading, and changing data and configuration, so that people can disable recurring jobs and redact data by the means they have, before the redaction utility of [Wax Design Decision 21](WAX-0021-configuration-management-and-environment-lifecycle.md) arrives.
+>
+> **Shown**: a warning to every user, with what differs.
+
+An administrator ends the hold with one action that releases everything. It asks for confirmation and a reason, shows what will start, records who released it, and writes the mark anew for the database it now runs on. The agency runs it once it has disabled the jobs it does not want and redacted the data to its liking. An administrator can also set the hold by hand.
+
+The mark cannot show every copy. An exact copy of a server's disks, a snapshot of a virtual machine, or a base backup started without recovery carries its mark with it and looks like the original, so the setup guide tells an agency to set the hold by hand before it starts such a copy.
+
+Working out what was lost between a backup and a failure, and putting it right, is the agency's responsibility. That includes erasures: a person who was erased after the backup was made is readable again in the restored database until the agency erases them again.
+
 ## Application Tier Connection Resilience
 
 Application instances must handle brief database disconnections gracefully. During a Patroni failover, the primary changes and existing connections to the old primary fail. The application connection pool must detect the failure, discard stale connections, and establish new connections to the new primary through pgBouncer within a configurable retry window.
@@ -151,9 +171,9 @@ Correctness does not depend on the notification being delivered. The broker may 
 
 ## Implementation Phasing
 
-**Wax v1 (MVP):** Single-node deployment. Single PostgreSQL instance, single application instance. No SKIP LOCKED coordination. Standard PostgreSQL backup guidance (pg_dump, WAL archiving).
+**Wax v1 (MVP):** Single-node deployment. Single PostgreSQL instance, single application instance. No SKIP LOCKED coordination. Standard PostgreSQL backup guidance (pg_dump, WAL archiving). The hold on automatic work and outgoing messages when the database is not the one Wax was running on, with one release for everything.
 
-**Wax v2:** Docker Compose HA reference (PostgreSQL primary + streaming replica). Stateless application tier with multiple instances behind a load balancer. SKIP LOCKED for distributed batch job coordination. The bulk write framework for batch job types designated as bulk operations. pgBouncer connection pooling.
+**Wax v2:** Docker Compose HA reference (PostgreSQL primary + streaming replica). Stateless application tier with multiple instances behind a load balancer. SKIP LOCKED for distributed batch job coordination. On a test copy, releasing single things, such as one job, one channel limited to approved numbers and addresses, or one vendor connection. A second copy of the mark kept outside the database, which would show a copied disk. The bulk write framework for batch job types designated as bulk operations. pgBouncer connection pooling.
 
 **Wax v3+:** Patroni-based automatic failover. Message broker integration via Wolverine (RabbitMQ or Valkey) for high-volume event fan-out. Chunk-based batch parallelism.
 
@@ -162,6 +182,8 @@ Correctness does not depend on the notification being delivered. The broker may 
 ## Implications For Contributors
 
 No component may store state in the local file system of an application instance. State lives in PostgreSQL or in the WSM key store. A component that writes to local disk is incompatible with horizontal scaling.
+
+Every path that sends something out of the installation, and every worker that starts work by itself, asks first whether the hold stands. No module keeps a switch of its own for this.
 
 Command handlers must acquire SELECT FOR UPDATE on the aggregate's authoritative state row before any event write. This is not optional. A command handler that writes events without the row lock may corrupt the per-aggregate hash chain under concurrent load.
 

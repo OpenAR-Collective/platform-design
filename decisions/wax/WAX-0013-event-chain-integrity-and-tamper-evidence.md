@@ -2,9 +2,9 @@
 id: WAX-0013
 title: "Event Chain Integrity and Tamper-Evidence"
 status: Accepted
-version: 2.2
+version: 2.3
 area: wax
-date: 2026-11-15
+date: 2026-12-27
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -59,6 +59,8 @@ A checkpoint window ends at the high-water mark defined in [Wax Design Decision 
 
 > **CHECKPOINT RECORD SCHEMA**
 >
+> **organization_fk**: the organization whose events this checkpoint covers, or null for a checkpoint of the events that belong to the whole installation.
+>
 > **start_sequence_number**: the first event sequence number covered by this checkpoint.
 >
 > **end_sequence_number**: the last event sequence number covered by this checkpoint, which is the high-water mark at the time the checkpoint was computed.
@@ -82,6 +84,10 @@ Verification walks the checkpoint sequence in order. For each checkpoint, the ve
 Gaps in the global sequence are expected, and the verifier does not look for them. A transaction that draws a number and then rolls back leaves one, and so does a crash between drawing a number and committing. A missing event is found instead by the checkpoint whose window held it and, when its aggregate has later events, by that aggregate's chain.
 
 When a break is detected, the checkpoint history provides a precise time window for the event. The most recent checkpoint before the break that verifies cleanly establishes the last known-clean state. The failed checkpoint establishes the window during which the modification occurred. More frequent checkpointing narrows this window. Hourly checkpoints localize any tampering to within one hour. The agency configures the checkpoint interval based on risk tolerance.
+
+## Verification and Checkpoints per Organization
+
+Chain verification and checkpoints keep to the organization boundary of [Wax Design Decision 18](WAX-0018-access-control.md). The verifier and the checkpoint module work through the installation's organizations in turn, each in that organization's scope and under the same row-level policies as every other reader of the event store, so no process reads every organization's events at once and no login bypasses the policies to take or verify a checkpoint. Each checkpoint therefore covers one organization's events within its window, its record names that organization, and verification walks each organization's checkpoint sequence on its own. Events that belong to the whole installation rather than to one organization have checkpoints of their own.
 
 ## TSA Selection and Cost
 
@@ -109,13 +115,15 @@ Encryption happens at the serialization layer, not in application code. When an 
 >
 > **Staged import scanning**: bulk data imports into UDTs pass through a staging area where a mandatory PII pattern scan runs before the data is committed. An import is blocked if potential PII is detected in fields marked as non-PII, and the agency is shown the findings before being asked to reclassify or abort.
 
-Cryptographic erasure is the retention mechanism for PII fields. When a subject's retention period expires, the encryption key for that subject is destroyed. The encrypted ciphertext remains in the event table permanently. The hash chain is unbroken. The payload is present, but the PII content is irrecoverably inaccessible without the key. In most jurisdictions, key destruction is legally equivalent to data deletion for retention compliance purposes. The key management architecture, including per-subject key storage, retention-triggered key destruction workflows, and audit logging of key lifecycle events, is a dependency on the security specification from [Wax Design Decision 14](WAX-0014-encryption-and-data-protection.md).
+Cryptographic erasure is the retention mechanism for PII fields. When a subject's retention period expires, the encryption key for that subject is destroyed. The encrypted ciphertext remains in the event table permanently. The hash chain is unbroken. The payload is present, but the PII content is irrecoverably inaccessible without the key. Whether a jurisdiction accepts key destruction as deletion for its retention rules needs verification by someone with compliance standing. The key management architecture, including per-subject key storage, retention-triggered key destruction workflows, and audit logging of key lifecycle events, is a dependency on the security specification from [Wax Design Decision 14](WAX-0014-encryption-and-data-protection.md).
 
 ## Break-Glass: Authorized Chain Modification
 
 Some agencies will need to perform deliberate chain modifications that cryptographic erasure does not address: removal of PII that was accidentally loaded into a non-encrypted field, true record deletion per agency policy, or compliance with a regulatory directive requiring record removal. A system that provides no sanctioned path for these operations will see agencies perform unsanctioned modifications with no documentation, no audit trail, and no explanation for regulators. The break-glass mechanism provides a formal, controlled, auditable path for authorized chain modifications.
 
 The break-glass process is deliberately cumbersome. Friction is a feature. The process requires a request from an authorized administrator specifying the affected sequence numbers, a reason category from a defined list (PII remediation, legal hold release, retention compliance, regulatory directive, or other with mandatory explanation), and a free-text explanation of meaningful minimum length. The request enters a review queue. A second authorized administrator with a separate credential must approve before execution proceeds. Two-person authorization prevents a single rogue administrator from quietly modifying the chain.
+
+An agency can be a single person, who has nobody to ask. While only one person in the agency holds the break-glass permission, that person may approve their own request. The request then waits 24 hours before it can be executed and can be withdrawn until then, it needs the same reason category and written explanation, and the break record says permanently that one person made and approved it. As soon as a second person holds the permission, two people are required again.
 
 Upon approval and execution, a break record is created in a dedicated break registry table. The break record is signed with an RFC 3161 timestamp, providing an external anchor proving the break was documented at a specific time. The break record cannot be modified after creation. Supplemental records may be added but the original is permanent.
 
@@ -161,7 +169,11 @@ Cryptographic erasure creates a new risk: if notes are encrypted per subject, de
 
 The defense is a combination of architectural constraints and tamper-evident logging that ensures early key destruction is always detectable, attributed, and externally anchored.
 
-Key destruction is possible only through two authorized paths: the automated retention workflow triggered by a scheduled retention date, and the break-glass process with two-person authorization and mandatory documentation. There is no manual key deletion API and no administration UI that destroys a key on demand. Any attempt to destroy a key through any other path is rejected at the key management service boundary.
+Key destruction is possible only through two authorized paths: the automated retention workflow triggered by a scheduled retention date, and the break-glass process with its authorization and mandatory documentation, which takes two people except in an agency of one, as described above. There is no manual key deletion API and no administration UI that destroys a key on demand. Any attempt to destroy a key through any other path is rejected at the key management service boundary.
+
+The retention workflow runs as the erasure job of [Wax Design Decision 28](WAX-0028-job-scheduler.md), on a schedule or started by hand, and it destroys only keys whose retention date has passed. A legal hold blocks both paths: while a hold covers a subject, neither the workflow nor the break-glass process destroys the subject's key, and an erasure that must happen during a hold needs the hold released first. Once a hold is released, a key whose retention date has passed is due like any other. That is the return to ordinary operation that a release is meant to bring, so nothing delays it.
+
+Everything else that the database records as a change is kept. No timer deletes from the event store, and the only way to remove or alter an event is the break-glass process with its recorded reason. The administrators whom that process names are the people who hold the break-glass permission, which the administrator role of [Wax Design Decision 18](WAX-0018-access-control.md) does not carry by itself.
 
 Every key lifecycle event is recorded in a dedicated key audit log: creation, scheduled retention date assignment, rotation, and actual destruction with the path used (retention workflow or break-glass). The key audit log is itself a hash-chained, checkpointed, tamper-evident structure using the same architecture as core.event. Destroying a key without a corresponding audit log entry breaks the key audit log chain, making the omission detectable. An audit log entry that shows a key was destroyed before its scheduled retention date is documented evidence of early destruction, timestamped and verifiable.
 
@@ -177,7 +189,7 @@ The checkpoint module defines an anchor interface with two methods: submit_check
 
 **Wax v1 (MVP):** Schema columns present (event_hash, prior_event_hash) but hash computation deferred. Columns populated with placeholder values or nulls. The checkpoint anchoring and TSA submission infrastructure is not built in v1.
 
-**Wax v2:** Hash chain computation activated. Backfill utility for v1 data. Per-aggregate chain verification tooling. Delta checkpoint hashing with TSA submission.
+**Wax v2:** Hash chain computation activated. Backfill utility for v1 data. Per-aggregate chain verification tooling. Delta checkpoint hashing with TSA submission. The retention workflow, with the refusal of both paths while a legal hold stands, as the encryption of personal data arrives.
 
 **Wax v3+:** Break-glass workflow with two-person authorization.
 

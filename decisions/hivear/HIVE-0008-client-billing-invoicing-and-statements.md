@@ -2,9 +2,9 @@
 id: HIVE-0008
 title: "Client Billing, Invoicing, and Statements"
 status: Accepted
-version: 2.0
+version: 2.1
 area: hivear
-date: 2026-10-10
+date: 2026-12-27
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -27,7 +27,7 @@ Invoice payment and AR tracking are the agency's own receivables ledger turned o
 
 ## The Commission and Fee Rate Structure
 
-This decision sets the rates and the rules that select them, and the ledger and the waterfall consume the result. Version 1 is a flat per-contract contingency rate combined with per-bucket commissionability, which [HiveAR Design Decision 5](HIVE-0005-debt-structure-and-balance-composition.md) already carries as the bucket treatment, so a rule such as commission on principal only with all of a given fee bucket remitted is expressed in the buckets and priced here. Tiered and graduated rate rules, by debt age, balance, or cumulative recovery, are deferred to v2, where the bulk of rate-rule requests are expected to land. Contract type selects the model: contingency earns commission, purchase earns none because the agency owns the balance, and the servicing fee models, including per-debt and per-seat billing, arrive with the servicing contract type in v2.
+This decision sets the rates and the rules that select them, and the ledger and the waterfall consume the result. Version 1 is a flat contingency rate set on each contract of [HiveAR Design Decision 15](HIVE-0015-contracts.md), combined with per-bucket commissionability, which [HiveAR Design Decision 5](HIVE-0005-debt-structure-and-balance-composition.md) already carries as the bucket treatment, so a rule such as commission on principal only with all of a given fee bucket remitted is expressed in the buckets and priced here. Commission is calculated once for each client in a payment: the client's commissionable total in the payment times the commission rate of the contract it was paid down under, rounded once to the currency's minor unit with ties going to the even unit, so that a client statement that multiplies the total by the rate ties to the ledger. The rounded commission is spread over the client's paydowns in the payment by truncating each share to the minor unit and giving the units left over to the largest remainders, so the shares add up to it. That is the default rounding rule, which names its convention as [Wax Design Decision 34](../wax/WAX-0034-monetary-values-and-currency.md) requires of a rule that rounds, and in a later version the rule becomes a setting of the contract. How that rounding applies when one payment pays down a client's debts under contracts with different rates is not decided here. Tiered and graduated rate rules, by debt age, balance, or cumulative recovery, are deferred to v2, where the bulk of rate-rule requests are expected to land. Contract type selects the model: contingency earns commission, purchase earns none because the agency owns the balance, and the servicing fee models, including per-debt and per-seat billing, arrive with the servicing contract type in v2.
 
 ## Net and Gross Remit
 
@@ -35,13 +35,35 @@ Both remittance models are supported in v1. Under net remit, the agency deducts 
 
 ## The Statement Run
 
-Billing and remittance happen through a statement run, a process the agency initiates when it is ready, at roughly monthly or any other cadence, rather than on a rigid automated cycle. A run takes a through date and sweeps up everything not already invoiced or stated through that date for the selected clients. Selection is driven by user-defined statement frequency codes, labels the agency assigns to clients so it can run a whole group at once, run groups separately, or run a single client. The frequency code is purely a grouping-and-selection label, independent of the client's net-or-gross remit setting. A run also takes options, including whether to include washed reversals, the payment-and-reversal pairs that net to zero within the period, which some agencies want shown for transparency and others want suppressed for a clean statement, and the due date to stamp on the invoices the run produces.
+Billing and remittance happen through a statement run, a process the agency initiates when it is ready, at roughly monthly or any other cadence, rather than on a rigid automated cycle. A run takes a through date and sweeps up everything not already invoiced or stated through that date for the selected clients. Selection is driven by user-defined statement frequency codes, labels the agency assigns to clients so it can run a whole group at once, run groups separately, or run a single client. The frequency code is purely a grouping-and-selection label, independent of the client's net-or-gross remit setting. A run also takes the due date to stamp on the invoices it produces. How its statements look, and how they treat a reversed payment, come from the statement settings described below.
 
 The through date is a civil date, as defined in [Wax Design Decision 12](../wax/WAX-0012-date-time-timezone-and-freeform-note-language.md), and the run compares it with the civil effective date of each transaction, so the cut-off is a comparison of days and does not depend on the zone of whoever starts the run. A transaction whose command supplied no effective date has one derived once, when it is written, from its occurred_at instant in the organization's business zone, so the same transaction falls on the same side of the same through date for everyone. The due date stamped on the invoices a run produces is a civil date as well.
 
 What a run produces follows from each client's remit model. It computes what is owed through the date, generates the statement document, and posts the period's transactions: the remittance that discharges the payable, and, under gross remit, the fee invoices that create client AR with the run's due date. The remittance posting discharges the payable in HiveAR's books and tells the agency what to pay; the physical disbursement from the trust bank account is the agency's own step, consistent with HiveAR being the AR subsystem rather than the bank. Because a run is initiated on demand for a chosen selection and through date, off-cycle situations need no separate mechanism: closing out a departing client, an expedited payout, and a correcting make-whole are each a statement run with the selection and through date that fit the case.
 
 An invoice, a remittance, and a statement each state one currency. A client whose debts are held in more than one currency receives a separate invoice, remittance, and statement for each, because Wax does not convert between currencies and no total mixes them, as [Wax Design Decision 34](../wax/WAX-0034-monetary-values-and-currency.md) provides. A single-currency installation states its one currency without anyone choosing it.
+
+## Statement Settings
+
+Every statement setting has an agency-wide value, and a client can override any of them. A run reads each setting from the client where the client has an override and from the agency where it has none, so an agency sets its practice once and records only the exceptions.
+
+## Washing a Payment and Its Reversal
+
+Washing means leaving a payment and its reversal off the statement that goes to the client, because together they come to nothing. Some agencies want both shown and others want a clean statement, so washing is a statement setting with three choices:
+
+> **No washing**: every payment and every reversal is reported.
+>
+> **Wash within the period**: a pair is left off only when the payment and the reversal both fall within the statement period. This is the choice that HiveAR ships.
+>
+> **Wash every known reversal**: a pair is left off whenever the reversal is on record when the run is made, even when it is dated after the period ended, as long as no earlier statement reported the payment. The reversal of a payment that the client has already seen is always reported.
+
+A washed payment and its reversal are both tagged with the run that washed them and flagged as not reported. The tag keeps the reversal, which falls within the next period when it is dated after this one, from appearing on the next statement by itself.
+
+## The Remittance Matches the Statement
+
+The amount remitted to a client always matches the client's statement, because clients expect the two to agree and check one against the other. Nothing that a statement reports is held back from the remittance. Under the first two choices a payment that was reversed after the period ended is therefore reported and remitted, and its reversal is reported on the next statement and reduces that remittance. An agency that does not want to remit such a payment chooses to wash every known reversal.
+
+An agency is expected to keep enough in its trust account to cover reversals of this kind. When a remittance is more than the client's money in trust as HiveAR's books show it, the run reports the shortfall and goes on. Whether and how an agency may keep money of its own in trust for this, or cover such a shortfall otherwise, is a question of trust accounting that needs verification by someone with standing in it, and this decision does not answer it.
 
 ## Client Statements
 
@@ -53,7 +75,7 @@ This decision covers the client aggregate, the operator-posted and automatic cli
 
 ## Implementation Phasing
 
-**HiveAR v1 (MVP):** The client as a two-sided posting-driven aggregate reusing the funds-held-and-owed model. The four operator-posted client transaction types and the automatic debtor-driven postings, with extensible transaction types. Invoice payment and client AR tracking with aging. The flat per-contract contingency rate with per-bucket commissionability. Net and gross remit. The statement run with manual initiation, user-defined frequency-code selection, through date, the washed-reversal option, and the due date, with the through date and the due date as civil dates and one currency stated on each invoice, remittance, and statement. The canned statement that lists its transactions.
+**HiveAR v1 (MVP):** The client as a two-sided posting-driven aggregate reusing the funds-held-and-owed model. The four operator-posted client transaction types and the automatic debtor-driven postings, with extensible transaction types. Invoice payment and client AR tracking with aging. The flat per-contract contingency rate with per-bucket commissionability. Net and gross remit. The statement run with manual initiation, user-defined frequency-code selection, through date, and the due date, the statement settings with their agency-wide values and client overrides, washing with its three choices, with the through date and the due date as civil dates and one currency stated on each invoice, remittance, and statement. The canned statement that lists its transactions.
 
 **HiveAR v2:** Tiered and graduated rate rules by age, balance, or cumulative recovery. The servicing fee models, including per-debt and per-seat billing, with the servicing contract type. Named-format accounting exports per [HiveAR Design Decision 6](HIVE-0006-gaap-journal-and-general-ledger.md). A configurable statement designer.
 
@@ -70,5 +92,7 @@ Variation lives in transaction types, not in a fixed balance set. New client-mon
 Adjustments and write-offs carry reason codes. Any manual correction or write-off to a client balance records a reason code from the [Wax Design Decision 20](../wax/WAX-0020-reason-code-registry.md) registry.
 
 Remittance and invoicing flow from the statement run. Contributors must not post remittances ad hoc outside a run; an off-cycle need is met by initiating a run for the chosen selection and through date.
+
+A statement setting is read from the client's override and otherwise from the agency's value. No run holds back from a remittance an amount that its statement reports, and every washed entry carries the run that washed it and the flag that it was not reported.
 
 A statement run compares civil dates and states one currency on each document. Contributors must not compare a through date with a recorded instant, and must not total across currencies.

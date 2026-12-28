@@ -2,9 +2,9 @@
 id: SHARED-0006
 title: "File Interface Engine"
 status: Accepted
-version: 2.0
+version: 2.1
 area: shared
-date: 2026-10-10
+date: 2026-12-27
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -30,6 +30,14 @@ Import Pipeline: Two Phases
 The import pipeline operates in two phases. In the load phase, the layout engine parses the source file and the mapping layer evaluates each parsed record against mapping rules and conditional logic, producing a queue of pending commands rather than raw source rows. For change imports, each command records the observed field value at evaluation time as a precondition. The staging area holds this command queue. Reviewers see commands expressed in domain terms: old and new values for field mutations, plain-language descriptions for domain operations.
 
 In the approval phase, the command handler processes each pending command. For change imports, the precondition is re-evaluated immediately before execution. Commands whose preconditions are no longer satisfied route to an exceptions queue rather than executing silently on stale data. The precondition check is optimistic concurrency applied at the file interface layer: it detects that another process modified the same record while the import sat in staging, and routes the conflict for human resolution rather than applying a potentially incorrect mutation.
+
+The Source File and the Staged Commands
+
+Every change that an import makes is recorded in the event store like any other change and is kept as the rest of it is. The source file and the staged commands are not such changes. The staged commands are a working copy that a reviewer reads before approving the import, and they are not part of the hash chain.
+
+The source file is kept as an encrypted document under [Wax Design Decision 30](../wax/WAX-0030-document-storage.md): its bytes sit outside the database, at the place the agency chose for documents, and its record in the database holds its name, its size, its location, and its content hash, so a changed file can be recognized. It is encrypted under a key of its own, because it covers many people. It is kept until the agency sets a retention period for imported files, and when one is destroyed the record shows that it existed, when it was destroyed, and under which policy. An agency backs up its document store together with the database. The import counts as a record that references its file, so opening the file takes the permission to read the import.
+
+The staged commands are cleared from the database once the import is finished, that is, when every command has been applied, skipped, or rejected. The import's own events keep the outcome of each line, and a rejected line can be read in the source file. Until then the staged values are personal data like any other and are encrypted.
 
 Exceptions Queue
 
@@ -107,7 +115,9 @@ HiveAR provides default post-record trigger registrations for new business and p
 
 ## Implementation Phasing
 
-**Wax v1 (MVP)**: Layout engine and native C# parser. Two-phase import pipeline with staging area, exceptions queue, and three-option resolution. Export engine (delta and inventory). Mapping and conditional logic layer. Post-record trigger interface. Pre-approval gate hook interface. Auto-approve configuration. Custom parser registration interface. Schema for import and export definitions. Not included in v1: layout designer UI, mapping designer UI, value translation table management UI.
+**Wax v1 (MVP)**: Layout engine and native C# parser. Two-phase import pipeline with staging area, exceptions queue, and three-option resolution. The staged commands cleared once the import is finished. Export engine (delta and inventory). Mapping and conditional logic layer. Post-record trigger interface. Pre-approval gate hook interface. Auto-approve configuration. Custom parser registration interface. Schema for import and export definitions. Not included in v1: layout designer UI, mapping designer UI, value translation table management UI.
+
+**Wax v2**: The source file kept as an encrypted document, and the staged values encrypted, as document storage and the encryption of personal data arrive.
 
 **HiveAR v1 (MVP)**: Import category registrations (net-new base class and four subtypes). Mandatory balancing gate for New Business and Payment imports. Aggregate registrations for debts, entities, and payments.
 

@@ -2,9 +2,9 @@
 id: WAX-0001
 title: "Enriched Event Sourcing"
 status: Accepted
-version: 2.4
+version: 2.5
 area: wax
-date: 2026-11-15
+date: 2026-12-03
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -118,6 +118,7 @@ Every event written to core.event will conform to the following schema. Module-s
 | schema_version | smallint | Yes | Revision of this event type's payload schema. Event-type-specific; starts at 1 and increments only on breaking changes. Included in the hash input. Semantics defined in [Wax Design Decision 26](WAX-0026-event-schema-versioning.md). |
 | aggregate_pk_ref | uuid | Yes | Primary key of the aggregate root this event belongs to. Polymorphic: resolved via aggregate_type. Not a traditional foreign key. See the aggregate callout in this decision. |
 | aggregate_type | text | Yes | Discriminator for aggregate_pk_ref. Identifies the aggregate root type (e.g., debt, entity, payment, payment_arrangement). |
+| organization_pk_ref | uuid | Conditional | The organization the event's aggregate belongs to, or null for an aggregate that belongs to the whole installation. Every event of a stream carries the same one. The row-level policies of [Wax Design Decision 18](WAX-0018-access-control.md) hold each organization's events apart by it. Part of the hashed content whenever it has a value. Not a database-level foreign key, so writing an event takes no lock on the organization's row. |
 | occurred_at | timestamptz | Yes | The instant at which the fact happened, as asserted by the actor or the source, stored in UTC. It equals recorded_at unless the command asserts an earlier instant, as when a fact is entered late, for example a payment received by mail and keyed days afterward. |
 | recorded_at | timestamptz | Yes | The instant the store wrote the row, stored in UTC. Assigned by the store and never supplied by a caller. |
 | actor_pk_ref | uuid | Yes | Primary key of the user or system process that caused the event. Polymorphic: resolved via actor_type. Not a traditional foreign key. |
