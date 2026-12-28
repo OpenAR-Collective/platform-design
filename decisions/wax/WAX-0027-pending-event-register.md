@@ -2,9 +2,9 @@
 id: WAX-0027
 title: "Pending Event Register"
 status: Accepted
-version: 1.1
+version: 1.2
 area: wax
-date: 2026-10-05
+date: 2026-12-07
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -27,7 +27,9 @@ This split delivers a practical payoff beyond auditability. The history of what 
 
 ## Register Entries
 
-A Register entry carries the target event type, the target aggregate key ring, optional parameter overrides, a due time, and a status of pending, fired, or cancelled. The entry holds no condition predicate of its own. Whether the fired event does anything is decided by the workflows that run when it fires, not by logic stored on the entry.
+A Register entry carries the target event type, the target aggregate key ring, optional parameter overrides, a due time, and a status of pending, fired, canceled, or failed. The entry holds no condition predicate of its own. Whether the fired event does anything is decided by the workflows that run when it fires, not by logic stored on the entry.
+
+An entry that can never fire, because its target aggregate no longer exists or refuses the event, is given up rather than tried forever. Giving it up is recorded as an event in core.event, as scheduling and cancellation are, and the entry takes a status of its own, failed, so it is never mistaken for one still pending. A firing that fails for any other reason is tried again, waiting at most an hour between attempts by default, and after ten failed attempts, the default limit, the entry is given up the same way.
 
 ## How a Due Time Is Derived
 
@@ -47,7 +49,7 @@ A fired event whose workflows find that conditions no longer warrant action simp
 
 A workflow may cancel pending entries through a cancel action with four breadths of targeting: a specific entry, all pending entries of a given event type for an aggregate, all pending entries in a classification group for an aggregate, and all pending entries for an aggregate regardless of type. The broader forms are resolved by query at fire time against the aggregate key the firing event already carries, so the firing event does not need to know which entries are pending in advance.
 
-The classification-group form is the one that future-proofs cancellation. Because group membership is resolved at fire time, a new event type added later under the same group is automatically swept by an existing cancellation workflow with no edit. A consumer who sends a cease-and-desist limiting contact to telephone can have a single cancel-all-physical-mail workflow void every pending letter, including letter types introduced after the workflow was written. A cancellation is itself recorded in core.event, and it records both the predicate it ran and the specific entries it voided, so the trail shows exactly what was cancelled rather than only the instruction that was issued.
+The classification-group form is the one that future-proofs cancellation. Because group membership is resolved at fire time, a new event type added later under the same group is automatically swept by an existing cancellation workflow with no edit. A consumer who sends a cease-and-desist limiting contact to telephone can have a single cancel-all-physical-mail workflow void every pending letter, including letter types introduced after the workflow was written. A cancellation is itself recorded in core.event, and it records both the predicate it ran and the specific entries it voided, so the trail shows exactly what was canceled rather than only the instruction that was issued.
 
 ## Classification and the Shared Trigger Registry
 

@@ -2,9 +2,9 @@
 id: WAX-0020
 title: "Reason Code Registry"
 status: Accepted
-version: 1.0
+version: 1.1
 area: wax
-date: 2026-08-30
+date: 2026-12-07
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -61,7 +61,7 @@ An agency that wants to contribute a locally created code to the canonical regis
 
 Every event written to core.event that represents a state change with a meaningful cause must include a reason_code_fk. Events without a reason code where one is applicable are incomplete audit records.
 
-Module authors must ship reason code seed data for every event type their module produces. Reason codes contributed by a module must include translations for all locales the module declares in its i18n compliance manifest.
+Module authors must ship reason code seed data for every event type their module produces. A reason code contributed by a module needs a translation in the installation's default locale, as every value in a module's seed data does under [Wax Design Decision 11](WAX-0011-internationalization-architecture-and-reference-value-system.md), and translations in other locales are optional.
 
 Canonical reason code proposals submitted via pull request must include seed data and translations for all locales covered by Collective-maintained language packs at the time of submission.
 
