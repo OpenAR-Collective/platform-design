@@ -2,9 +2,9 @@
 id: HIVE-0004
 title: "Debt Groups"
 status: Accepted
-version: 3.1
+version: 3.2
 area: hivear
-date: 2026-11-12
+date: 2026-12-29
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -35,7 +35,7 @@ The scheme is recorded on the debt when the debt is created and does not change 
 
 ## Identifiers
 
-A debt does not have to carry an account number. Debts and debt groups carry any number of typed identifiers, drawn from an identifier type registry that debt-type modules seed and the agency extends: a charge identifier, a claim number, a visit identifier, an invoice number, a patient number, a plate and state, a client reference. An identifier type has an internationalized name and a value type, and an assignment can relabel it for a client in the same way it relabels a level. The core requires no identifier. The identifiers a placement carries are what the find-or-create step uses to place a debt into its groups, and every identifier is searchable. A visit date is an identifier whose value is a civil date, as defined in [Wax Design Decision 12](../wax/WAX-0012-date-time-timezone-and-freeform-note-language.md). The other dates that describe a visit, a service, or a transaction belong to the structure that a debt-type module attaches under [HiveAR Design Decision 9](HIVE-0009-debt-type-structure-extension.md) and are not identifiers.
+A debt does not have to carry an account number. Debts and debt groups carry any number of typed identifiers, drawn from an identifier type registry that debt-type modules seed and the agency extends: a charge identifier, a claim number, a visit identifier, an invoice number, a patient number, a plate and state, a client reference. An identifier type has an internationalized name and a value type, and an assignment can relabel it for a client in the same way it relabels a level. The core requires no particular identifier. The ones that tell a client's debts apart are that client's debt key under [HiveAR Design Decision 18](HIVE-0018-debt-identification-and-re-placement.md). The identifiers a placement carries are what the find-or-create step uses to place a debt into its groups, and every identifier is searchable. A visit date is an identifier whose value is a civil date, as defined in [Wax Design Decision 12](../wax/WAX-0012-date-time-timezone-and-freeform-note-language.md). The other dates that describe a visit, a service, or a transaction belong to the structure that a debt-type module attaches under [HiveAR Design Decision 9](HIVE-0009-debt-type-structure-extension.md) and are not identifiers.
 
 ## Debt Group Schema
 
@@ -117,7 +117,7 @@ When debts are included in a legal case, the legal module sets is_locked to true
 
 **Legal module architecture**: the full legal case lifecycle, how debts are associated with cases, what happens to group membership and lock state during appeals and re-filings, and the interaction between legal status and debt status codes.
 
-**Debt lineage**: prior instances of a debt created by rollover or re-placement are a distinct concept from debt group membership. A prior instance relationship records that Debt B is a re-placement of Debt A. Prior instances are never simultaneously active. The display label for this relationship is Debt Lineage.
+**Debt lineage**: prior instances of a debt created by rollover or re-placement are a distinct concept from debt group membership. A prior instance relationship records that Debt B is a re-placement of Debt A. Prior instances are never simultaneously active. The display label for this relationship is Debt Lineage, and [HiveAR Design Decision 18](HIVE-0018-debt-identification-and-re-placement.md) says when a placement creates it.
 
 **Compliance unit**: when each charge is a debt, which level of the hierarchy a notice that a jurisdiction requires, a dispute, a cease-communication request, and a payment arrangement attach to, so that a charge-level debt does not multiply notices. The regional rules that bear on this need verification by someone with compliance standing. This is recorded as an open question.
 

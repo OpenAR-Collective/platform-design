@@ -2,9 +2,9 @@
 id: HIVE-0017
 title: "Contact Language and Accessible Formats"
 status: Proposed
-version: 0.1
+version: 0.2
 area: hivear
-date: 2026-12-28
+date: 2026-12-29
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -85,13 +85,13 @@ When a debt is returned to the client, sold, or placed with an attorney, the pre
 
 ## What This Decision Does Not Specify
 
-This decision states no jurisdiction's rule. Some jurisdictions may require a collector to ask for or record a language, to pass it along, to offer a notice in a given language or form, or to make its communications accessible (needs verification by someone with compliance standing). Such a rule is Compliance Pack content that reads these records. Translating letters, choosing a template by language, routing a call to a collector who speaks the language, and working with interpreters belong to the communications modules, which remain an open question in [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md). Whether a client's restrictions on the use of its data may keep a preference from reaching another client's debts is part of the open question there on such restrictions.
+This decision states no jurisdiction's rule. Some jurisdictions may require a collector to ask for or record a language, to pass it along, to offer a notice in a given language or form, or to make its communications accessible (needs verification by someone with compliance standing). Such a rule is Compliance Pack content that reads these records. Translating letters, choosing a template by language, routing a call to a collector who speaks the language, and working with interpreters belong to the communications modules, which remain an open question in [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md). When a client forbids mixing its consumers' data with other clients', a preference does not cross that line, as HiveAR Design Decision 2 describes.
 
 ## Implementation Phasing
 
-**HiveAR v1 (MVP):** Spoken and written languages, format requests, and attempts to ask, each with its history and provenance. The rule that the person's word wins. The display before a contact. The language and the format used, recorded with every contact. The fields accepted with a placement.
+**HiveAR v1 (MVP):** Spoken and written languages, format requests, and attempts to ask, each with its history and provenance. The rule that the person's word wins. The display before a contact. The language and the format used, recorded with every contact. The fields accepted with a placement. One preference across linked records.
 
-**HiveAR v2:** The hold and the list for automated letters and messages, as the communications modules arrive. The preferences sent along with returns, sales, and attorney placements. One preference across linked records, as entity matching arrives.
+**HiveAR v2:** The hold and the list for automated letters and messages, as the communications modules arrive. The preferences sent along with returns, sales, and attorney placements.
 
 **Breaking change risk: LOW.** The records are additive. The parts to get right from the start are the state of asking and the language and format recorded with each contact, because neither can be reconstructed for past contacts.
 

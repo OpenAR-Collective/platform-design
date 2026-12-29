@@ -2,9 +2,9 @@
 id: HIVE-0007
 title: "Payment Application and Waterfall"
 status: Accepted
-version: 4.1
+version: 4.2
 area: hivear
-date: 2026-12-07
+date: 2026-12-29
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -53,7 +53,7 @@ The distribution rules across debts have three edge cases, and each has one answ
 
 ## Money That Cannot Be Applied
 
-Money that no eligible amount takes becomes a credit on the payer's credit balance of [HiveAR Design Decision 6](HIVE-0006-gaap-journal-and-general-ledger.md), which belongs to the payer and to no debt. Money that no direction covers reaches only the amounts that the section on multiple debts allows within the scope of its distribution rule, and what those amounts cannot take becomes the payer's credit. When it can reach nothing, such as when every debt in its scope is in dispute or no debt is open, all of it becomes the payer's credit. A refund of a credit goes to the payer. The agency may apply a credit, without a new direction, to wherever the money could go when it was paid: the debts or groups that the payer directed it to, the debt or group that the payment was posted against where that counted as the payer's direction, or, for money that the payer did not direct, the debts within the payment's scope that the payer is responsible for. Any other application of a credit takes the payer's direction.
+Money that no eligible amount takes becomes a credit on the payer's credit balance of [HiveAR Design Decision 6](HIVE-0006-gaap-journal-and-general-ledger.md), which belongs to the payer and to no debt. Money that no direction covers reaches only the amounts that the section on multiple debts allows within the scope of its distribution rule, and what those amounts cannot take becomes the payer's credit. When it can reach nothing, such as when every debt in its scope is in dispute or no debt is open, all of it becomes the payer's credit. A payment in a client's file that names a closed debt is the exception: when the client's setting under [HiveAR Design Decision 18](HIVE-0018-debt-identification-and-re-placement.md) lets it through, naming the debt counts as the payer's direction to it, and the payment reaches that debt although it is closed. A refund of a credit goes to the payer. The agency may apply a credit, without a new direction, to wherever the money could go when it was paid: the debts or groups that the payer directed it to, the debt or group that the payment was posted against where that counted as the payer's direction, or, for money that the payer did not direct, the debts within the payment's scope that the payer is responsible for. Any other application of a credit takes the payer's direction.
 
 When a directed part gives a debt or a group more than it can take, the excess is not moved to a debt that the part does not name, because the payer did not direct it there. It becomes the payer's credit. An agency setting, off by default, treats such an excess as money that no direction covers instead, so that it is spread by the distribution rule within its scope, and only to debts that the payer is responsible for, like any money that no direction covers. The excess lies beyond what the payer's direction reaches, so treating it as undirected money relaxes none of the rules above. A Compliance Pack can publish its own value for the setting, which stays flagged until someone with compliance standing verifies it, and the platform shows an agency value that is looser than its pack's, as it does for the setting on partly disputed debts.
 

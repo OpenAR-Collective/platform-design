@@ -2,9 +2,9 @@
 id: HIVE-0013
 title: "Compliance Coverage for Collections"
 status: Proposed
-version: 0.2
+version: 0.3
 area: hivear
-date: 2026-12-28
+date: 2026-12-29
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -27,7 +27,7 @@ The compliance test of Wax Design Decision 8 sends to a Compliance Pack every ru
 
 A debt is covered when every jurisdiction in its debtor's scope, which the next section describes, is covered under Wax Design Decision 8. Each jurisdiction in scope counts, which is the cautious reading, so a debtor who may be in either of two states is covered only when both are. A pack that declares itself partial for its jurisdiction, such as a state pack that carries only that state's licensing values, applies those values but covers nothing in the coverage check, as Wax Design Decision 8 provides.
 
-The check runs when a debt is created, before any collector activity begins and before entity matching runs, as [HiveAR Design Decision 2](HIVE-0002-entity-matching-golden-record-and-locale-aware-identity-resolution.md) describes. A debt that is not covered is closed as unsupported, or sent to a review queue where the agency's policy chooses review, so that a specialist can take it or a compliance reviewer can look at it before anyone works it. The check runs again whenever coverage changes, because a pack is installed or removed or an override is set or lifted, and whenever the debtor's scope changes. A debt that was closed as unsupported can be reopened once its jurisdictions are covered. A debt already in collection whose debtor may now be in a jurisdiction that is not covered goes to review rather than closing, so that work in progress is not dropped without a person looking at it.
+The check runs when a debt is created, before any collector activity begins and before any link to a person on file is made, as [HiveAR Design Decision 2](HIVE-0002-entity-matching-golden-record-and-locale-aware-identity-resolution.md) describes. A debt that is not covered is closed as unsupported, or sent to a review queue where the agency's policy chooses review, so that a specialist can take it or a compliance reviewer can look at it before anyone works it. The check runs again whenever coverage changes, because a pack is installed or removed or an override is set or lifted, and whenever the debtor's scope changes. A debt that was closed as unsupported can be reopened once its jurisdictions are covered. A debt already in collection whose debtor may now be in a jurisdiction that is not covered goes to review rather than closing, so that work in progress is not dropped without a person looking at it.
 
 ## The Subjects a Collections Pack Answers
 

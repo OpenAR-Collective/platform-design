@@ -2,9 +2,9 @@
 id: HIVE-0001
 title: "Entity Data Model, Person, Business, and Entity Relationships"
 status: Accepted
-version: 2.2
+version: 2.3
 area: hivear
-date: 2026-12-27
+date: 2026-12-29
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -61,7 +61,7 @@ A bridge table between two entity records defines their relationship. This is th
 >
 > **entity_b_fk**: the other entity in the relationship.
 >
-> **relationship_type_fk**: reference value defining the relationship type: spouse, parent, child, sibling, employer, employee, attorney, authorized_representative, guarantor, co_signer, and others as defined by modules and agency configuration.
+> **relationship_type_fk**: reference value defining the relationship type: spouse, parent, child, sibling, employer, employee, attorney, authorized_representative, guarantor, co_signer, same_person, and others as defined by modules and agency configuration.
 >
 > **entity_a_role_fk**: optional label for entity A's role in this specific relationship when the type alone is insufficient.
 >
@@ -74,6 +74,8 @@ A bridge table between two entity records defines their relationship. This is th
 > **created_at, updated_at, created_by_user_fk, updated_by_user_fk**: standard audit fields.
 
 When viewing a person record, the entity relationship panel surfaces related entities and their relationship types. A spouse relationship shows Jane with role spouse. An employer relationship shows ACME Corp. An agent viewing John's entity record can see that Jane exists as John's spouse and navigate to Jane's entity record to see her summary. Jane's debts are not shown on John's record unless John has a direct entity-to-debt relationship on those debts.
+
+The same_person type is reserved for two records of one person that a client's restrictions keep apart. It is not a way to merge records, and [HiveAR Design Decision 2](HIVE-0002-entity-matching-golden-record-and-locale-aware-identity-resolution.md) says when it is used and what it shares.
 
 ## Entity-to-Debt Relationships and Role Types
 
@@ -139,7 +141,7 @@ Aggregate fields are calculated when they are read, not maintained by workflows.
 
 ## Side Notes Captured For Future Discussion
 
-**Debt lineage**: prior instances of a debt (rollover, re-placement) need a separate relationship mechanism distinct from entity-to-debt relationships. The label for this mechanism is Debt Lineage.
+**Debt lineage**: prior instances of a debt (rollover, re-placement) need a separate relationship mechanism distinct from entity-to-debt relationships. The label for this mechanism is Debt Lineage. [HiveAR Design Decision 18](HIVE-0018-debt-identification-and-re-placement.md) makes a re-placement a new debt related to the earlier one, and what else travels with it remains open.
 
 **Itemization and service lines**: whether a charge is itself a debt, or only part of the itemization that supports one, depends on how the client tracks balances, as [HiveAR Design Decision 5](HIVE-0005-debt-structure-and-balance-composition.md) describes. An itemization is a core structure of static lines attached to the debt, and a debt-type module extends its lines, as a hospital's service lines do under [HiveAR Design Decision 9](HIVE-0009-debt-type-structure-extension.md). A charge that the client collects against is a debt, grouped with its siblings under [HiveAR Design Decision 4](HIVE-0004-debt-groups.md).
 
