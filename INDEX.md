@@ -69,6 +69,7 @@ An AI assistant helping with this repository should read this index first, then 
 - **[HIVE-0014](decisions/hivear/HIVE-0014-collections-module-types-and-the-seed-package.md)** Collections Module Types and the Seed Package. HiveAR will define the module types that belong to collections and the content of the seed package that holds the shared collections primitives, which Wax Design Decision 8 and Wax Design Decision 33 defined until this decision moved them out of the framework.
 - **[HIVE-0015](decisions/hivear/HIVE-0015-contracts.md)** Contracts. HiveAR will keep each contract as a record of its own that holds the terms on which the agency works the debts it governs: a contract type, a currency, a commission rate, and the settings that the other decisions place on the contract.
 - **[HIVE-0016](decisions/hivear/HIVE-0016-roles-and-permissions.md)** Roles and Permissions. HiveAR will control access to its commands and queries through the mechanism of Wax Design Decision 18 and add no mechanism of its own.
+- **[HIVE-0017](decisions/hivear/HIVE-0017-contact-language-and-accessible-formats.md)** Contact Language and Accessible Formats. HiveAR will record the language in which a person wants to be spoken to, the language in which the person wants to be written to, and any accessible format the person needs, such as large print, Braille, or audio.
 
 ## Module Decisions: Debt-Purchase
 

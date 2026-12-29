@@ -2,9 +2,9 @@
 id: HIVE-0003
 title: "Demographic History, Golden Record, and Contact Intelligence"
 status: Accepted
-version: 2.1
+version: 2.2
 area: hivear
-date: 2026-11-12
+date: 2026-12-28
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -44,6 +44,8 @@ Demographic history is organized in separate tables per attribute type rather th
 Every row in every attribute history table carries: entity_fk, source_type_fk (client, skip_trace_vendor, credit_bureau, agency_verified, consumer_provided, court_record, and others), source_identifier (which specific client or vendor), recency_date (from the source file or defaulted to load date), load_batch_fk (which import batch introduced this record), debt_fk (which debt it arrived with, if applicable), current_composite_score, tier (gold, silver, or void), bad_flag, bad_flag_actor_fk, bad_flagged_at, and standard created_at, updated_at audit fields.
 
 The location_type of an address, a phone, or an email is its role, where it reaches the party, as the source reported it or as the party or a collector recorded it, and it is unknown when no one has said. Its values come from a registry that the core seeds with home, work, other, and unknown, and personal for email, and that packs and agencies extend, such as with a seasonal home, a headquarters, an accounting office, an executive office, or a branch. A contact permission under [HiveAR Design Decision 10](HIVE-0010-contact-windows-frequency-and-permission.md) that names a kind of contact point names a role from the same registry, such as a request not to be called at work, while the phone_type tells a cell phone from a landline.
+
+A person's language preferences and accessible-format requests keep their history in the same way under [HiveAR Design Decision 17](HIVE-0017-contact-language-and-accessible-formats.md). They are not scored or tiered, because the person's own most recent statement decides them.
 
 ## Four Scoring Dimensions
 

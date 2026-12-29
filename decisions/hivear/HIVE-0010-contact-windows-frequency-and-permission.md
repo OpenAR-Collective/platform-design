@@ -2,9 +2,9 @@
 id: HIVE-0010
 title: "Contact Windows, Frequency, and Permission"
 status: Proposed
-version: 0.2
+version: 0.3
 area: hivear
-date: 2026-12-27
+date: 2026-12-28
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -89,7 +89,7 @@ Whether a blocked contact can be overridden in the moment is an agency setting, 
 
 ## Scope and What Branches Off
 
-This decision defines the mechanisms and states no jurisdiction's values. The restrictions that a party places on contact, such as a request to stop, to use only one channel, or not to be contacted at work, are refusals under the contact permission. It does not define the communications module, whose channels and integrations remain on the module roadmap.
+This decision defines the mechanisms and states no jurisdiction's values. The restrictions that a party places on contact, such as a request to stop, to use only one channel, or not to be contacted at work, are refusals under the contact permission. The language and the accessible format that a party asks for are not permissions. [HiveAR Design Decision 17](HIVE-0017-contact-language-and-accessible-formats.md) records them, shows them to whoever is about to make the contact, and records the language and the format used beside the evidence of the check. This decision does not define the communications module, whose channels and integrations remain on the module roadmap.
 
 ## Implementation Phasing
 
