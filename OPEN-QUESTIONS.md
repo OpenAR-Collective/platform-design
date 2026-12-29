@@ -206,20 +206,8 @@ Version targets indicate when the item is expected to ship, not when the decisio
 **Technical:** Whether an object-relational mapper should handle any read-side queries, such as the queries behind screens and reports over read models, which [WAX-0003](decisions/wax/WAX-0003-database-platform.md) otherwise writes in plain SQL. An ORM returns only where a measured test, run against the plain SQL equivalent of the same queries, shows that it earns its place in database cost, application cost, and the code there is to maintain. The October 2026 test measured an ORM on the command path only, where it lost on every workload, and no read-side query has been measured.
 **Target:** Wax v2.
 
-### Combining Compliance Packs across jurisdiction layers
-
-**Technical:** How a federal Compliance Pack and a state pack combine when both speak to one subject, and which one controls. How a pack says that a child jurisdiction adds nothing or has not been researched is answered by the child marks of [WAX-0008](decisions/wax/WAX-0008-extensibility-construct-nomenclature.md), and how a pack says that it found no rule on one subject within a jurisdiction it has researched remains open. Builds on [WAX-0008](decisions/wax/WAX-0008-extensibility-construct-nomenclature.md) and [MOD-US-0001](decisions/modules/united-states/MOD-US-0001-itemization-date-and-validation-itemization.md).
-**From experience:** When a federal rule and a state rule differ on the same point, how does your company decide which one governs, and who signs off on that choice?
-**Target:** Wax v2.
-
 ### Pack updates and merges
 
 **Technical:** The format of a pack update, the sequence of rule changes by which a publisher delivers a new version of a pack, each naming the stable identifier of the rule it adds, changes, or retires, and the merge tool that brings an update into an agency's instance under [WAX-0011](decisions/wax/WAX-0011-internationalization-architecture-and-reference-value-system.md): how it shows each change against the base version and the instance, how a conflict is resolved rule by rule, how it previews the effect on live records, and how it fetches a deleted base version from its publisher. A pack update is not a database schema migration.
 **From experience:** When a vendor ships a new version of the codes, letters, or rules you have customized, how do you find out what changed, and how do you keep your own changes?
-**Target:** Wax v2.
-
-### Jurisdictions below the subdivision level
-
-**Technical:** How a pack for a jurisdiction below a country's states or provinces, such as a city or a county with rules of its own, is identified, since the ISO 3166 codes that the pack identifiers of [WAX-0008](decisions/wax/WAX-0008-extensibility-construct-nomenclature.md) use stop at subdivisions, while the jurisdiction tree already gives such a jurisdiction a place as a child of its state or province. Some collection rules are local, such as a city's license for collection agencies that [MOD-US-0006](decisions/modules/united-states/MOD-US-0006-state-collection-licensing.md) notes, and which local rules exist needs verification.
-**From experience:** Do you hold a city or county license or follow a local rule for collection, and how do you track it today?
 **Target:** Wax v2.

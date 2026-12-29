@@ -2,7 +2,7 @@
 id: HIVE-0010
 title: "Contact Windows, Frequency, and Permission"
 status: Proposed
-version: 0.3
+version: 0.4
 area: hivear
 date: 2026-12-28
 supersedes: none
@@ -71,7 +71,7 @@ The check does not refuse a contact because the party is not responsible for the
 
 ## Which Rules Apply
 
-The rules that apply to a contact are those of every Compliance Pack that governs the debt, such as the federal pack and the pack for the state in which the debtor lives, together with the agency's own rules. A rule names the debts it governs by their standardized properties under [HiveAR Design Decision 9](HIVE-0009-debt-type-structure-extension.md), such as the regulatory nature flag that each debt carries, consumer or commercial, so a rule written for consumer debt never reaches a debt flagged commercial. A contact is permitted only when all of them permit it, so the strictest window and the lowest limit govern, and no pack has to know about another. A contact is refused while the pack for any level above a jurisdiction that governs the debt is missing, as when a state's pack is installed without the federal one, because the coverage check of [Wax Design Decision 8](../wax/WAX-0008-extensibility-construct-nomenclature.md) does not count the state as covered then, and a check that knew only the state's rules could permit what the federal rules do not. Which packs govern a debt, and how a federal pack and a state pack combine when they define the same thing differently, remain open questions, but windows and limits need no further choice under this rule.
+The rules that apply to a contact are those of every Compliance Pack that governs the debt, such as the federal pack and the pack for the state in which the debtor lives, together with the agency's own rules. A rule names the debts it governs by their standardized properties under [HiveAR Design Decision 9](HIVE-0009-debt-type-structure-extension.md), such as the regulatory nature flag that each debt carries, consumer or commercial, so a rule written for consumer debt never reaches a debt flagged commercial. A contact is permitted only when all of them permit it, so the strictest window and the lowest limit govern, and no pack has to know about another. A contact is refused while the pack for any level above a jurisdiction that governs the debt is missing, as when a state's pack is installed without the federal one, because the coverage check of [Wax Design Decision 8](../wax/WAX-0008-extensibility-construct-nomenclature.md) does not count the state as covered then, and a check that knew only the state's rules could permit what the federal rules do not. Which packs govern a debt follows from the debtor's scope under [HiveAR Design Decision 13](HIVE-0013-compliance-coverage-for-collections.md). Checking every rule is the default way that packs combine under [Wax Design Decision 35](../wax/WAX-0035-compliance-pack-findings-completeness-and-combination.md), so windows and limits need no further choice, unless a rule in a parent's pack says that it gives way to a child's.
 
 An agency can add its own rules in the same shapes, for a client's contract or for its own policy, and they can only narrow what is permitted. A Compliance Pack's values are the agency's to edit once installed, as Wax Design Decision 11 describes, so the platform will show wherever an agency's value is looser than the value its pack published, and every change to a value is versioned under [Wax Design Decision 21](../wax/WAX-0021-configuration-management-and-environment-lifecycle.md).
 

@@ -2,9 +2,9 @@
 id: HIVE-0011
 title: "Collector Licensing"
 status: Proposed
-version: 0.2
+version: 0.3
 area: hivear
-date: 2026-11-13
+date: 2026-12-28
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -27,7 +27,7 @@ Licensing is separate from compliance coverage, which Wax Design Decision 8 comp
 >
 > **Holder**: the organization of [Wax Design Decision 19](../wax/WAX-0019-organizational-model.md), the legal entity that collects. In later versions a holder can also be an office of the organization or an individual collector, because some jurisdictions license each location or each person (needs verification).
 >
-> **Jurisdiction**: named by the ISO 3166 codes that Compliance Pack identifiers use, such as us.wa for Washington.
+> **Jurisdiction**: named by the codes that Compliance Pack identifiers use, such as us.wa for Washington or us.ny.local_3651000 for New York City.
 >
 > **Kind**: a license, a registration, a bond filing, a notification, an exemption, or a determination. An exemption names the exemption of the requirement that it relies on and records who claimed it and on what evidence. A determination records the agency's own finding that no requirement of the jurisdiction reaches the debts in its scope, with its basis, such as counsel's opinion or the agency's reading of named sources, who made it, and when, and it can carry a review date that is warned of like an expiry. A determination counts only where the governing packs leave the jurisdiction's requirements not yet researched or mark them unclear, and it stops counting once a pack states a requirement that reaches the debts in its scope.
 >

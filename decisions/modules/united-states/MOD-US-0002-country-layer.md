@@ -2,9 +2,9 @@
 id: MOD-US-0002
 title: "Country Layer: Locale Module, Region Pack, and Language Packs"
 status: Proposed
-version: 0.1
+version: 0.2
 area: module:united-states
-date: 2026-11-12
+date: 2026-12-28
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -38,6 +38,8 @@ The module is identified as oar.core.us_locale, has the module type locale, and 
 > **Time zone resolution**: given a US address or a US phone number, the module returns the IANA zone or zones it can lie in. It resolves an address by its state, and by its ZIP Code where the state spans more than one zone or keeps different rules within it, as in Arizona, where most of the state keeps standard time all year. It resolves a phone number by its area code, and an area code that covers more than one zone returns each of them. This is how a rule finds the debtor's zone, which [Wax Design Decision 12](../../wax/WAX-0012-date-time-timezone-and-freeform-note-language.md) says governs permitted contact times. Which candidate a rule must honor, when the address and the phone point to different zones, is compliance and belongs to compliance.us.
 >
 > **Jurisdiction from a phone number**: the module also returns the state or territory to which a geographic area code is assigned, so that the area code's state enters a debtor's scope under [HiveAR Design Decision 13](../../hivear/HIVE-0013-compliance-coverage-for-collections.md) until the debtor's location is verified, and it returns none for a code that is not geographic, such as a toll-free code, or for a code assigned outside the United States.
+>
+> **Local places from an address**: given a US address and the local places that a state's pack lists, the module returns each listed place that the address may lie in. It compares the address's ZIP Code with the ZIP Codes that touch each place, and it returns the place when the code only partly overlaps, because the city in a mailing address is not a reliable sign of which city's limits the address lies in.
 
 ## The Region Pack region.us
 
@@ -53,6 +55,8 @@ The pack is identified as region.us and is data only.
 >
 > **Federal holiday calendar**: a calendar in the shape that Wax Design Decision 12 defines, with Saturday and Sunday as weekend days and the federal holidays as non-working dates, versioned by effective date, for rules that count business days to name. A court's own holidays belong to the legal module's Boilerplate Pack for that state.
 >
+> **Local place codes**: the geographic identifiers that the United States Census Bureau publishes, called GEOIDs, as the code list for local places under Wax Design Decision 8. A county or its equivalent has five digits, a place such as a city has seven, and a county subdivision such as a town has ten, so no two kinds of place share a code. New York City is 3651000. The pack also carries, for each local place that a state's pack lists, the ZIP Codes that touch it.
+>
 > **Locale defaults**: US English as the default language. The organization's business zone is set at installation under Wax Design Decision 12 and does not come from the pack.
 
 ## The Language Packs
@@ -65,6 +69,8 @@ Under the jurisdiction tree of [Wax Design Decision 8](../../wax/WAX-0008-extens
 
 The federal Compliance Pack, compliance.us, marks every one of these children as not yet researched, because no state or territory pack has been published, which is the cautious default. A debt whose debtor may be in any of them is therefore held under HiveAR Design Decision 13 until the agency installs that jurisdiction's pack, designates a pack of its own, or records an override. As the Collective publishes a jurisdiction's pack, a delivered update to compliance.us marks it as having its own pack, with the pack's identifier and version, or as checked with nothing to add.
 
+Each state gets one decision of this family for its Compliance Pack, under the next free MOD-US number, that answers every subject on the list of HiveAR Design Decision 13. A local place with rules of its own gets a decision of its own in the same shape. The federal pack answers the same list, across the decisions of this family that state federal rules. The [jurisdiction template](../../../templates/jurisdiction-decision.md) is the starting point for both. The licensing values of [United States Module Design Decision 6](MOD-US-0006-state-collection-licensing.md) stay where they are, so a state's decision links to its row there and does not repeat it.
+
 ## What the Country Layer Leaves to Other Packs
 
 The country layer stops where compliance and procedure begin. A rule about when a Social Security number may be shown, which zone a contact rule honors, when and how often a debtor may be contacted, or what a notice must say belongs to compliance.us or to a state's Compliance Pack. A state's court case flow belongs to the legal module's Boilerplate Pack for that state. Starting statuses, roles, workflows, and letters belong to the US Boilerplate Pack. External data services, such as a national change of address service or skip tracing, are Vendor Integration Modules.
@@ -73,7 +79,7 @@ The country layer stops where compliance and procedure begin. A rule about when 
 
 **HiveAR v1 (MVP):** The Locale Module's name, identity number, and address tables with their validation and completeness rules, US phone validation and display, the matching field registry, time zone resolution, and the state of an area code. The Region Pack with the dollar, the display formats, the zones, and the federal holiday calendar. US English.
 
-**HiveAR v2:** The USPS CASS address standardization action type and US Spanish.
+**HiveAR v2:** The USPS CASS address standardization action type and US Spanish. The local place codes and the lookup of local places from an address, with the coverage check of HiveAR Design Decision 13.
 
 **HiveAR v3+:** Further identity number types or address forms if practice shows a need for them.
 

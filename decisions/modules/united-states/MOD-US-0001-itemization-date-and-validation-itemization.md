@@ -2,9 +2,9 @@
 id: MOD-US-0001
 title: "Itemization Date and Validation Itemization"
 status: Proposed
-version: 0.1
+version: 0.2
 area: module:united-states
-date: 2026-10-10
+date: 2026-12-28
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -45,7 +45,7 @@ The federal Compliance Pack contributes a disclosure template for the amounts of
 
 ## Scope and What Branches Off
 
-This decision covers the reference date and the amounts. It does not cover the rest of the validation information, such as the creditor's name and the account number, if any, on the itemization date, or the timing and the delivery of the notice. Each is for a later decision of this family. The creditor and the account number on the itemization date depend on HiveAR keeping dated history of the creditor and of the debt's identifiers, which a later decision will address. The rules of a state that add to the federal ones belong to the decisions on the state packs. How a federal pack and a state pack combine when both speak to one subject is an open question, as is whether the candidate reference dates can extend beyond these five for another jurisdiction.
+This decision covers the reference date and the amounts. It does not cover the rest of the validation information, such as the creditor's name and the account number, if any, on the itemization date, or the timing and the delivery of the notice. Each is for a later decision of this family. The creditor and the account number on the itemization date depend on HiveAR keeping dated history of the creditor and of the debt's identifiers, which a later decision will address. The rules of a state that add to the federal ones belong to the decisions on the state packs. [Wax Design Decision 35](../../wax/WAX-0035-compliance-pack-findings-completeness-and-combination.md) says how a federal pack and a state pack combine when both speak to one subject. Whether the candidate reference dates can extend beyond these five for another jurisdiction is an open question.
 
 ## Status of the Content
 
