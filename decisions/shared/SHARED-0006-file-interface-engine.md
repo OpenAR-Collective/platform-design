@@ -2,9 +2,9 @@
 id: SHARED-0006
 title: "File Interface Engine"
 status: Accepted
-version: 2.1
+version: 2.2
 area: shared
-date: 2026-12-27
+date: 2026-12-29
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -42,6 +42,12 @@ The staged commands are cleared from the database once the import is finished, t
 Exceptions Queue
 
 The exceptions queue holds commands from change imports whose preconditions were no longer satisfied at execution time. The reviewer can drill into exceptions by aggregate, command type, or field. Three resolution options are available: apply anyway (override the precondition check and execute the command), skip (cancel the pending command without applying it), and re-evaluate (run the mapping rules against the current state of the record to produce a new pending command if the rules still fire). Demographic field conflicts on change imports are resolved by the golden record engine rather than the exceptions queue; see the HiveAR Layer section below.
+
+Held Records
+
+A domain layer or a module can register a record check with an import category. The check runs in the load phase, after the mapping rules, and can hold a record by returning a reason and the resolutions it offers. A held record's command stays in staging and is not applied, while the approval of the file applies the rest. Someone with the permission resolves each held record, the resolution is recorded with who, when, and why, and a released record passes its checks again before it is applied. Holding a record is not a failure of the file: a pre-approval gate still judges the file as a whole and counts the held records in it. An import with a held record is not finished, so its staged commands for the held records remain until each is applied or rejected. Automatic approval applies the records that passed and leaves the held ones waiting.
+
+Held records differ from the exceptions queue, which receives commands of a change import whose record changed after staging. Both appear on the same list of work for a person.
 
 Export Engine
 
@@ -89,6 +95,8 @@ New Business Import: produces debt creation commands. Inherits net-new pipeline 
 
 Payment Import: produces payment posting commands. Inherits net-new pipeline behavior. Adds the mandatory balancing gate. Control totals typically represent net payment amounts balanced to a bank deposit register or client remittance total.
 
+HiveAR registers two record checks. One finds the debt that each record names by the client's debt key and catches duplicates, as [HiveAR Design Decision 18](../hivear/HIVE-0018-debt-identification-and-re-placement.md) describes, on every import that names a debt. The other proposes the person for each party on a new debt, as [HiveAR Design Decision 2](../hivear/HIVE-0002-entity-matching-golden-record-and-locale-aware-identity-resolution.md) describes.
+
 Change Import is a distinct class, not a subclass of net-new. It produces field mutation and domain action commands against existing records of any aggregate type. Precondition checking applies to all commands. Staging review presents the full pending command set as a diff before approval. The exceptions queue and three-option resolution are specific to this class. Domain operations such as removing a debt from a debt group or marking a user inactive are expressed as pending commands alongside field mutations, not as a separate mechanism.
 
 Mandatory Balancing Gate
@@ -115,13 +123,13 @@ HiveAR provides default post-record trigger registrations for new business and p
 
 ## Implementation Phasing
 
-**Wax v1 (MVP)**: Layout engine and native C# parser. Two-phase import pipeline with staging area, exceptions queue, and three-option resolution. The staged commands cleared once the import is finished. Export engine (delta and inventory). Mapping and conditional logic layer. Post-record trigger interface. Pre-approval gate hook interface. Auto-approve configuration. Custom parser registration interface. Schema for import and export definitions. Not included in v1: layout designer UI, mapping designer UI, value translation table management UI.
+**Wax v1 (MVP)**: Layout engine and native C# parser. Two-phase import pipeline with staging area, exceptions queue, and three-option resolution. The staged commands cleared once the import is finished. Export engine (delta and inventory). Mapping and conditional logic layer. Post-record trigger interface. Pre-approval gate hook interface. Record checks and held records. Auto-approve configuration. Custom parser registration interface. Schema for import and export definitions. Not included in v1: layout designer UI, mapping designer UI, value translation table management UI.
 
 **Wax v2**: The source file kept as an encrypted document, and the staged values encrypted, as document storage and the encryption of personal data arrive.
 
-**HiveAR v1 (MVP)**: Import category registrations (net-new base class and four subtypes). Mandatory balancing gate for New Business and Payment imports. Aggregate registrations for debts, entities, and payments.
+**HiveAR v1 (MVP)**: Import category registrations (net-new base class and four subtypes). Mandatory balancing gate for New Business and Payment imports. Aggregate registrations for debts, entities, and payments. The record checks for debts and for people.
 
-**HiveAR v2**: Layout designer UI. Mapping designer UI. Value translation table management UI. Inventory file reconciliation and exception reporting. AR-specific post-record trigger defaults. The optional itemization check at new business import.
+**HiveAR v2**: Layout designer UI. Mapping designer UI. Value translation table management UI. Inventory file reconciliation and exception reporting, with the full inventory file and its limits. AR-specific post-record trigger defaults. The optional itemization check at new business import.
 
 Breaking change risk: LOW. The pipeline architecture and import and export definition schema are stable. UI tooling additions in v2 do not require schema migration or interface changes in v1 code.
 
