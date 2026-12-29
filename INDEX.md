@@ -50,6 +50,7 @@ An AI assistant helping with this repository should read this index first, then 
 - **[WAX-0032](decisions/wax/WAX-0032-reporting-and-business-intelligence.md)** Reporting and Business Intelligence. Wax will not build a reporting or business intelligence engine.
 - **[WAX-0033](decisions/wax/WAX-0033-module-composition-model.md)** Module Composition Model. Wax modules will compose from a shared pool of primitive definitions rather than redefining the primitives they have in common.
 - **[WAX-0034](decisions/wax/WAX-0034-monetary-values-and-currency.md)** Monetary Values and Currency. Wax will represent every monetary value as a typed quantity: an exact decimal amount together with an ISO 4217 currency code, carried together everywhere the value appears, in event payloads, authoritative state tables, read models, and user-defined fields.
+- **[WAX-0035](decisions/wax/WAX-0035-compliance-pack-findings-completeness-and-combination.md)** Compliance Pack Findings, Completeness, and Combination. Every Compliance Pack will record a finding on each subject of a list that the domain layer publishes, and a pack will count as complete for its jurisdiction only when no subject on the list is left unresearched.
 
 ## HiveAR Domain Decisions
 

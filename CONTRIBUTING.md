@@ -39,6 +39,7 @@ Rules:
 - **Every decision file has a `## Decision` section** stating the commitment in the first paragraph. Reasoning, alternatives considered, an Implementation Phasing section, and an Implications for Contributors section follow the pattern of the existing files.
 - **Revising versus superseding.** Same question, refined answer: edit the file in place and raise the major version. Reversed answer or reframed question: a new decision file names the old ID in `supersedes`, and the old file's status changes to Superseded. The maintainer makes the call when it is close. Prior versions remain in the Git history, which is never rewritten.
 - **Cross-references** use the decision's full name as link text, linking to the file by relative path, as the existing files do.
+- **A jurisdiction's rules follow a template.** A decision that states the rules of one state, province, or local place starts from [templates/jurisdiction-decision.md](templates/jurisdiction-decision.md), which asks the same questions of every jurisdiction.
 - **INDEX.md must stay in sync.** A PR adding or retitling a decision updates its line in [INDEX.md](INDEX.md).
 
 ## Writing standards

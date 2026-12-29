@@ -2,9 +2,9 @@
 id: MOD-US-0006
 title: "State Collection Licensing"
 status: Proposed
-version: 0.1
+version: 0.2
 area: module:united-states
-date: 2026-11-12
+date: 2026-12-28
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -94,7 +94,7 @@ Four rows say unclear: Alabama, Louisiana, Massachusetts, and New Mexico. Under 
 - The license and bond requirements of the five inhabited territories, Puerto Rico, Guam, the United States Virgin Islands, American Samoa, and the Northern Mariana Islands, which were not researched. Under HiveAR Design Decision 11 a debt tied to one of them is held until the agency clears the territory.
 - The conditions of each authorization, such as bond amounts, trust accounts, and remittance deadlines, which an authorization record holds as information and whose enforcement is an open question.
 - Licenses for offices and individual collectors, which some states require, for the later versions of HiveAR Design Decision 11.
-- Licenses of a city, such as New York City's, which sit below the state level that pack identifiers reach. How a pack for a city is identified is an open question.
+- Licenses of a city, such as New York City's, which belong to the city's own pack, compliance.us.ny.local_3651000, and to a later decision of this family.
 - The procedure for an agency's suit on an assigned claim, such as appearing through a licensed attorney, which is Boilerplate Pack content for the legal module and not licensing.
 - The conduct rules that some states attach to their licensees and that reach commercial debtors, which belong to the mechanisms for contact and conduct and to later decisions of this family.
 

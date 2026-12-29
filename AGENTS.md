@@ -19,6 +19,7 @@ This repository is prose, not code: the architecture design decisions for the Wa
 - `OPEN-QUESTIONS.md` undecided areas, each with a plain-language framing
 - `PRINCIPLES.md` the principles every decision answers to
 - `skills/contributor-onboarding/` the interview skill and its probes
+- `templates/` the starting point for a decision that states one jurisdiction's rules
 
 ## Editing conventions
 
