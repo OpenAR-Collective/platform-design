@@ -1052,8 +1052,8 @@
     "placement"
    ],
    "lob": [],
-   "answers": 0,
-   "comments": 0,
+   "answers": 1,
+   "comments": 1,
    "related": [
     20,
     43,
@@ -1065,6 +1065,7 @@
     "answer:technical",
     "area:intake",
     "effort:quick",
+    "has-answer",
     "open-question",
     "topic:placement"
    ]
