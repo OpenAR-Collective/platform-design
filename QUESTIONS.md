@@ -46,7 +46,7 @@ Each territory's lines are also in a file of their own, short enough to paste: h
 - #14 | Programming | technical | deep | topic:data-protection | 0 answers | related none | Custom action type sandboxing
 - #15 | Programming | experience, technical | quick | no topic | 0 answers | related none | System-to-system configuration promotion UI
 - #20 | Client management | compliance, experience | quick | topic:data-protection | 0 answers | related none | Contractual data-use restrictions and merge scope
-- #44 | File imports and exports | experience, technical | quick | topic:placement | 0 answers | related #13, #43, #50 | What should a client be told about each record in a placement file?
+- #44 | File imports and exports | experience, technical | quick | topic:placement | 1 answer | related #13, #43, #50 | What should a client be told about each record in a placement file?
 - #45 | Payments, plans, and arrangements | experience, technical | quick | topic:payment-capture | 0 answers | related #1, #46, #47 | When an automatic payment fails, how often should it be retried, and what happens when the retries run out?
 - #46 | Trust accounting, remittance, and client billing | experience, technical | deep | topic:remittance-and-billing | 0 answers | related #45, #48, #50 | How should a payment the debtor sends straight to the client be recorded?
 - #47 | Work queues and debt treatment strategy | experience, technical | quick | topic:collector-performance | 0 answers | related #1, #3, #45, #48 | When a collector promises a debtor a follow-up, how should the system make sure it happens?
