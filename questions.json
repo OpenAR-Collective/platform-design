@@ -42,7 +42,7 @@
    "label": "area:compliance",
    "territory": "Compliance and complaints",
    "file": "questions/compliance.md",
-   "open": 23
+   "open": 22
   },
   {
    "label": "area:legal",
@@ -5764,45 +5764,6 @@
     177,
     189,
     191
-   ],
-   "labels": [
-    "answer:compliance",
-    "answer:experience",
-    "answer:technical",
-    "area:compliance",
-    "effort:deep",
-    "open-question",
-    "topic:holds-and-restrictions"
-   ]
-  },
-  {
-   "number": 175,
-   "title": "When a national rule and a state or provincial rule speak to the same point, which one should govern a debt?",
-   "areas": [
-    "compliance"
-   ],
-   "territories": [
-    "Compliance and complaints"
-   ],
-   "answer": [
-    "compliance",
-    "experience",
-    "technical"
-   ],
-   "effort": [
-    "deep"
-   ],
-   "topics": [
-    "holds-and-restrictions"
-   ],
-   "lob": [],
-   "answers": 0,
-   "comments": 0,
-   "related": [
-    71,
-    143,
-    174,
-    283
    ],
    "labels": [
     "answer:compliance",

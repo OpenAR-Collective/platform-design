@@ -14,7 +14,7 @@ Each territory's lines are also in a file of their own, short enough to paste: h
 - Disputes and validation: area:disputes, 5 open, [questions/disputes.md](questions/disputes.md)
 - Payments, plans, and arrangements: area:payments, 35 open, [questions/payments.md](questions/payments.md)
 - Trust accounting, remittance, and client billing: area:trust, 11 open, [questions/trust.md](questions/trust.md)
-- Compliance and complaints: area:compliance, 23 open, [questions/compliance.md](questions/compliance.md)
+- Compliance and complaints: area:compliance, 22 open, [questions/compliance.md](questions/compliance.md)
 - Legal collections and judgments: area:legal, 13 open, [questions/legal.md](questions/legal.md)
 - Recalls, closures, and returns: area:recalls, 9 open, [questions/recalls.md](questions/recalls.md)
 - Credit reporting: area:credit-reporting, 5 open, [questions/credit-reporting.md](questions/credit-reporting.md)
@@ -177,7 +177,6 @@ Each territory's lines are also in a file of their own, short enough to paste: h
 - #172 | Compliance and complaints | compliance, experience, technical | deep | topic:legal-clocks | 0 answers | related #7, #61, #62, #85, #117, #173, #174 | How should the platform track when the time for suing on a debt runs out, and what should change when it does?
 - #173 | Compliance and complaints | compliance, experience, technical | deep | topic:legal-clocks | 0 answers | related #4, #51, #90, #167, #174, #184, #203 | When a rule requires a notice to the debtor, how should the platform get it out on time, prove its delivery, and count the waiting period that follows?
 - #174 | Compliance and complaints | compliance, experience, technical | deep | topic:holds-and-restrictions | 0 answers | related #7, #87, #139, #172, #177, #189, #191 | How should one check stop every action that a debt's current status forbids, whoever or whatever starts it?
-- #175 | Compliance and complaints | compliance, experience, technical | deep | topic:holds-and-restrictions | 0 answers | related #71, #143, #174, #283 | When a national rule and a state or provincial rule speak to the same point, which one should govern a debt?
 - #176 | Compliance and complaints | compliance, experience, technical | quick | topic:balances-and-interest | 0 answers | related #80, #82, #107, #175, #247 | What should the platform check before it adds a fee or interest to a debt, and what should it record about why?
 - #177 | Compliance and complaints | compliance, experience, technical | deep | topic:holds-and-restrictions | 0 answers | related #7, #51, #65, #66, #172, #174, #200 | What should be checked, and who should sign off, before a debt is sued, sold, or reported to a credit bureau?
 - #178 | Compliance and complaints | compliance, experience, technical | quick | topic:letters-and-notices | 0 answers | related #9, #12, #49, #143, #146, #158, #173 | How should the platform make sure every message to a debtor carries the disclosures its rules require, whoever sends it?
