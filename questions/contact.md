@@ -4,7 +4,6 @@ The open issues labeled open-question and area:contact, one line each, rebuilt a
 
 - #9 | Consumer contact and communications | compliance, technical | deep | topic:letters-and-notices | 0 answers | related none | Generative consumer-facing content
 - #12 | Consumer contact and communications | experience, technical | deep | topic:consent-and-contact | 0 answers | related none | Module roadmap: communications
-- #49 | Consumer contact and communications | experience, technical | quick | topic:consent-and-contact | 0 answers | related #9, #12, #20 | How should the system record the language a debtor wants to be contacted in?
 - #146 | Consumer contact and communications | experience, technical | deep | topic:letters-and-notices | 0 answers | related #9, #49, #147, #148, #178 | How should letter templates be built so that staff, not developers, keep the wording, figures, and disclosures right?
 - #147 | Consumer contact and communications | experience, technical | quick | topic:letters-and-notices | 0 answers | related #9, #15, #143, #146, #148, #178 | Who should approve a change to a letter template, and when should the approved version take effect?
 - #148 | Consumer contact and communications | experience, technical | quick | topic:letters-and-notices | 0 answers | related #52, #146, #147, #159, #239, #247 | What should the system keep as proof of exactly what each letter, email, or text said?

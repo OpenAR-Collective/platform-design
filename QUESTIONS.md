@@ -10,7 +10,7 @@ Each territory's lines are also in a file of their own, short enough to paste: h
 
 - New business intake and placements: area:intake, 13 open, [questions/intake.md](questions/intake.md)
 - Work queues and debt treatment strategy: area:work-queues, 19 open, [questions/work-queues.md](questions/work-queues.md)
-- Consumer contact and communications: area:contact, 27 open, [questions/contact.md](questions/contact.md)
+- Consumer contact and communications: area:contact, 26 open, [questions/contact.md](questions/contact.md)
 - Disputes and validation: area:disputes, 5 open, [questions/disputes.md](questions/disputes.md)
 - Payments, plans, and arrangements: area:payments, 35 open, [questions/payments.md](questions/payments.md)
 - Trust accounting, remittance, and client billing: area:trust, 11 open, [questions/trust.md](questions/trust.md)
@@ -52,7 +52,6 @@ Each territory's lines are also in a file of their own, short enough to paste: h
 - #46 | Trust accounting, remittance, and client billing | experience, technical | deep | topic:remittance-and-billing | 0 answers | related #45, #48, #50 | How should a payment the debtor sends straight to the client be recorded?
 - #47 | Work queues and debt treatment strategy | experience, technical | quick | topic:collector-performance | 0 answers | related #1, #3, #45, #48 | When a collector promises a debtor a follow-up, how should the system make sure it happens?
 - #48 | Collector operations and performance | experience, technical | quick | topic:collector-performance | 0 answers | related #11, #46, #47 | When a payment comes in, which collector should get credit for it?
-- #49 | Consumer contact and communications | experience, technical | quick | topic:consent-and-contact | 0 answers | related #9, #12, #20 | How should the system record the language a debtor wants to be contacted in?
 - #50 | Recalls, closures, and returns | experience, technical | quick | topic:exits | 0 answers | related #4, #5, #43, #44, #46, #51 | When a client recalls a debt, what has to stop, and what still has to happen?
 - #51 | Credit reporting | compliance, experience, technical | quick | topic:holds-and-restrictions | 0 answers | related #12, #13, #50 | What has to happen before a new debt is first reported to a credit bureau?
 - #52 | IT infrastructure and data security | experience, technical | deep | topic:data-protection | 0 answers | related #20 | When a client or auditor asks who looked at a debt, what should the system be able to show?

@@ -18,7 +18,7 @@
    "label": "area:contact",
    "territory": "Consumer contact and communications",
    "file": "questions/contact.md",
-   "open": 27
+   "open": 26
   },
   {
    "label": "area:disputes",
@@ -844,42 +844,6 @@
     "effort:quick",
     "open-question",
     "topic:collector-performance"
-   ]
-  },
-  {
-   "number": 49,
-   "title": "How should the system record the language a debtor wants to be contacted in?",
-   "areas": [
-    "contact"
-   ],
-   "territories": [
-    "Consumer contact and communications"
-   ],
-   "answer": [
-    "experience",
-    "technical"
-   ],
-   "effort": [
-    "quick"
-   ],
-   "topics": [
-    "consent-and-contact"
-   ],
-   "lob": [],
-   "answers": 0,
-   "comments": 3,
-   "related": [
-    9,
-    12,
-    20
-   ],
-   "labels": [
-    "answer:experience",
-    "answer:technical",
-    "area:contact",
-    "effort:quick",
-    "open-question",
-    "topic:consent-and-contact"
    ]
   },
   {
