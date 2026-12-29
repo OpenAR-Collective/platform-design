@@ -650,7 +650,7 @@
    ],
    "lob": [],
    "answers": 1,
-   "comments": 1,
+   "comments": 2,
    "related": [
     4,
     44,
@@ -978,8 +978,8 @@
     "placement"
    ],
    "lob": [],
-   "answers": 0,
-   "comments": 0,
+   "answers": 1,
+   "comments": 1,
    "related": [
     44,
     54,
@@ -992,6 +992,7 @@
     "answer:technical",
     "area:intake",
     "effort:quick",
+    "has-answer",
     "open-question",
     "topic:placement"
    ]
@@ -1054,7 +1055,7 @@
    ],
    "lob": [],
    "answers": 1,
-   "comments": 1,
+   "comments": 2,
    "related": [
     20,
     43,
