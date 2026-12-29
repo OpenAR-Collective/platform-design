@@ -8,7 +8,7 @@ Each line reads: number | territory | who can answer | effort | topic | answers 
 
 Each territory's lines are also in a file of their own, short enough to paste: https://raw.githubusercontent.com/OpenAR-Collective/platform-design/questions-index/questions/AREA.md, where AREA is the area label without its area: prefix.
 
-- New business intake and placements: area:intake, 13 open, [questions/intake.md](questions/intake.md)
+- New business intake and placements: area:intake, 12 open, [questions/intake.md](questions/intake.md)
 - Work queues and debt treatment strategy: area:work-queues, 19 open, [questions/work-queues.md](questions/work-queues.md)
 - Consumer contact and communications: area:contact, 26 open, [questions/contact.md](questions/contact.md)
 - Disputes and validation: area:disputes, 5 open, [questions/disputes.md](questions/disputes.md)
@@ -46,7 +46,6 @@ Each territory's lines are also in a file of their own, short enough to paste: h
 - #14 | Programming | technical | deep | topic:data-protection | 0 answers | related none | Custom action type sandboxing
 - #15 | Programming | experience, technical | quick | no topic | 0 answers | related none | System-to-system configuration promotion UI
 - #20 | Client management | compliance, experience | quick | topic:data-protection | 0 answers | related none | Contractual data-use restrictions and merge scope
-- #43 | New business intake and placements | experience, technical | quick | topic:placement | 1 answer | related #4, #44, #50 | How should a new business load catch a debt that was already placed?
 - #44 | File imports and exports | experience, technical | quick | topic:placement | 0 answers | related #13, #43, #50 | What should a client be told about each record in a placement file?
 - #45 | Payments, plans, and arrangements | experience, technical | quick | topic:payment-capture | 0 answers | related #1, #46, #47 | When an automatic payment fails, how often should it be retried, and what happens when the retries run out?
 - #46 | Trust accounting, remittance, and client billing | experience, technical | deep | topic:remittance-and-billing | 0 answers | related #45, #48, #50 | How should a payment the debtor sends straight to the client be recorded?

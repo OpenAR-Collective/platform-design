@@ -6,7 +6,7 @@
    "label": "area:intake",
    "territory": "New business intake and placements",
    "file": "questions/intake.md",
-   "open": 13
+   "open": 12
   },
   {
    "label": "area:work-queues",
@@ -627,43 +627,6 @@
     "effort:quick",
     "open-question",
     "topic:data-protection"
-   ]
-  },
-  {
-   "number": 43,
-   "title": "How should a new business load catch a debt that was already placed?",
-   "areas": [
-    "intake"
-   ],
-   "territories": [
-    "New business intake and placements"
-   ],
-   "answer": [
-    "experience",
-    "technical"
-   ],
-   "effort": [
-    "quick"
-   ],
-   "topics": [
-    "placement"
-   ],
-   "lob": [],
-   "answers": 1,
-   "comments": 2,
-   "related": [
-    4,
-    44,
-    50
-   ],
-   "labels": [
-    "answer:experience",
-    "answer:technical",
-    "area:intake",
-    "effort:quick",
-    "has-answer",
-    "open-question",
-    "topic:placement"
    ]
   },
   {
