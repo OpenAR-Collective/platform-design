@@ -8,7 +8,7 @@ Each line reads: number | territory | who can answer | effort | topic | answers 
 
 Each territory's lines are also in a file of their own, short enough to paste: https://raw.githubusercontent.com/OpenAR-Collective/platform-design/questions-index/questions/AREA.md, where AREA is the area label without its area: prefix.
 
-- New business intake and placements: area:intake, 12 open, [questions/intake.md](questions/intake.md)
+- New business intake and placements: area:intake, 10 open, [questions/intake.md](questions/intake.md)
 - Work queues and debt treatment strategy: area:work-queues, 19 open, [questions/work-queues.md](questions/work-queues.md)
 - Consumer contact and communications: area:contact, 26 open, [questions/contact.md](questions/contact.md)
 - Disputes and validation: area:disputes, 5 open, [questions/disputes.md](questions/disputes.md)
@@ -54,8 +54,6 @@ Each territory's lines are also in a file of their own, short enough to paste: h
 - #50 | Recalls, closures, and returns | experience, technical | quick | topic:exits | 0 answers | related #4, #5, #43, #44, #46, #51 | When a client recalls a debt, what has to stop, and what still has to happen?
 - #51 | Credit reporting | compliance, experience, technical | quick | topic:holds-and-restrictions | 0 answers | related #12, #13, #50 | What has to happen before a new debt is first reported to a credit bureau?
 - #52 | IT infrastructure and data security | experience, technical | deep | topic:data-protection | 0 answers | related #20 | When a client or auditor asks who looked at a debt, what should the system be able to show?
-- #53 | New business intake and placements | experience, technical | quick | topic:placement | 1 answer | related #44, #54, #57, #59, #225 | How should a placement file be tracked from the moment it arrives until its debts go live?
-- #54 | New business intake and placements | experience, technical | quick | topic:placement | 1 answer | related #44, #53, #56, #60 | Beyond the record count and the net total, what should a placement balance to before it is approved?
 - #55 | New business intake and placements | experience, technical | quick | topic:placement | 1 answer | related #20, #43, #59, #162 | When a new placement names someone you may already hold, should the load link them, and who decides?
 - #56 | New business intake and placements | experience, technical | quick | topic:placement | 0 answers | related #44, #54, #57, #85, #88, #172, #261 | When a record in a placement fails a check, what should happen to it, and which facts must every new debt carry?
 - #57 | New business intake and placements | experience, technical | quick | topic:placement | 0 answers | related #13, #43, #53, #56 | Should a debt that arrives through the API or is keyed by staff pass the same checks as a placement file?

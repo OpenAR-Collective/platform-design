@@ -6,7 +6,7 @@
    "label": "area:intake",
    "territory": "New business intake and placements",
    "file": "questions/intake.md",
-   "open": 12
+   "open": 10
   },
   {
    "label": "area:work-queues",
@@ -920,83 +920,6 @@
     "effort:deep",
     "open-question",
     "topic:data-protection"
-   ]
-  },
-  {
-   "number": 53,
-   "title": "How should a placement file be tracked from the moment it arrives until its debts go live?",
-   "areas": [
-    "intake"
-   ],
-   "territories": [
-    "New business intake and placements"
-   ],
-   "answer": [
-    "experience",
-    "technical"
-   ],
-   "effort": [
-    "quick"
-   ],
-   "topics": [
-    "placement"
-   ],
-   "lob": [],
-   "answers": 1,
-   "comments": 2,
-   "related": [
-    44,
-    54,
-    57,
-    59,
-    225
-   ],
-   "labels": [
-    "answer:experience",
-    "answer:technical",
-    "area:intake",
-    "effort:quick",
-    "has-answer",
-    "open-question",
-    "topic:placement"
-   ]
-  },
-  {
-   "number": 54,
-   "title": "Beyond the record count and the net total, what should a placement balance to before it is approved?",
-   "areas": [
-    "intake"
-   ],
-   "territories": [
-    "New business intake and placements"
-   ],
-   "answer": [
-    "experience",
-    "technical"
-   ],
-   "effort": [
-    "quick"
-   ],
-   "topics": [
-    "placement"
-   ],
-   "lob": [],
-   "answers": 1,
-   "comments": 2,
-   "related": [
-    44,
-    53,
-    56,
-    60
-   ],
-   "labels": [
-    "answer:experience",
-    "answer:technical",
-    "area:intake",
-    "effort:quick",
-    "has-answer",
-    "open-question",
-    "topic:placement"
    ]
   },
   {
