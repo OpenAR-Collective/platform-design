@@ -2,7 +2,7 @@
 id: HIVE-0018
 title: "Debt Identification and Re-Placement"
 status: Proposed
-version: 0.1
+version: 0.2
 area: hivear
 date: 2026-12-29
 supersedes: none
@@ -119,7 +119,7 @@ An incomplete file would look like a mass recall. HiveAR therefore compares each
 
 ## What This Decision Does Not Specify
 
-It does not say how people are matched, which HiveAR Design Decision 2 decides. It does not look for debts that resemble each other under different keys, such as the same person, amount, and date under two account numbers, and it does not match one client's debt with another client's. What a client is told about its records, what a recall stops, how a whole placement is undone, and the states through which a file passes are separate open questions.
+It does not say how people are matched, which HiveAR Design Decision 2 decides. It does not look for debts that resemble each other under different keys, such as the same person, amount, and date under two account numbers, and it does not match one client's debt with another client's. What a recall stops and how a whole placement is undone after it has loaded are separate open questions. Shared Design Decision 6 defines the states through which a file passes, [HiveAR Design Decision 19](HIVE-0019-placement-balancing-and-reconciliation.md) says how a placement balances, and [HiveAR Design Decision 20](HIVE-0020-placement-acknowledgment.md) says what a client is told about its records.
 
 Some jurisdictions or client contracts may allow only one collector for a debt at a time or may require an earlier referral to be canceled first (needs verification by someone with compliance standing). Such a rule is Compliance Pack content or a term of the contract, and the check does not assume it.
 

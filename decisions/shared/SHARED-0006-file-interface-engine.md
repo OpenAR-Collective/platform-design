@@ -2,7 +2,7 @@
 id: SHARED-0006
 title: "File Interface Engine"
 status: Accepted
-version: 2.2
+version: 3.0
 area: shared
 date: 2026-12-29
 supersedes: none
@@ -13,7 +13,7 @@ license: CC-BY-4.0
 
 ## Decision
 
-Wax will include a file interface engine that supports bidirectional data exchange between the platform and external systems. The engine defines a layout definition model for file grammar, a two-phase import pipeline with staging review and approval, an exceptions queue for change import conflicts, an export engine driven by the event store and read models, and a mapping and conditional logic layer shared with the workflow engine. The engine targets any registered aggregate root; it is not restricted to debt records. HiveAR registers AR-specific aggregate types, import category rules, and a mandatory balancing gate as domain contributions to this engine.
+Wax will include a file interface engine that supports bidirectional data exchange between the platform and external systems. The engine defines a layout definition model for file grammar, a two-phase import pipeline with staging review and approval, an exceptions queue for change import conflicts, an export engine driven by the event store and read models, and a mapping and conditional logic layer shared with the workflow engine. The engine keeps every file as it was received, tracks it from its arrival until it is finished, and checks that it arrived whole. An import definition can let its files load without a person after a number of clean files, and people then work only on what failed a check. The engine targets any registered aggregate root; it is not restricted to debt records. HiveAR registers AR-specific aggregate types, import category rules, and a mandatory balancing gate as domain contributions to this engine.
 
 ## Wax Layer: File Interface Infrastructure
 
@@ -35,9 +35,61 @@ The Source File and the Staged Commands
 
 Every change that an import makes is recorded in the event store like any other change and is kept as the rest of it is. The source file and the staged commands are not such changes. The staged commands are a working copy that a reviewer reads before approving the import, and they are not part of the hash chain.
 
-The source file is kept as an encrypted document under [Wax Design Decision 30](../wax/WAX-0030-document-storage.md): its bytes sit outside the database, at the place the agency chose for documents, and its record in the database holds its name, its size, its location, and its content hash, so a changed file can be recognized. It is encrypted under a key of its own, because it covers many people. It is kept until the agency sets a retention period for imported files, and when one is destroyed the record shows that it existed, when it was destroyed, and under which policy. An agency backs up its document store together with the database. The import counts as a record that references its file, so opening the file takes the permission to read the import.
+The source file is kept from the first version, exactly as it was received. The import's record in the database holds the file's name, its size, its location, and its content hash, so a changed file can be recognized. In Wax v1 the bytes sit in a folder outside the database that the agency chooses for imported files, and protecting that folder is the agency's task, in line with the limits that [Wax Design Decision 14](../wax/WAX-0014-encryption-and-data-protection.md) states for v1. From Wax v2 the file is an encrypted document under [Wax Design Decision 30](../wax/WAX-0030-document-storage.md), and the files kept until then are taken in as documents with their hashes checked. It is encrypted under a key of its own, because it covers many people.
+
+A file is kept until the agency sets a retention period for imported files, and when one is destroyed the record shows that it existed, when it was destroyed, and under which policy. An agency backs up its files together with the database. The import counts as a record that references its file, so opening the file takes the permission to read the import. When the agency has to change a file before it can be loaded, the changed version is kept as a second file beside the original, with who changed it and why, and the original is never altered.
 
 The staged commands are cleared from the database once the import is finished, that is, when every command has been applied, skipped, or rejected. The import's own events keep the outcome of each line, and a rejected line can be read in the source file. Until then the staged values are personal data like any other and are encrypted.
+
+Tracking a File
+
+The engine records each file from its arrival and gives it one of these states:
+
+> **RECEIVED**: the file has arrived and is stored.
+>
+> **CHECKING**: the load phase is reading and staging it.
+>
+> **ON HOLD**: a finding about the whole file stopped it.
+>
+> **WAITING FOR APPROVAL**: it passed its checks and a person has to approve it.
+>
+> **APPLYING**: its commands are being applied.
+>
+> **WAITING ON RECORDS**: everything that passed is applied, and some records are held or in the exceptions queue.
+>
+> **FINISHED**: every record is applied, skipped, or rejected.
+>
+> **WITHDRAWN**: a person withdrew it before any of it was applied.
+
+One screen lists every file with its state, its source, its age, and its totals, and leads to its findings and its records. Each change of state is an event. Wax v2 adds the time before a file arrives: a schedule for each import definition, a grace period, a calendar of business days, a state for a file that is expected and one for a file that is late, and an order between files, so that a file waits until another one that it depends on has finished. Until then an agency watches for missing files with its own scheduling tools.
+
+Checking a File
+
+Every check has a stated purpose and one of three severities:
+
+> **ERROR**: stops the file or the record that it concerns.
+>
+> **WARNING**: needs attention. The import definition says, for each warning, whether the file or the record waits for a person or goes ahead with the warning recorded.
+>
+> **NOTICE**: information for the agency, such as a file that contains addresses abroad. It never stops anything.
+
+The engine checks every file before any record is staged for approval:
+
+> **LAYOUT**: the file has the record types, the header, and the trailer that its layout declares, and the header's date and identifiers are what the import definition expects.
+>
+> **COMPLETE LAST ROW**: the last row of the file is whole. A last row that ends before its last required field, or that leaves a quoted value open, shows that the file was cut off partway, and the finding is an error that stops the file. A missing line break after a whole last row is not a finding.
+>
+> **TRAILER**: when the layout declares a trailer, the file ends with one. A missing trailer is an error that stops the file.
+>
+> **REPEATED FILE**: no earlier file of the same source has the same content hash, whatever its name. A repeated file is stopped, and withdrawn files do not count as earlier ones.
+
+A file that is cut off exactly at the end of a row and that has no trailer passes these checks, because nothing in it is broken. A domain layer that needs to catch that case adds a check of its own.
+
+Withdrawing a File and Running It Again
+
+A person with the permission can withdraw a file as long as none of its commands has been applied. The file is kept, and nothing in it takes effect. After the first command has been applied, the import can no longer be withdrawn, and its remaining records are resolved one by one.
+
+When a file was stopped because the layout, the mapping, or another setting was wrong, the agency corrects the setting and runs the same file again from the stored original. Nobody renames it, splits it, or asks for it a second time. The same holds for a held record. A command that was applied is never applied again by a second run.
 
 Exceptions Queue
 
@@ -73,7 +125,17 @@ Wax provides a pre-approval gate hook mechanism for import definitions. A gate r
 
 Auto-Approve Configuration
 
-An auto-approve flag is configurable per import definition. When set, the import bypasses manual staging review and applies the command queue immediately on completion of the load phase. Auto-approve is appropriate for trusted sources with consistent track records where manual review adds no practical value.
+Each import definition says how its files are approved:
+
+> **ALWAYS REVIEWED**: a person approves every file. This is the default.
+>
+> **AFTER CLEAN FILES**: a person approves each file until a number of clean files in a row has been loaded. After that, a file that passes every check is applied as soon as the load phase ends.
+>
+> **AUTOMATIC**: every file that passes every check is applied at once. It suits a source that is already trusted.
+
+The number of clean files is a system parameter, and its default is 4. An import definition can set a number of its own. A file is clean when no finding stopped it, no gate was overridden, and a person approved it without changing the import definition for it. Held records do not make a file unclean, because they concern single records. A file that is not clean starts the count again, and a withdrawn file does not count either way.
+
+A change to the layout or the mapping starts the count again, because the earlier files prove nothing about the new mapping. A file that fails a check after the number has been reached stops and waits for a person, and the import definition stays automatic for the next file. An agency can return a definition to review at any time. An import that is applied without a person goes through the same checks and gates as any other, and its record says that no person approved it.
 
 Aggregate Scope
 
@@ -101,7 +163,7 @@ Change Import is a distinct class, not a subclass of net-new. It produces field 
 
 Mandatory Balancing Gate
 
-The mandatory balancing gate on New Business and Payment imports is implemented as a Wax pre-approval gate hook with HiveAR-provided balancing logic. The gate calculates the actual record count and the net amount total, per currency, from the loaded records and compares them to declared control totals, and each declared amount total states its currency. In a single-currency installation a declared total states none, and the default currency applies. Totals in different currencies are never added together, so a file that holds more than one currency balances in each. The lines of a debt's itemization are informational, so the gate neither counts nor sums them. The control total source is declared on the import definition with three options: a trailer record in the file, a manually entered value at review time, or a companion control file delivered alongside the import file. The approve action is unavailable until the calculated totals match the declared totals. A supervisor with appropriate RBAC privilege may override the gate with a mandatory comment.
+The mandatory balancing gate on New Business and Payment imports is implemented as a Wax pre-approval gate hook with HiveAR-provided balancing logic. The gate calculates the actual record count and the net amount total, per currency, from the loaded records and compares them to declared control totals, and each declared amount total states its currency. In a single-currency installation a declared total states none, and the default currency applies. Totals in different currencies are never added together, so a file that holds more than one currency balances in each. The lines of a debt's itemization are informational, so the gate neither counts nor sums them. The control total source is declared on the import definition with four options: a trailer record in the file, a manually entered value at review time, a companion control file delivered alongside the import file, or none, for a client that sends no totals. With none, the gate compares the loaded records with totals that the engine calculated when it first read the file, and labels them as calculated. The approve action is unavailable until the totals match exactly, and automatic approval stops in the same way. A supervisor with appropriate RBAC privilege may override the gate with a mandatory comment. For placements, [HiveAR Design Decision 19](../hivear/HIVE-0019-placement-balancing-and-reconciliation.md) adds totals for each balance bucket and for people and debts, keeps an overridden difference on a list until it is explained, and shows how the records that were loaded, held, and rejected add up to the file.
 
 This design reflects the industry convention that collection agencies balance new business and payment batches to client-provided control totals. The balancing gate enforces this as a structural control rather than a manual checklist item.
 
@@ -123,11 +185,11 @@ HiveAR provides default post-record trigger registrations for new business and p
 
 ## Implementation Phasing
 
-**Wax v1 (MVP)**: Layout engine and native C# parser. Two-phase import pipeline with staging area, exceptions queue, and three-option resolution. The staged commands cleared once the import is finished. Export engine (delta and inventory). Mapping and conditional logic layer. Post-record trigger interface. Pre-approval gate hook interface. Record checks and held records. Auto-approve configuration. Custom parser registration interface. Schema for import and export definitions. Not included in v1: layout designer UI, mapping designer UI, value translation table management UI.
+**Wax v1 (MVP)**: Layout engine and native C# parser. Two-phase import pipeline with staging area, exceptions queue, and three-option resolution. The staged commands cleared once the import is finished. Export engine (delta and inventory). Mapping and conditional logic layer. Post-record trigger interface. Pre-approval gate hook interface. Record checks and held records. The source file kept as it was received. The states of a file and the screen that lists them, the checks on a whole file, and the three severities. Withdrawing a file and running it again. Auto-approve configuration, with the number of clean files. Custom parser registration interface. Schema for import and export definitions. Not included in v1: layout designer UI, mapping designer UI, value translation table management UI.
 
-**Wax v2**: The source file kept as an encrypted document, and the staged values encrypted, as document storage and the encryption of personal data arrive.
+**Wax v2**: The source file kept as an encrypted document, and the staged values encrypted, as document storage and the encryption of personal data arrive. Schedules for expected files, alerts for late ones, and the order between files, as the job scheduler arrives.
 
-**HiveAR v1 (MVP)**: Import category registrations (net-new base class and four subtypes). Mandatory balancing gate for New Business and Payment imports. Aggregate registrations for debts, entities, and payments. The record checks for debts and for people.
+**HiveAR v1 (MVP)**: Import category registrations (net-new base class and four subtypes). Mandatory balancing gate for New Business and Payment imports, with calculated totals for clients that send none. Aggregate registrations for debts, entities, and payments. The record checks for debts and for people.
 
 **HiveAR v2**: Layout designer UI. Mapping designer UI. Value translation table management UI. Inventory file reconciliation and exception reporting, with the full inventory file and its limits. AR-specific post-record trigger defaults. The optional itemization check at new business import.
 
@@ -146,3 +208,5 @@ HiveAR domain authors adding new aggregate types to the AR platform must registe
 The mapping and conditional logic layer is shared with the workflow engine. Changes to the shared condition evaluator or action dispatch subsystem require review under the Wax contribution threshold, not the HiveAR threshold.
 
 Control totals are declared and compared per currency, and no layout or gate adds amounts of different currencies.
+
+A check that a module adds states its purpose and its severity. No code alters a source file, and no second run of a file applies a command that was already applied.
