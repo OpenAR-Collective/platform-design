@@ -2,7 +2,7 @@
 id: HIVE-0018
 title: "Debt Identification and Re-Placement"
 status: Proposed
-version: 0.2
+version: 0.3
 area: hivear
 date: 2026-12-29
 supersedes: none
@@ -85,7 +85,7 @@ A client may recall a debt and place it again months later. The second placement
 
 The new debt goes to the same person under HiveAR Design Decision 2, where the client permits it, and the collector sees the earlier placements and their history without searching for them. What belongs to the person, such as a request not to be contacted or an attorney who represents the person, applies to the new debt from the moment it exists.
 
-What belonged to the earlier debt alone is a harder question. Which of those facts must follow, and which must not, is an open question in [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md). Until it is answered, a re-placed record is held for a person to look at when its earlier placement had an open dispute, a request about contact that was limited to that debt, or a representative recorded for that debt alone. Every other re-placement goes ahead.
+What belonged to the earlier debt alone is a harder question. Which of those facts must follow, and which must not, is an open question in [OPEN-QUESTIONS.md](../../OPEN-QUESTIONS.md). [HiveAR Design Decision 24](HIVE-0024-facts-that-travel-with-a-debt.md) defines the set of facts that can travel and how they are received. Until it is answered, a re-placed record is held for a person to look at when its earlier placement had an open dispute, a request about contact that was limited to that debt, or a representative recorded for that debt alone. Every other re-placement goes ahead.
 
 ## Matching Later Records
 

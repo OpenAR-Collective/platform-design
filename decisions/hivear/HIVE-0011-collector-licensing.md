@@ -2,9 +2,9 @@
 id: HIVE-0011
 title: "Collector Licensing"
 status: Proposed
-version: 0.3
+version: 0.4
 area: hivear
-date: 2026-12-28
+date: 2026-12-29
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -65,7 +65,7 @@ The requirements that apply to a debt are those of every installed Compliance Pa
 
 The check answers authorized or held. When the answer is held, it names each requirement that is not met and what would meet it, such as a license of a given kind in a given jurisdiction, or, for a jurisdiction whose requirements are not yet researched or are unclear, that the agency must clear it. A held debt is skipped by the work queues and refused by the contact check, and a suit or a referral to counsel is refused for it. A pack can say what else an organization without the authorization may still do, such as accept a payment that the debtor starts, because that answer differs among jurisdictions (needs verification). The check is recorded with the action it precedes, or with the hold, together with the requirements and their versions, the authorization records, the facts it read, and the answer.
 
-What becomes of a held debt is the agency's decision, set by policy: it can stay held while a license is sought, go to a review queue, or be returned to the client. The platform never makes that choice silently.
+The action check of [HiveAR Design Decision 21](HIVE-0021-debt-holds-and-the-action-check.md) reads this answer beside every other hold on the debt, and the hold for a missing authorization keeps the rules of this decision for how it ends. What becomes of a held debt is the agency's decision, set by policy: it can stay held while a license is sought, go to a review queue, or be returned to the client. The platform never makes that choice silently.
 
 ## Where the Check Runs
 

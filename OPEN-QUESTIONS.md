@@ -30,7 +30,7 @@ Version targets indicate when the item is expected to ship, not when the decisio
 
 ### Debt lineage
 
-**Technical:** What travels between the placements of one debt. [HIVE-0018](decisions/hivear/HIVE-0018-debt-identification-and-re-placement.md) makes a re-placement a new debt related to the earlier one, never open at the same time as it. Open is which facts of the earlier debt must follow, such as a dispute, a request about contact limited to that debt, or a representative, which must not, how a rollover from one placement stage to the next is recorded, and what follows a debt that is returned and resold. Display label is Debt Lineage.
+**Technical:** What travels between the placements of one debt. [HIVE-0018](decisions/hivear/HIVE-0018-debt-identification-and-re-placement.md) makes a re-placement a new debt related to the earlier one, never open at the same time as it. Open is which facts of the earlier debt must follow, such as a dispute, a request about contact limited to that debt, or a representative, which must not, how a rollover from one placement stage to the next is recorded, and what follows a debt that is returned and resold. [HIVE-0024](decisions/hivear/HIVE-0024-facts-that-travel-with-a-debt.md) defines the set of facts that can travel and how a holder receives them, and leaves this choice open. Display label is Debt Lineage.
 **From experience:** When a debt leaves and comes back, whether recalled and re-placed, rolled from first to second placement, or returned and resold, what history do you wish traveled with it, and what history must **not** travel with it?
 **Target:** HiveAR v2. Issue: #4.
 
@@ -42,7 +42,7 @@ Version targets indicate when the item is expected to ship, not when the decisio
 
 ### Compliance unit in a grouping hierarchy
 
-**Technical:** When each charge is a debt, which level of the grouping hierarchy a notice that a jurisdiction requires, such as the United States validation notice, a dispute, a cease-communication request, and a payment arrangement attach to, so that a charge-level debt does not multiply notices. The regional rules that bear on this need verification by someone with compliance standing. Builds on [HIVE-0004](decisions/hivear/HIVE-0004-debt-groups.md) and [HIVE-0005](decisions/hivear/HIVE-0005-debt-structure-and-balance-composition.md).
+**Technical:** When each charge is a debt, which level of the grouping hierarchy a notice that a jurisdiction requires, such as the United States validation notice, a dispute, a cease-communication request, and a payment arrangement attach to, so that a charge-level debt does not multiply notices. Until this is answered, a notice under [HIVE-0022](decisions/hivear/HIVE-0022-required-notices-and-waiting-periods.md) and a dispute each belong to one debt. The regional rules that bear on this need verification by someone with compliance standing. Builds on [HIVE-0004](decisions/hivear/HIVE-0004-debt-groups.md) and [HIVE-0005](decisions/hivear/HIVE-0005-debt-structure-and-balance-composition.md).
 **From experience:** When a physician practice or a toll agency places individual charges with you, what do you send the consumer a validation notice for: each charge, each invoice, each visit, or the patient? What happens when the consumer disputes just one charge?
 **Target:** HiveAR v2.
 

@@ -2,7 +2,7 @@
 id: HIVE-0017
 title: "Contact Language and Accessible Formats"
 status: Proposed
-version: 0.2
+version: 0.3
 area: hivear
 date: 2026-12-29
 supersedes: none
@@ -81,7 +81,7 @@ Every call, letter, email, and text message records the language and the format 
 
 ## When a Debt Leaves the Agency
 
-When a debt is returned to the client, sold, or placed with an attorney, the preferences of each person responsible for it go along: the languages, the formats, the source and date of each, and the state of asking. The next holder then does not start over in the wrong language. An inbound placement can carry the same fields. The layout of those files is not decided here.
+When a debt is returned to the client, sold, or placed with an attorney, the preferences of each person responsible for it go along: the languages, the formats, the source and date of each, and the state of asking. The next holder then does not start over in the wrong language. An inbound placement can carry the same fields. They are part of the set of facts that [HiveAR Design Decision 24](HIVE-0024-facts-that-travel-with-a-debt.md) defines.
 
 ## What This Decision Does Not Specify
 

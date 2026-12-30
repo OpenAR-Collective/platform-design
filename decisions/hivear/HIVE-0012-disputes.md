@@ -2,9 +2,9 @@
 id: HIVE-0012
 title: "Disputes"
 status: Proposed
-version: 0.2
+version: 0.3
 area: hivear
-date: 2026-12-27
+date: 2026-12-29
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -67,7 +67,7 @@ The core ships cautious defaults, as the default test of [Wax Design Decision 8]
 
 ## Scope and What Branches Off
 
-This decision defines the dispute object, its scope, and its events. It does not say what a collector must do, stop doing, or provide when a consumer disputes a debt, because those are rules of a jurisdiction and belong in its Compliance Pack. The buckets, their counterparts, and the transfer are defined in HiveAR Design Decision 5. The recorded consumer direction and the way a payment treats an amount in dispute are defined in HiveAR Design Decision 7, and [United States Module Design Decision 4](../modules/united-states/MOD-US-0004-federal-payment-allocation-across-debts.md) describes the United States federal values for them. How a dispute is reported to the credit bureaus belongs to credit reporting, which OPEN-QUESTIONS.md records as an open question.
+This decision defines the dispute object, its scope, and its events. It does not say what a collector must do, stop doing, or provide when a consumer disputes a debt, because those are rules of a jurisdiction and belong in its Compliance Pack. A pack states them on mechanisms that exist elsewhere: a dispute of a given type can start a hold under [HiveAR Design Decision 21](HIVE-0021-debt-holds-and-the-action-check.md), which stops the work that the pack names, and a deadline under [Wax Design Decision 36](../wax/WAX-0036-deadlines.md), by which the answer is owed. The buckets, their counterparts, and the transfer are defined in HiveAR Design Decision 5. The recorded consumer direction and the way a payment treats an amount in dispute are defined in HiveAR Design Decision 7, and [United States Module Design Decision 4](../modules/united-states/MOD-US-0004-federal-payment-allocation-across-debts.md) describes the United States federal values for them. How a dispute is reported to the credit bureaus belongs to credit reporting, which OPEN-QUESTIONS.md records as an open question.
 
 ## Implementation Phasing
 
