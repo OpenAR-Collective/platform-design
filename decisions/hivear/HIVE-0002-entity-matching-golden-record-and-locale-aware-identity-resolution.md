@@ -2,7 +2,7 @@
 id: HIVE-0002
 title: "Entity Matching, Golden Record, and Locale-Aware Identity Resolution"
 status: Accepted
-version: 4.0
+version: 4.1
 area: hivear
 date: 2026-12-29
 supersedes: none
@@ -53,7 +53,7 @@ A blank never matches. Two records that both lack a date of birth have not agree
 
 The reviewer can accept a proposed link, choose another person, or make the party a new person, and gives a reason for anything other than what was proposed. The review shows what the link would bring to the new debt, such as a refusal of contact, an attorney, a bankruptcy, or a death on record. Those facts apply to the new debt from its creation, because linked records are one person. Whether a bankruptcy or a death also bears on a debt that arose after it is a question for a Compliance Pack (needs verification by someone with compliance standing).
 
-A proposal becomes a link only when the debt is created, after the coverage check of [HiveAR Design Decision 13](HIVE-0013-compliance-coverage-for-collections.md). The arriving party keeps a record of its own, linked to the person as any merge is, so a wrong match can be undone. An import that is approved automatically makes the proposed links without a review, and its doubtful records still wait for a person. A party added outside a file, on a screen or through the API, is compared in the same way.
+A proposal becomes a link only when the debt is created, after the coverage check of [HiveAR Design Decision 13](HIVE-0013-compliance-coverage-for-collections.md). The arriving party keeps a record of its own, linked to the person as any merge is, so a wrong match can be undone. The record that has been on file the longest is the canonical survivor of a link made at placement. An import that is approved automatically makes the proposed links without a review, and its doubtful records still wait for a person. A party added outside a file, on a screen or through the API, is compared in the same way.
 
 Whether two records are the same debt is a separate question, which [HiveAR Design Decision 18](HIVE-0018-debt-identification-and-re-placement.md) answers.
 

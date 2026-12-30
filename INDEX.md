@@ -72,6 +72,8 @@ An AI assistant helping with this repository should read this index first, then 
 - **[HIVE-0016](decisions/hivear/HIVE-0016-roles-and-permissions.md)** Roles and Permissions. HiveAR will control access to its commands and queries through the mechanism of Wax Design Decision 18 and add no mechanism of its own.
 - **[HIVE-0017](decisions/hivear/HIVE-0017-contact-language-and-accessible-formats.md)** Contact Language and Accessible Formats. HiveAR will record the language in which a person wants to be spoken to, the language in which the person wants to be written to, and any accessible format the person needs, such as large print, Braille, or audio.
 - **[HIVE-0018](decisions/hivear/HIVE-0018-debt-identification-and-re-placement.md)** Debt Identification and Re-Placement. HiveAR will identify a debt by a debt key, a combination of fields that the agency chooses for each client when the client is set up, such as the client's account number together with the date of service.
+- **[HIVE-0019](decisions/hivear/HIVE-0019-placement-balancing-and-reconciliation.md)** Placement Balancing and Reconciliation. HiveAR will account for every record and every amount in a placement, by balance bucket as well as in total, before the placement loads and again after it has loaded.
+- **[HIVE-0020](decisions/hivear/HIVE-0020-placement-acknowledgment.md)** Placement Acknowledgment. HiveAR will produce an acknowledgment of every placement for the client that sent it, built from what happened to each record and reconciled to the totals that the placement arrived with.
 
 ## Module Decisions: Debt-Purchase
 

@@ -2,9 +2,9 @@
 id: WAX-0030
 title: "Document Storage"
 status: Accepted
-version: 2.0
+version: 2.1
 area: wax
-date: 2026-12-27
+date: 2026-12-29
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -65,7 +65,7 @@ Rich document-management capability, optical character recognition, full-text an
 
 ## Implementation Phasing
 
-**Wax v2 (core):** The document aggregate and lifecycle events, filesystem-or-path and cloud object byte stores, HiveAR-managed and external-reference custody, typed many-to-many references, content-hash integrity, retention classes and legal holds, destruction by byte deletion with a tombstone, the cross-reference most-restrictive destruction rule, application-layer access control, the duplicate-document audit report, and the encryption of imported files.
+**Wax v2 (core):** The document aggregate and lifecycle events, filesystem-or-path and cloud object byte stores, HiveAR-managed and external-reference custody, typed many-to-many references, content-hash integrity, retention classes and legal holds, destruction by byte deletion with a tombstone, the cross-reference most-restrictive destruction rule, application-layer access control, the duplicate-document audit report, and the encryption of imported files. The files that the file interface engine kept in v1 under [Shared Design Decision 6](../shared/SHARED-0006-file-interface-engine.md) are taken in as documents and encrypted.
 
 **Wax v2 enhancement or v3:** Optional encryption of other documents with HiveAR key custody and the asynchronous intake processing pipeline. The timing is low-stakes because the capability is additive.
 
