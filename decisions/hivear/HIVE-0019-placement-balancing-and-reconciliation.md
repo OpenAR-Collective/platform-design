@@ -2,7 +2,7 @@
 id: HIVE-0019
 title: "Placement Balancing and Reconciliation"
 status: Proposed
-version: 0.1
+version: 0.2
 area: hivear
 date: 2026-12-29
 supersedes: none
@@ -15,7 +15,7 @@ Domain input from Trisha Brown, Business Analyst and Project Manager, Collection
 
 ## Decision
 
-HiveAR will account for every record and every amount in a placement, by balance bucket as well as in total, before the placement loads and again after it has loaded. The totals that a placement arrived with never change, and records that are held or rejected are counted against them instead of being taken out of them. No difference is small enough to ignore: an unexplained difference stops the placement, and one that a supervisor lets through stays on a list until somebody explains it. A placement that passes every check loads without a person approving it once its client has sent enough clean files, four unless the agency chooses another number. A batch of debts keyed by hand declares its totals first and balances in the same way.
+HiveAR will account for every record and every amount in a placement, by balance bucket as well as in total, before the placement loads and again after it has loaded. The totals that a placement arrived with never change, and records that are held or rejected are counted against them instead of being taken out of them. No difference is small enough to ignore: an unexplained difference stops the placement, and one that a supervisor lets through stays on a list until somebody explains it. The agency chooses which placements load without a person approving them once they pass every check, and when to begin. A batch of debts keyed by hand declares its totals first and balances in the same way.
 
 ## Why a Net Total Is Not Enough
 
@@ -43,11 +43,11 @@ Some clients send no control totals. The import definition says so, and the gate
 
 ### The Size Check
 
-A file that was cut off exactly at the end of a row has no broken row to find. HiveAR therefore compares each placement of a client that sends no totals with the average of that client's last four clean placements, or of as many as there are, and holds the file for a person when its number of records or its net amount is less than half of that average. The share is a system parameter that a client's settings can override. A client with no clean placement yet has no average, so its file waits for a person. An agency can turn the same check on for any other client, and can add a limit for an unusually large file. The size check asks a question about the business and excuses no difference in the totals.
+A file that was cut off exactly at the end of a row has no broken row to find. HiveAR therefore compares each placement of a client that sends no totals with the average of that client's recent placements, and holds the file for a person when its number of records or its net amount is far below that average. The starting values are the last four placements and half of the average. Both are system parameters that a client's settings can override, and the agency can turn the check off for a client whose files vary widely. A client with no earlier placement has no average, so the check notes that it had nothing to compare and stops nothing. An agency can turn the same check on for any other client, and can add a limit for an unusually large file. The size check asks a question about the business and excuses no difference in the totals.
 
 ## Letting a Difference Through
 
-A supervisor can still override the gate with a comment, as Shared Design Decision 6 provides, because a client sometimes confirms by telephone that its own trailer was wrong. The override releases the file and closes nothing. The difference stays on a list of unexplained differences, with its amount, its bucket, and its age, until a person records the explanation. A file that needed an override is not a clean file.
+A supervisor can still override the gate with a comment, as Shared Design Decision 6 provides, because a client sometimes confirms by telephone that its own trailer was wrong. The override releases the file and closes nothing. The difference stays on a list of unexplained differences, with its amount, its bucket, and its age, until a person records the explanation.
 
 ## The Tally
 
@@ -83,11 +83,11 @@ The incoming consumer record is kept as it arrived, with its source and date, wh
 
 ## Loading Without Approval
 
-Shared Design Decision 6 lets an import definition load automatically after a number of clean files. HiveAR turns that on for placements, and the number is the system parameter defined there, which is 4 by default. A new client's first four clean placements are therefore each approved by a person, and the fifth loads by itself when it passes every check. A client's settings can raise or lower the number, or require approval always, for example because the contract calls for it.
+The agency decides which placements load without a person approving them, and when to start, through the setting of Shared Design Decision 6. The setting belongs to the import definition, so it can differ by client and by kind of file. A client that sends a file every night may be automatic from its second file, and a client that sends two files a year may never be. HiveAR asks for no number of files first, and a change to the mapping does not turn the setting off.
+
+A new import definition starts with a person approving each file, for placements and for payments alike, and the agency can change that default. Where a client's contract calls for approval of every file, a setting of the client says so, and automatic loading cannot be turned on for that client until someone changes it.
 
 A placement that loads by itself passes the same checks as one that a person approves. Its held records wait for a person, and a finding about the whole file stops it.
-
-Payment imports do not load automatically until the agency turns it on for the import definition, because a payment posts money.
 
 ## Batches Keyed by Hand
 
@@ -99,7 +99,7 @@ It does not list the facts that every new debt must carry, and it does not say w
 
 ## Implementation Phasing
 
-**HiveAR v1 (MVP):** Control totals by record type, by people and debts, and by bucket. Calculated totals and the size check for clients that send none. The list of unexplained differences. The tally with its first and running results, the counts of people, and the list of add-on debts. Automatic loading of placements after the set number of clean files. The keyed batch with its declared totals.
+**HiveAR v1 (MVP):** Control totals by record type, by people and debts, and by bucket. Calculated totals and the size check for clients that send none. The list of unexplained differences. The tally with its first and running results, the counts of people, and the list of add-on debts. Automatic loading of placements where the agency turns it on. The keyed batch with its declared totals.
 
 **HiveAR v2:** Alerts about unexplained differences and about held records that have waited too long, as tasks and the job scheduler arrive.
 
