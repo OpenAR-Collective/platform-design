@@ -2,7 +2,7 @@
 id: HIVE-0021
 title: "Debt Holds and the Action Check"
 status: Proposed
-version: 0.1
+version: 0.2
 area: hivear
 date: 2026-12-30
 supersedes: none
@@ -43,7 +43,7 @@ A module can add a kind of action. Interest is not on the list. Whether a balanc
 >
 > **Reason**: the name that people see, such as "waiting for proof of the debt."
 >
-> **What it does**: for each kind of action, whether the action is stopped, allowed, or needs a person's approval. An action that the kind leaves out is stopped.
+> **What it does**: for each kind of action, whether the action is stopped, allowed, or needs a person's approval. An action that the kind leaves out is stopped. A hold that stops contact can name the channels it stops, such as email alone.
 >
 > **What still may go out**: the message types of [HiveAR Design Decision 23](HIVE-0023-required-wording.md) that the hold lets through, and how many of each, such as one letter that confirms a request to stop.
 >
@@ -66,6 +66,8 @@ Compliance Packs, Boilerplate Packs, and agencies define kinds of hold as data. 
 > **A DATE**: a period ran out, such as a waiting period after a notice.
 >
 > **A COMPLETE LIST**: every item that the hold waits for is on record, such as each document on a list.
+>
+> **A FACT THAT CHANGED**: the hold rests on a fact about the debt, such as a kind of debt that may never be reported, and it lasts until that fact is corrected. A rule that forbids an action for good is a hold of this kind.
 >
 > **A PERSON'S DECISION**: someone with the permission for that kind of hold ended it and gave a reason.
 
@@ -125,7 +127,7 @@ It names no reason that the law gives for stopping. It does not say what follows
 
 ## Implementation Phasing
 
-**HiveAR v1 (MVP):** The hold on a debt, on a person on a debt, and on a person, with its kind, its reason, and its history. The kinds of action and the one check on every path that HiveAR itself runs, inside the command handlers. Holds started by a person or by the events that HiveAR records, with pack values applied at setup. Endings by an event, by a calendar date, and by a person. The agency's override setting for each kind of hold, off by default, with its permission and its record. The lists of holds and of waiting work.
+**HiveAR v1 (MVP):** The hold on a debt, on a person on a debt, and on a person, with its kind, its reason, and its history. The kinds of action and the one check on every path that HiveAR itself runs, inside the command handlers. Holds started by a person or by the events that HiveAR records, with pack values applied at setup. Endings by an event, by a calendar date, by a fact that changed, and by a person. The agency's override setting for each kind of hold, off by default, with its permission and its record. The lists of holds and of waiting work.
 
 **HiveAR v2:** Kinds of hold delivered through the pack pipeline and shown where an agency loosened one. Endings by a complete list, as document storage arrives, and by business days, as calendars arrive. The check called by the dialer, texting, email, and letter integrations.
 

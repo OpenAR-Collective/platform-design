@@ -4,7 +4,7 @@ title: "New York City"
 status: Proposed
 version: 0.1
 area: module:united-states
-date: 2026-12-29
+date: 2026-12-30
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -108,7 +108,7 @@ These sections were not read in full and must be before the pack can be verified
 >
 > **Values**: 8:00 a.m. to 9:00 p.m. every day, in Eastern Time, for every channel.
 >
-> **Mechanism**: [HiveAR Design Decision 10](../../hivear/HIVE-0010-contact-windows-frequency-and-permission.md), which reads a window in the person's own zone and cannot yet read one in a zone that the rule fixes.
+> **Mechanism**: [HiveAR Design Decision 10](../../hivear/HIVE-0010-contact-windows-frequency-and-permission.md), as a window in a zone that the rule fixes.
 >
 > **Compared with the parent's rule**: the same hours as the federal rule for a person in the city. For a person who is or may be in another time zone, the federal rule reads the local time and the city's rule reads Eastern Time, and both apply.
 
@@ -132,7 +132,7 @@ These sections were not read in full and must be before the pack can be verified
 >
 > **Values**: ten business days, unless the collector knows of other circumstances.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: [HiveAR Design Decision 21](../../hivear/HIVE-0021-debt-holds-and-the-action-check.md), for a hold on contacting the person that ends when the lawyer consents or the time to answer has passed.
 >
 > **Compared with the parent's rule**: similar to the federal rule, with a number of days that the federal rule does not state.
 
@@ -150,7 +150,7 @@ These sections were not read in full and must be before the pack can be verified
 >
 > **Exception**: the person's prior written consent, given directly to the collector, or a court's permission.
 >
-> **Mechanism**: HiveAR Design Decision 10. A rolling count of seven days satisfies the rule, because it is at least as strict as a period that starts with the first contact. The quiet period needs an end that is a date and not a number of days after the event, which the counter does not have yet.
+> **Mechanism**: HiveAR Design Decision 10, with a period that starts with the first contact and a quiet period that ends with it.
 >
 > **Compared with the parent's rule**: stricter than the federal limit of seven telephone calls in seven days, which counts calls alone.
 
@@ -166,7 +166,7 @@ How the quiet period works together with the replies that are not counted needs 
 >
 > **Values**: permission is required for email, texts, and every other electronic channel. A grant is written, names one address and one debt, and is given to this collector. A contact from the person within 60 days counts as permission for that address. One message that only asks for consent is allowed without permission. A grant from a creditor or an earlier collector does not count for anyone else.
 >
-> **Mechanism**: HiveAR Design Decision 10 for the grant. Permission that comes from a recent contact and expires, and the single message that asks for consent, are not enforced.
+> **Mechanism**: HiveAR Design Decision 10, for the grant, for the permission that comes from a recent contact, and for the single message that asks for consent.
 >
 > **Compared with the parent's rule**: stricter than the federal rule. The state's rule on email consent also applies, and it has no exception for a recent contact.
 
@@ -176,7 +176,7 @@ How the quiet period works together with the replies that are not counted needs 
 >
 > **Source**: 6 RCNY 5-77(b)(5)(v) and (vi).
 >
-> **Mechanism**: HiveAR Design Decision 10 records the refusal. Putting the statement into the message and reading the reply are not enforced.
+> **Mechanism**: HiveAR Design Decision 10 records the refusal, and [HiveAR Design Decision 23](../../hivear/HIVE-0023-required-wording.md) puts the statement into the message. Reading the reply is not enforced.
 >
 > **Compared with the parent's rule**: similar to the federal rule, with more detail.
 
@@ -202,7 +202,7 @@ How the quiet period works together with the replies that are not counted needs 
 >
 > **Values**: ten business days, unless the collector knows of other circumstances.
 >
-> **Mechanism**: HiveAR Design Decision 10, for the refusal. The single letter afterward is not enforced.
+> **Mechanism**: HiveAR Design Decision 10, for the refusal, and HiveAR Design Decision 21, for the single letter that may still go out.
 >
 > **Compared with the parent's rule**: stricter than the federal rule, under which a request to stop all contact must be written.
 
@@ -226,7 +226,7 @@ A refusal takes effect in HiveAR when it is recorded, which is inside the ten da
 >
 > **Values**: 30 days after receipt of the later collector's verification.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 21, for the hold, and [HiveAR Design Decision 24](../../hivear/HIVE-0024-facts-that-travel-with-a-debt.md), for the notice that arrives with a debt.
 >
 > **Compared with the parent's rule**: in addition.
 
@@ -288,7 +288,7 @@ A refusal takes effect in HiveAR when it is recorded, which is inside the ten da
 >
 > **Placement**: the first six items may go on the back only under the heading "Important Additional Consumer Rights Under New York City Law", with a clear reference on the front.
 >
-> **Mechanism**: the amounts come from [HiveAR Design Decision 5](../../hivear/HIVE-0005-debt-structure-and-balance-composition.md). Sending the notice on time is not enforced.
+> **Mechanism**: the amounts come from [HiveAR Design Decision 5](../../hivear/HIVE-0005-debt-structure-and-balance-composition.md). [HiveAR Design Decision 22](../../hivear/HIVE-0022-required-notices-and-waiting-periods.md) covers sending it by mail and on time, and HiveAR Design Decision 23 covers the statements and their place.
 >
 > **Compared with the parent's rule**: in addition to the federal and state notices, and stricter on how the notice is delivered.
 
@@ -330,7 +330,7 @@ The rule requires this statement in the notice, word for word.
 >
 > **Values**: the department's guidance says that a caller must reach a person within 120 seconds.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 23, for putting the details into every message. How fast a person answers is not enforced.
 >
 > **Compared with the parent's rule**: in addition.
 
@@ -340,7 +340,7 @@ The rule requires this statement in the notice, word for word.
 >
 > **Source**: 6 RCNY 5-77(d)(15).
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 23.
 >
 > **Compared with the parent's rule**: stricter than the federal rule, which requires the full statement only in the first communication.
 
@@ -350,7 +350,7 @@ The rule requires this statement in the notice, word for word.
 >
 > **Source**: 6 RCNY 5-77(d)(20).
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 23, as a statement in the script.
 >
 > **Compared with the parent's rule**: in addition. The state's recording law asks for the consent of one party and no announcement.
 
@@ -370,7 +370,7 @@ The rule requires this statement in the notice, word for word.
 >
 > **Source**: 6 RCNY 5-76 and 5-77(b)(1)(iii).
 >
-> **Mechanism**: HiveAR Design Decision 10 counts it. Its content is not enforced.
+> **Mechanism**: HiveAR Design Decision 10 counts it, and HiveAR Design Decision 23 supplies what it must hold. What it may not add is not enforced.
 >
 > **Compared with the parent's rule**: similar to the federal limited-content message.
 
@@ -382,7 +382,7 @@ The rule requires this statement in the notice, word for word.
 >
 > **Source**: 6 RCNY 5-77(e)(9).
 >
-> **Mechanism**: [HiveAR Design Decision 17](../../hivear/HIVE-0017-contact-language-and-accessible-formats.md) holds the record and shows whether the person was asked. Holding collection until it exists is not enforced.
+> **Mechanism**: [HiveAR Design Decision 17](../../hivear/HIVE-0017-contact-language-and-accessible-formats.md) holds the record and shows whether the person was asked. HiveAR Design Decision 21 holds collection until the preference or the attempts to learn it are on record.
 >
 > **Compared with the parent's rule**: in addition.
 
@@ -394,7 +394,7 @@ The rule requires this statement in the notice, word for word.
 >
 > **Values**: five days after the first contact in the language, and 30 days after a request.
 >
-> **Mechanism**: not enforced. HiveAR Design Decision 17 records the language each contact used, which is what a check would read.
+> **Mechanism**: HiveAR Design Decision 17 records the language each contact used, HiveAR Design Decision 22 covers the notice and its deadline, and HiveAR Design Decision 23 covers its text in that language.
 >
 > **Compared with the parent's rule**: stricter than the federal rule, which covers a Spanish notice in stated cases.
 
@@ -404,7 +404,7 @@ The rule requires this statement in the notice, word for word.
 >
 > **Source**: 6 RCNY 5-77(d)(19).
 >
-> **Mechanism**: HiveAR Design Decision 17.
+> **Mechanism**: HiveAR Design Decision 17 and HiveAR Design Decision 24.
 >
 > **Compared with the parent's rule**: in addition.
 
@@ -422,7 +422,7 @@ The rules on stopping collection, on verification, and on the Notice of Unverifi
 >
 > **Values**: no time limit for the person. The collector may assume that the person received the verification five business days after it was sent.
 >
-> **Mechanism**: [HiveAR Design Decision 12](../../hivear/HIVE-0012-disputes.md) records the dispute and holds the amounts. Stopping contact and collection is not enforced.
+> **Mechanism**: [HiveAR Design Decision 12](../../hivear/HIVE-0012-disputes.md) records the dispute and holds the amounts. HiveAR Design Decision 21 stops contact and collection.
 >
 > **Compared with the parent's rule**: stricter than the federal rule, whose stop depends on a written dispute within 30 days. It is also stricter than the state's rule, which covers charged-off debts and whose stop begins with a request for proof.
 
@@ -434,7 +434,7 @@ The rules on stopping collection, on verification, and on the Notice of Unverifi
 >
 > **Values**: 60 days. Verification consists of the signed contract or application, or a document given to the person while the account was active when there is none; for revolving credit, the charge-off statement and the most recent statement that shows a purchase, payment, or balance transfer; records of any earlier settlement; and the final or charge-off statement given to the person. A document created after charge-off, or after debt collection procedures began, does not qualify. A default judgment does not verify a debt.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: [Wax Design Decision 36](../../wax/WAX-0036-deadlines.md). Whether a document qualifies as verification is for a person to judge.
 >
 > **Compared with the parent's rule**: in addition to the federal rule, which sets no deadline. The 60 days match the state's rule for charged-off debts, whose list of documents also asks for the chain of title.
 
@@ -446,7 +446,7 @@ The rules on stopping collection, on verification, and on the Notice of Unverifi
 >
 > **Values**: the notice says that the debt could not be verified in the time allowed; that collection will cease, or for an original creditor that it will cease unless verification is provided; that credit information was furnished and will be marked disputed, where that is so; that the person should keep the notice and may show it to any other collector; that another collector may not resume in the city without verification; and that the notice goes with the account. It is mailed in English and in any other language used with the person. The department publishes a template.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 22, for the notice, HiveAR Design Decision 21, for the hold that follows it, and HiveAR Design Decision 24, for sending it along with the account.
 >
 > **Compared with the parent's rule**: in addition.
 
@@ -456,7 +456,7 @@ The rules on stopping collection, on verification, and on the Notice of Unverifi
 >
 > **Source**: Administrative Code 20-493.2(a), and 6 RCNY 2-190, which was read only in excerpts.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 21.
 >
 > **Compared with the parent's rule**: stricter than the federal rule, because no time limit for the request was seen.
 
@@ -468,7 +468,7 @@ The rules on stopping collection, on verification, and on the Notice of Unverifi
 >
 > **Values**: 30 days, once while the collector has the debt.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 21, for the stop, and Wax Design Decision 36, for the 30 days.
 >
 > **Compared with the parent's rule**: stricter than the federal rule, which requires a written request within 30 days.
 
@@ -480,7 +480,7 @@ The rules on stopping collection, on verification, and on the Notice of Unverifi
 >
 > **Values**: given once with the verification, and one more copy within 30 days of a dispute about a line of the itemization.
 >
-> **Mechanism**: HiveAR Design Decision 5 for the itemization. The deadline is not enforced.
+> **Mechanism**: HiveAR Design Decision 5 for the itemization, and Wax Design Decision 36 for the deadline.
 >
 > **Compared with the parent's rule**: in addition.
 
@@ -520,7 +520,7 @@ No city rule on convenience fees was found.
 >
 > **Values**: five business days. The excerpts list the originating creditor, the agency, the employee, the person, the date, the amount and due date of each payment, the payment address, and the conditions for satisfying the balance.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 22.
 >
 > **Compared with the parent's rule**: in addition to federal law. The state has a similar rule with the same number of days.
 
@@ -536,7 +536,7 @@ A settlement or a payment on an old debt has a condition of its own, below.
 >
 > **Values**: a wait of at least 14 consecutive days after mailing. The notice is in English and any other language used with the person. It carries the statement below and the statement that this is debt collection, and it offers a copy of any validation notice already sent.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 22, for the mailing, the wait, and a returned letter, and HiveAR Design Decision 23, for the statement. Working out whether the time has passed is not enforced.
 >
 > **Compared with the parent's rule**: stricter than the federal rule, which bars suing and requires no notice. The state's rule requires a notice before a payment is accepted and no wait.
 
@@ -560,7 +560,7 @@ The rule requires substantially this statement. Changes that match the state's o
 >
 > **Values**: at least 12 point type in a sharply contrasting color. The notice is mailed again within five days after a conversation, unless one was mailed within the past 30 days.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 23, for the statement, its place, and its type size, and HiveAR Design Decision 22, for mailing it again and for holding a payment until the rules are met. The limit on contact only by telephone or electronic means is not enforced.
 >
 > **Compared with the parent's rule**: in addition to the federal and state rules.
 
@@ -586,7 +586,7 @@ The rule requires substantially this statement. Changes that match the state's o
 >
 > **Values**: 14 consecutive days. The rule leaves out check-writing-history agencies, and a collector that must give, and gives, the notice of negative information under the federal Fair Credit Reporting Act.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 22.
 >
 > **Compared with the parent's rule**: stricter than the federal rule, which accepts one of several kinds of contact.
 
@@ -596,7 +596,7 @@ The rule requires substantially this statement. Changes that match the state's o
 >
 > **Source**: 6 RCNY 5-77(f)(10)(i).
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 21, for a hold on reporting that rests on the kind of debt. What a contract says is not enforced.
 >
 > **Compared with the parent's rule**: stricter than the federal rule. The state also restricts it, as United States Module Design Decision 7 describes.
 
@@ -614,7 +614,7 @@ The one rule found concerns a debt discharged in bankruptcy, which may not be so
 >
 > **Values**: related accounts are those from one hospitalization, or from related treatments by affiliated providers within three months.
 >
-> **Mechanism**: HiveAR Design Decision 12 for the dispute record. The rest is not enforced.
+> **Mechanism**: HiveAR Design Decision 12, for the dispute record, and HiveAR Design Decision 21, for the stop. Finding the related accounts is not enforced.
 >
 > **Compared with the parent's rule**: in addition.
 
@@ -626,7 +626,7 @@ The one rule found concerns a debt discharged in bankruptcy, which may not be so
 >
 > **Values**: a covered medical entity is a health care entity that is tax-exempt or that qualifies for the state's Indigent Care Pool or a similar fund.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 21, for a hold that starts when one of these facts is recorded. Learning the fact is not enforced.
 >
 > **Compared with the parent's rule**: in addition.
 
@@ -638,7 +638,7 @@ The one rule found concerns a debt discharged in bankruptcy, which may not be so
 >
 > **Values**: one business day to tell the placing entity. Related accounts are those from one hospitalization, or from related treatments within six months.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 23, for the statement, HiveAR Design Decision 24, for passing it along, and Wax Design Decision 36, for telling the placing entity. The log is not enforced.
 >
 > **Compared with the parent's rule**: in addition.
 
@@ -662,7 +662,7 @@ The one rule found concerns a debt discharged in bankruptcy, which may not be so
 >
 > **Source**: 6 RCNY 5-77(e)(11).
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 24.
 >
 > **Compared with the parent's rule**: similar to the federal rule, with the added duty to pass the information along.
 
@@ -672,7 +672,7 @@ The one rule found concerns a debt discharged in bankruptcy, which may not be so
 >
 > **Source**: 6 RCNY 5-77(e)(12) and (13).
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 24.
 >
 > **Compared with the parent's rule**: in addition.
 
@@ -736,11 +736,11 @@ No place inside the city was checked for rules of its own.
 
 ## Implementation Phasing
 
-**HiveAR v1 (MVP):** The values that a mechanism already reads are applied at setup, flagged until verified: the license, the contact window, the count of three in seven days, the permissions by channel and kind of contact point, and the refusals. The rules marked not enforced are listed for the agency to follow by hand.
+**HiveAR v1 (MVP):** The values that a mechanism already reads are applied at setup, flagged until verified: the license, the contact window, the count of three in seven days, the permissions by channel and kind of contact point, the refusals, the required statements, the notices and their waits, the holds, and the deadlines that count calendar days. The rules marked not enforced are listed for the agency to follow by hand.
 
-**HiveAR v2:** The pack with its findings, once the pack pipeline of Wax Design Decision 8 arrives, together with the city as a place in the debtor's scope under [HiveAR Design Decision 13](../../hivear/HIVE-0013-compliance-coverage-for-collections.md).
+**HiveAR v2:** The pack with its findings, once the pack pipeline of Wax Design Decision 8 arrives, together with the city as a place in the debtor's scope under [HiveAR Design Decision 13](../../hivear/HIVE-0013-compliance-coverage-for-collections.md). The deadlines that count business days.
 
-**HiveAR v3+:** The rules that wait for the mechanisms below.
+**HiveAR v3+:** The rules that are still marked not enforced, where a mechanism can be built for them.
 
 **Breaking change risk: LOW.** The content is pack data.
 
@@ -748,14 +748,10 @@ No place inside the city was checked for rules of its own.
 
 ## Implications For Contributors
 
-Most of the city's rules are marked not enforced, and nearly all of them wait for the same few mechanisms. None exists yet, and each would serve many jurisdictions.
+Most of the city's rules have a mechanism in the core, and this pack supplies their values. The rules still marked not enforced fall into three groups.
 
-- **A stop on a debt with a reason and a way to end it**: disputes, an open application for medical assistance, a request for the originating creditor's address, and a missing language record all stop collection until something happens.
-- **A deadline that a rule starts**: verification in 60 days, a confirmation in five business days, a notice within five days of a first contact.
-- **A notice that must be sent before an action, with a wait**: old debts and credit reporting both need a mailed notice, 14 days, and a watch for returned mail.
-- **Required content in a letter, a message, or a script**: with the wording, the placement, and the language.
-- **Facts that must travel with a debt**: the language, an unverified dispute, the passing of the time to sue, and a payment or a discharge.
-
-Two smaller gaps belong to HiveAR Design Decision 10: a window stated in a fixed time zone, and a quiet period that ends on a date.
+- **Statements and acts that are forbidden**: no check can read a message or hear a call and be sure that it breaks none of them.
+- **Work outside a single debt**: the notice on the website, the monthly logs, the recordings and their sample, the yearly report, and the notice of a breach.
+- **Judgments that need a person or a mechanism that does not exist yet**: whether the time to sue has passed, which accounts are related to a medical debt, and whether an application for assistance is open when nobody has said so.
 
 No code names the city, a count, or a deadline. Each value belongs to this pack.

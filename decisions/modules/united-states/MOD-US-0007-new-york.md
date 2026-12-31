@@ -4,7 +4,7 @@ title: "New York"
 status: Proposed
 version: 0.1
 area: module:united-states
-date: 2026-12-29
+date: 2026-12-30
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -98,7 +98,7 @@ The rule under Contact Times and Places also covers how often a person is contac
 >
 > **Values**: permission is required for email. A grant is written, names one debt, and is given to this collector, with the affirmation. An electronic signature counts as writing. A grant given to the creditor or to an earlier collector does not appear to count (needs verification).
 >
-> **Mechanism**: HiveAR Design Decision 10 for the grant and its evidence. Holding email until the disclosures are mailed is not enforced.
+> **Mechanism**: HiveAR Design Decision 10 for the grant and its evidence, and [HiveAR Design Decision 22](../../hivear/HIVE-0022-required-notices-and-waiting-periods.md) for holding email until the disclosures are mailed.
 >
 > **Compared with the parent's rule**: stricter. The federal rule accepts other ways to clear an address, and none of them satisfies this rule by itself.
 
@@ -110,7 +110,7 @@ The rule under Contact Times and Places also covers how often a person is contac
 >
 > **Values**: the channel is forbidden. A service is not a social media platform merely because it offers email or direct messages.
 >
-> **Mechanism**: HiveAR Design Decision 10 can require permission for a channel and cannot forbid one outright. Not enforced.
+> **Mechanism**: HiveAR Design Decision 10, as a forbidden channel.
 >
 > **Compared with the parent's rule**: stricter. The federal rule forbids what others can see, and this rule has no exception for a private message.
 
@@ -122,7 +122,7 @@ The rule under Contact Times and Places also covers how often a person is contac
 >
 > **Debts and people it reaches**: any person using such a device, for consumer and commercial debts. Whether it reaches collection calls at all is unsettled and needs verification.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: [HiveAR Design Decision 23](../../hivear/HIVE-0023-required-wording.md), for the statements at the start and the end. Disconnecting the call is not enforced.
 >
 > **Compared with the parent's rule**: in addition. Saying what the call is about can disclose a debt to someone else, which federal law may forbid.
 
@@ -164,7 +164,7 @@ No general state rule was found, so the federal rule stands alone. Three other e
 >
 > **Values**: five days. The first part says that debt collectors, in accordance with the Fair Debt Collection Practices Act, 15 U.S.C. section 1692 et seq., are prohibited from engaging in abusive, deceptive, and unfair debt collection efforts, including but not limited to the use or threat of violence, the use of obscene or profane language, and repeated phone calls made with the intent to annoy, abuse, or harass. The second part is the statement below.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 22, for sending the notice on time, and HiveAR Design Decision 23, for its wording.
 >
 > **Compared with the parent's rule**: in addition, on the same five days as the federal validation notice.
 
@@ -192,7 +192,7 @@ The regulation requires this statement here and in the confirmation of a payment
 >
 > **Values**: four amounts: the total due at charge-off, the interest added since, the other charges and fees added since, and the payments made since.
 >
-> **Mechanism**: [HiveAR Design Decision 5](../../hivear/HIVE-0005-debt-structure-and-balance-composition.md) for the amounts. Sending the notice on time is not enforced.
+> **Mechanism**: [HiveAR Design Decision 5](../../hivear/HIVE-0005-debt-structure-and-balance-composition.md) for the amounts, and HiveAR Design Decision 22 for sending the notice on time.
 >
 > **Compared with the parent's rule**: in addition. The federal itemization may start from any of five dates, and this one always starts at charge-off, so using the charge-off date lets one itemization serve both.
 
@@ -204,7 +204,7 @@ The regulation requires this statement here and in the confirmation of a payment
 >
 > **Effective**: the 180th day after December 19, 2026, which is about June 17, 2027 (needs verification).
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 22, for the notice and its deadline. A person gathers the contract and the list of transactions.
 >
 > **Compared with the parent's rule**: stricter, because none of it waits for a dispute.
 
@@ -254,7 +254,7 @@ The regulation requires this statement here and in the confirmation of a payment
 >
 > **Debts and people it reaches**: creditors, debt buyers, and collectors, for consumer debts, including debts that Part 1 leaves out. Whether it applies to a first contact by telephone needs verification.
 >
-> **Mechanism**: [HiveAR Design Decision 17](../../hivear/HIVE-0017-contact-language-and-accessible-formats.md) records the format that a person asks for. Putting the statement in the first communication is not enforced.
+> **Mechanism**: [HiveAR Design Decision 17](../../hivear/HIVE-0017-contact-language-and-accessible-formats.md) records the format that a person asks for. HiveAR Design Decision 23 puts the statement in the first communication.
 >
 > **Compared with the parent's rule**: in addition.
 
@@ -270,7 +270,7 @@ No state rule was found that requires a collector to ask about, record, or use a
 >
 > **Values**: instructions within 14 days of a spoken dispute, with an effort to explain them in the same conversation, or within 21 days of receiving a written one. Proof within 60 days of the request. There is no limit on how long after the first notice a person may dispute. The proof consists of the signed contract or application, or a document given to the person while the account was active when there is none; the charge-off statement; the complete chain of title with the date of each transfer; and the records of any earlier settlement. For revolving credit, the most recent statement that shows a purchase, a payment, or a balance transfer stands in for the contract.
 >
-> **Mechanism**: [HiveAR Design Decision 12](../../hivear/HIVE-0012-disputes.md) records the dispute, and [Debt Purchase Module Design Decision 1](../debt-purchase/MOD-PURCHASE-0001-chain-of-title-and-ownership-transitions.md) holds the chain of title. The stop and the deadlines are not enforced.
+> **Mechanism**: [HiveAR Design Decision 12](../../hivear/HIVE-0012-disputes.md) records the dispute, and [Debt Purchase Module Design Decision 1](../debt-purchase/MOD-PURCHASE-0001-chain-of-title-and-ownership-transitions.md) holds the chain of title. [HiveAR Design Decision 21](../../hivear/HIVE-0021-debt-holds-and-the-action-check.md) stops collection until the proof is sent, and [Wax Design Decision 36](../../wax/WAX-0036-deadlines.md) keeps the deadlines.
 >
 > **Compared with the parent's rule**: stricter in what must be shown, in accepting a spoken dispute, and in having no 30-day limit. The federal stop begins with a written dispute, and this one begins with a request for proof, so both apply. The department's published answers say that collection may resume once late proof is given, and that being late is still a violation.
 
@@ -284,7 +284,7 @@ No state rule was found that requires a collector to ask about, record, or use a
 >
 > **Values**: 15 days to answer a request. The items include the full contract, every transaction, the itemized interest and fees, every collection letter since the loan began, a log of collection attempts and copies of settlement offers for the last 12 months, and an unbroken chain of assignments.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 21, for a hold that ends when the list of items is complete, and Wax Design Decision 36, for the time to answer a request.
 >
 > **Compared with the parent's rule**: stricter. It is a condition on starting and does not wait for a dispute.
 
@@ -382,7 +382,7 @@ No general state rule was found on how a payment is divided. Three narrow ones w
 >
 > **Values**: 5 business days after the agreement for the confirmation, at least once a quarter for the accounting, and 20 business days after the payment for the satisfaction.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 22, for the confirmations and their deadlines, and HiveAR Design Decision 23, for the statement about protected income. The quarterly accounting is not enforced.
 >
 > **Compared with the parent's rule**: in addition.
 
@@ -446,7 +446,7 @@ Each row gives the years allowed to start a lawsuit on one kind of debt, as read
 >
 > **Values**: the notice makes five points: the collector believes the time may have run, suing would violate federal law, the person may be able to stop a lawsuit by telling the court, the person need not admit or promise to pay, and a payment or an admission may restart the time.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 22, for the notice before a payment, and HiveAR Design Decision 23, for its two texts. Working out whether the time has run is not enforced.
 >
 > **Compared with the parent's rule**: in addition, because the federal rule requires no notice.
 
@@ -462,7 +462,7 @@ Each row gives the years allowed to start a lawsuit on one kind of debt, as read
 >
 > **Values**: no reporting. A card or plan offered specifically for health care counts as medical debt, and an ordinary credit card does not.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 21, for a hold on reporting that rests on the kind of debt.
 >
 > **Compared with the parent's rule**: stricter. A federal agency said in 2025 that federal law preempts state laws of this kind, courts elsewhere have disagreed with one another, and no case about New York's law was found.
 
@@ -492,7 +492,7 @@ Court forms, filing formats, and fees belong to the legal module's Boilerplate P
 >
 > **Debts and people it reaches**: consumer credit transactions, and any plaintiff. The affidavits also cover medical debt when someone other than the provider sues.
 >
-> **Mechanism**: Debt Purchase Module Design Decision 1 for the chain, and HiveAR Design Decision 5 for the amounts. A check before a lawsuit is not enforced.
+> **Mechanism**: Debt Purchase Module Design Decision 1 for the chain, HiveAR Design Decision 5 for the amounts, and HiveAR Design Decision 21 for a hold on suing until the papers are on record.
 >
 > **Compared with the parent's rule**: in addition.
 
@@ -568,7 +568,7 @@ Court forms, filing formats, and fees belong to the legal module's Boilerplate P
 >
 > **Values**: the copy within 10 days of filing. A penalty applies when full satisfaction is not filed within 20 days of full payment.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: Wax Design Decision 36, for the filing, and HiveAR Design Decision 22, for the copy to the debtor.
 >
 > **Compared with the parent's rule**: in addition.
 
@@ -590,7 +590,7 @@ A lender must also send a set notice at least 90 days before it sues on a home l
 >
 > **Contact during and after the review**: the creditor does not contact the person accused, directly or indirectly. It uses only the contact details given with the claim. It gives the claim and those details to no one, a joint account holder included, without written permission.
 >
-> **Mechanism**: HiveAR Design Decision 10 can hold a refusal and a permission for a contact point. The stop, the deadlines, and keeping the claim from other people on the debt are not enforced.
+> **Mechanism**: HiveAR Design Decision 10 can hold a refusal and a permission for a contact point. HiveAR Design Decision 21 stops collection, Wax Design Decision 36 keeps the deadlines, HiveAR Design Decision 22 and HiveAR Design Decision 23 supply the notice, and [HiveAR Design Decision 24](../../hivear/HIVE-0024-facts-that-travel-with-a-debt.md) keeps the claim out of what is passed on. Keeping the claim from other people on the same debt is not enforced.
 >
 > **Compared with the parent's rule**: in addition. No federal rule of this kind is known.
 
@@ -630,7 +630,7 @@ When a person says that a debt is coerced and sends no documents, or too few, th
 >
 > **Values**: 5 business days for the deletion and the notice to the original creditor. No deadline is stated for the review.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 21, for the stop, and Wax Design Decision 36, for the deletion and the notice to the original creditor.
 >
 > **Compared with the parent's rule**: in addition to federal credit reporting law.
 
@@ -658,7 +658,7 @@ When a person says that a debt is coerced and sends no documents, or too few, th
 >
 > **Values**: 6 percent a year.
 >
-> **Mechanism**: HiveAR Design Decision 5, for the interest rate. The rest is not enforced.
+> **Mechanism**: HiveAR Design Decision 5, for the interest rate, and HiveAR Design Decision 21, for a pause in a lawsuit or in collection on a judgment. The rest is not enforced.
 >
 > **Compared with the parent's rule**: wider in who it covers, because the federal law does not reach all state active duty.
 
@@ -676,7 +676,7 @@ No general rule on hardship was found.
 >
 > **Values**: 180 days after the first bill that follows the service, 30 days of notice before referral, and 400 percent of the federal poverty level.
 >
-> **Mechanism**: not enforced.
+> **Mechanism**: HiveAR Design Decision 21, for the hold while an application is open and the hold on suing without consent, HiveAR Design Decision 22, for the notice before referral, and HiveAR Design Decision 24, for the limit on selling. The income level is not enforced.
 >
 > **Compared with the parent's rule**: stricter, and it reaches every general hospital.
 
@@ -756,7 +756,7 @@ Smaller rules were read for other debts (needs verification). A school may not w
 >
 > **Debts and people it reaches**: mostly commercial receivables. Another law can set a different rule for consumers.
 >
-> **Mechanism**: Debt Purchase Module Design Decision 1, for the record of ownership. The notice is not enforced.
+> **Mechanism**: Debt Purchase Module Design Decision 1, for the record of ownership, and HiveAR Design Decision 22, for the notice.
 >
 > **Compared with the parent's rule**: in addition.
 
@@ -880,11 +880,11 @@ The rest of the state's counties, cities, towns, and villages were not checked.
 
 ## Implementation Phasing
 
-**HiveAR v1 (MVP):** The values that a mechanism already reads are applied at setup, flagged until verified: the written consent for email, the interest rates and caps, and the four amounts of the charge-off itemization. The rules marked not enforced are listed for the agency to follow by hand.
+**HiveAR v1 (MVP):** The values that a mechanism already reads are applied at setup, flagged until verified: the written consent for email, the forbidden channel, the interest rates and caps, the four amounts of the charge-off itemization, the required statements, the notices, the holds, and the deadlines that count calendar days. The rules marked not enforced are listed for the agency to follow by hand.
 
-**HiveAR v2:** The pack with its findings, once the pack pipeline of [Wax Design Decision 8](../../wax/WAX-0008-extensibility-construct-nomenclature.md) arrives, and the rest of the local places.
+**HiveAR v2:** The pack with its findings, once the pack pipeline of [Wax Design Decision 8](../../wax/WAX-0008-extensibility-construct-nomenclature.md) arrives, and the rest of the local places. The deadlines that count business days, and the holds that a complete list ends.
 
-**HiveAR v3+:** The rules that wait for the mechanisms below.
+**HiveAR v3+:** The rules that are still marked not enforced, where a mechanism can be built for them.
 
 **Breaking change risk: LOW.** The content is pack data.
 
@@ -892,11 +892,10 @@ The rest of the state's counties, cities, towns, and villages were not checked.
 
 ## Implications For Contributors
 
-Most of these rules are marked not enforced, and they wait for the same few mechanisms that United States Module Design Decision 8 lists: a stop on a debt with a reason and an end, a deadline that a rule starts, a notice that must come before an action, required content in a communication, and facts that travel with a debt. New York adds four needs of its own.
+Some of these rules are still marked not enforced. Many of them forbid a statement or an act that no check can detect, or bind the agency's business as a whole. Others set limits on fees, on payment plans, and on what a judgment can reach, which have no mechanism yet. Three more needs are New York's own.
 
 - **Facts about a debt that decide which rules reach it**: whether credit was extended, whether the seller extended it, whether the debt was charged off, whether a lawsuit is pending, and whether there is a judgment.
 - **The time to sue**: a period chosen by the kind of debt, with the events that pause or restart it.
-- **A channel that is forbidden**: the permission setting can require permission for a channel and cannot rule the channel out.
 - **A claim that must be kept from another person on the same debt**: a joint account holder may be the person whom a coerced debt claim accuses.
 
 No code names the state, a period, an amount, or a deadline. Each value belongs to this pack.
