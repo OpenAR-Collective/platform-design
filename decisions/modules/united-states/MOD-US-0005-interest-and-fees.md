@@ -2,9 +2,9 @@
 id: MOD-US-0005
 title: "Interest and Fees"
 status: Proposed
-version: 0.2
+version: 0.3
 area: module:united-states
-date: 2026-11-12
+date: 2026-12-30
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -24,6 +24,10 @@ A debt's balance is composed of the buckets of [HiveAR Design Decision 5](../../
 A debt collector must not collect any amount unless the agreement creating the debt expressly authorizes it or the law permits it, and "any amount" includes any interest, fee, charge, or expense incidental to the principal obligation (needs verification). The sources are 15 U.S.C. 1692f(1) and 12 CFR 1006.22(b), read on 2026-10-11.
 
 The premise that the unsecured consumer debt module stated, and that this decision moves here, is that interest added after charge-off is an amount the rule bars unless the agreement or the law authorizes it (needs verification). Whether a creditor that stopped adding interest after charge-off can resume it, or a collector can add it for the creditor, depends on the agreement and on state law and needs research of its own (needs verification).
+
+## Charges for a Way of Paying
+
+The same rule reaches an optional fee for paying by telephone or online. Two federal appeals courts have held that a collector may not charge one unless the agreement expressly authorizes it or the law permits it, and one of them said that a separate agreement to pay the fee is not enough (needs verification). The cases are Alexander v. Carrington Mortgage Services, decided by the Fourth Circuit in 2022, and Glover v. Ocwen Loan Servicing, decided by the Eleventh Circuit on February 4, 2025. The second was read on 2026-12-30, and the first is known only through it. The Consumer Financial Protection Bureau's opinion to the same effect was withdrawn on May 12, 2025, and the statute did not change (needs verification).
 
 ## Which Debts This Rule Governs
 
