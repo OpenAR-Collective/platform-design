@@ -2,7 +2,7 @@
 id: MOD-US-0007
 title: "New York"
 status: Proposed
-version: 0.1
+version: 0.2
 area: module:united-states
 date: 2026-12-30
 supersedes: none
@@ -17,7 +17,7 @@ The Compliance Pack compliance.us.ny will carry the rules of the State of New Yo
 
 ## Where This Decision Sits
 
-The state's pack is a child of the federal pack, compliance.us, and under [Wax Design Decision 35](../../wax/WAX-0035-compliance-pack-findings-completeness-and-combination.md) an action must satisfy the rules of both. The federal values that this decision compares against are those of United States Module Design Decisions [1](MOD-US-0001-itemization-date-and-validation-itemization.md), [3](MOD-US-0003-federal-contact-times-call-frequency-and-permission.md), [4](MOD-US-0004-federal-payment-allocation-across-debts.md), and [5](MOD-US-0005-interest-and-fees.md). The rules of New York City are in [United States Module Design Decision 8](MOD-US-0008-new-york-city.md), and they apply on top of these.
+The state's pack is a child of the federal pack, compliance.us, and under [Wax Design Decision 35](../../wax/WAX-0035-compliance-pack-findings-completeness-and-combination.md) an action must satisfy the rules of both. The federal values that this decision compares against are those of United States Module Design Decisions [1](MOD-US-0001-itemization-date-and-validation-itemization.md), [3](MOD-US-0003-federal-contact-times-call-frequency-and-permission.md), [4](MOD-US-0004-federal-payment-allocation-across-debts.md), [5](MOD-US-0005-interest-and-fees.md), and [9](MOD-US-0009-federal-collection-rules.md). The rules of New York City are in [United States Module Design Decision 8](MOD-US-0008-new-york-city.md), and they apply on top of these.
 
 ## What the Rules Reach
 
@@ -788,7 +788,7 @@ No state law was found that lists the documents a seller must hand over when it 
 >
 > **Mechanism**: not enforced.
 >
-> **Compared with the parent's rule**: the federal rule was not compared. A person in another state may be protected by that state's stricter rule.
+> **Compared with the parent's rule**: the same as the federal rule, which also accepts the consent of one party. A person in another state may be protected by that state's stricter rule.
 
 > **Keeping the records of a request for proof**
 >
@@ -816,7 +816,7 @@ These rules protect information about people, whatever kind of debt it relates t
 >
 > **Mechanism**: not enforced.
 >
-> **Compared with the parent's rule**: the federal rule was not compared.
+> **Compared with the parent's rule**: in addition. The federal rule tells the Federal Trade Commission, and for health information the provider, and it requires no notice from the collector to the people affected.
 
 > **Safeguards and disposal**
 >
@@ -828,7 +828,7 @@ These rules protect information about people, whatever kind of debt it relates t
 >
 > **Mechanism**: [Wax Design Decision 14](../../wax/WAX-0014-encryption-and-data-protection.md) for the platform's own protections. The agency's program is not enforced.
 >
-> **Compared with the parent's rule**: the federal rule was not compared.
+> **Compared with the parent's rule**: in addition. The federal rule asks for a written program with more detail and names collection agencies, and this one reaches any business that holds a resident's private information.
 
 > **Social Security numbers**
 >

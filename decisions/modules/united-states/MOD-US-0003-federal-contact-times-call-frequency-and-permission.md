@@ -2,9 +2,9 @@
 id: MOD-US-0003
 title: "Federal Contact Times, Call Frequency, and Permission"
 status: Proposed
-version: 0.1
+version: 0.2
 area: module:united-states
-date: 2026-11-12
+date: 2026-12-30
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -53,7 +53,7 @@ The check of HiveAR Design Decision 10 applies these values as follows. Each cal
 
 ## What These Values Do Not Cover
 
-The federal rule sets no count for email or text messages, though conduct across channels can still be harassment when taken together (needs verification). The source is comment 14(a)-2. An agency that wants a limit on messages sets it in its own rules. Communications with third parties to learn a consumer's location are governed by section 1006.10, and a state's rules, such as its own limits on calls, belong to that state's Compliance Pack. Both are for later decisions.
+The federal rule sets no count for email or text messages, though conduct across channels can still be harassment when taken together (needs verification). The source is comment 14(a)-2. An agency that wants a limit on messages sets it in its own rules. [United States Module Design Decision 9](MOD-US-0009-federal-collection-rules.md) holds the rules on communications with third parties to learn a consumer's location. A state's rules, such as its own limits on calls, belong to that state's Compliance Pack.
 
 ## Contact Permission
 
