@@ -51,6 +51,7 @@ An AI assistant helping with this repository should read this index first, then 
 - **[WAX-0033](decisions/wax/WAX-0033-module-composition-model.md)** Module Composition Model. Wax modules will compose from a shared pool of primitive definitions rather than redefining the primitives they have in common.
 - **[WAX-0034](decisions/wax/WAX-0034-monetary-values-and-currency.md)** Monetary Values and Currency. Wax will represent every monetary value as a typed quantity: an exact decimal amount together with an ISO 4217 currency code, carried together everywhere the value appears, in event payloads, authoritative state tables, read models, and user-defined fields.
 - **[WAX-0035](decisions/wax/WAX-0035-compliance-pack-findings-completeness-and-combination.md)** Compliance Pack Findings, Completeness, and Combination. Every Compliance Pack will record a finding on each subject of a list that the domain layer publishes, and a pack will count as complete for its jurisdiction only when no subject on the list is left unresearched.
+- **[WAX-0036](decisions/wax/WAX-0036-deadlines.md)** Deadlines. Wax will provide a deadline: a record that something must be done to or for one aggregate by a certain date.
 
 ## HiveAR Domain Decisions
 
@@ -74,6 +75,10 @@ An AI assistant helping with this repository should read this index first, then 
 - **[HIVE-0018](decisions/hivear/HIVE-0018-debt-identification-and-re-placement.md)** Debt Identification and Re-Placement. HiveAR will identify a debt by a debt key, a combination of fields that the agency chooses for each client when the client is set up, such as the client's account number together with the date of service.
 - **[HIVE-0019](decisions/hivear/HIVE-0019-placement-balancing-and-reconciliation.md)** Placement Balancing and Reconciliation. HiveAR will account for every record and every amount in a placement, by balance bucket as well as in total, before the placement loads and again after it has loaded.
 - **[HIVE-0020](decisions/hivear/HIVE-0020-placement-acknowledgment.md)** Placement Acknowledgment. HiveAR will produce an acknowledgment of every placement for the client that sent it, built from what happened to each record and reconciled to the totals that the placement arrived with.
+- **[HIVE-0021](decisions/hivear/HIVE-0021-debt-holds-and-the-action-check.md)** Debt Holds and the Action Check. HiveAR will stop work on a debt through a hold, a record that says why work stopped, which actions it stops, and what will end it.
+- **[HIVE-0022](decisions/hivear/HIVE-0022-required-notices-and-waiting-periods.md)** Required Notices and Waiting Periods. HiveAR will know which notices a person is owed, will track each one until it is sent, and will keep back any action that has to wait for one.
+- **[HIVE-0023](decisions/hivear/HIVE-0023-required-wording.md)** Required Wording. HiveAR will keep every statement that a message must carry as a block of its own, separate from the letters, messages, and scripts that use it.
+- **[HIVE-0024](decisions/hivear/HIVE-0024-facts-that-travel-with-a-debt.md)** Facts That Travel With a Debt. HiveAR will send a defined set of facts with every debt that leaves the agency, whether the debt is returned, sold, or placed with an attorney or another agency, and will accept the same set with every debt that arrives.
 
 ## Module Decisions: Debt-Purchase
 

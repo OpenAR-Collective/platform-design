@@ -2,7 +2,7 @@
 id: HIVE-0013
 title: "Compliance Coverage for Collections"
 status: Proposed
-version: 0.3
+version: 0.4
 area: hivear
 date: 2026-12-29
 supersedes: none
@@ -41,21 +41,21 @@ Each row below is one subject, with the questions that its finding answers and t
 | Contact times and places | When and where a person may be contacted | [HiveAR Design Decision 10](HIVE-0010-contact-windows-frequency-and-permission.md) |
 | Contact frequency | How often a person may be contacted, and what counts | HiveAR Design Decision 10 |
 | Permission and channels | Which channels need permission, and how permission is given and withdrawn | HiveAR Design Decision 10 |
-| Requests to stop | What a request to stop or to limit contact does, and what may still be sent | HiveAR Design Decision 10, for the refusal alone |
+| Requests to stop | What a request to stop or to limit contact does, and what may still be sent | HiveAR Design Decision 10, for the refusal, and [HiveAR Design Decision 21](HIVE-0021-debt-holds-and-the-action-check.md), for what stops |
 | Other people | What may be said to anyone other than the debtor, and how a representative changes contact | HiveAR Design Decision 10, for windows, limits, and permissions |
-| Notices | Which notices must be sent, when, and with what content | [HiveAR Design Decision 5](HIVE-0005-debt-structure-and-balance-composition.md), for the itemized amounts |
-| Required and forbidden statements | What a letter, a message, or a call must say or must not say | None yet |
+| Notices | Which notices must be sent, when, and with what content | [HiveAR Design Decision 22](HIVE-0022-required-notices-and-waiting-periods.md), and [HiveAR Design Decision 5](HIVE-0005-debt-structure-and-balance-composition.md), for the itemized amounts |
+| Required and forbidden statements | What a letter, a message, or a call must say or must not say | [HiveAR Design Decision 23](HIVE-0023-required-wording.md), for what must be said |
 | Language and accessible formats | Whether a collector must ask about, record, or use a language or a format | [HiveAR Design Decision 17](HIVE-0017-contact-language-and-accessible-formats.md) |
-| Disputes and proof of the debt | What a dispute stops, what must be provided, and by when | [HiveAR Design Decision 12](HIVE-0012-disputes.md), for the dispute record |
+| Disputes and proof of the debt | What a dispute stops, what must be provided, and by when | [HiveAR Design Decision 12](HIVE-0012-disputes.md), for the dispute record, HiveAR Design Decision 21, for what stops, and [Wax Design Decision 36](../wax/WAX-0036-deadlines.md), for the time to answer |
 | Payment application | How a payment must be applied, and what a payer may direct | [HiveAR Design Decision 7](HIVE-0007-payment-application-and-waterfall.md) |
 | Interest, fees, and charges | What may be added to a debt, including a charge for a way of paying | HiveAR Design Decision 5, for the interest setting |
-| Payment plans and settlements | What an arrangement or a settlement must put in writing or allow | None yet |
-| Old debts | How long a debt may be sued on, what restarts the time, and what a person must be told | None yet |
-| Credit reporting | What must happen before, during, and after a debt is reported | None yet |
-| Lawsuits and judgments | What a collector must have, send, or prove toward the debtor, apart from the court's own procedure | HiveAR Design Decision 11, for the licensing check before a suit |
-| Protected circumstances | What changes with bankruptcy, death, military service, identity theft, or hardship | [HiveAR Design Decision 1](HIVE-0001-entity-data-model-person-business-and-entity-relationships.md), for releasing a person from a debt |
+| Payment plans and settlements | What an arrangement or a settlement must put in writing or allow | HiveAR Design Decision 22, for what must be put in writing |
+| Old debts | How long a debt may be sued on, what restarts the time, and what a person must be told | HiveAR Design Decisions 22 and 23, for what a person must be told |
+| Credit reporting | What must happen before, during, and after a debt is reported | HiveAR Design Decisions 21 and 22, for what stops a report and the notice before one |
+| Lawsuits and judgments | What a collector must have, send, or prove toward the debtor, apart from the court's own procedure | HiveAR Design Decision 11, for the licensing check before a suit, and HiveAR Design Decision 21, for what stops one |
+| Protected circumstances | What changes with bankruptcy, death, military service, identity theft, or hardship | [HiveAR Design Decision 1](HIVE-0001-entity-data-model-person-business-and-entity-relationships.md), for releasing a person from a debt, and HiveAR Design Decision 21, for what stops |
 | Particular kinds of debt | Which kinds of debt, such as medical debt, have rules of their own | HiveAR Design Decision 9, for the properties that a rule reads |
-| Sale and transfer of debt | What must go along with a debt that is sold or assigned, and who must be told | [Debt Purchase Module Design Decision 1](../modules/debt-purchase/MOD-PURCHASE-0001-chain-of-title-and-ownership-transitions.md) |
+| Sale and transfer of debt | What must go along with a debt that is sold or assigned, and who must be told | [HiveAR Design Decision 24](HIVE-0024-facts-that-travel-with-a-debt.md), and [Debt Purchase Module Design Decision 1](../modules/debt-purchase/MOD-PURCHASE-0001-chain-of-title-and-ownership-transitions.md), for the chain of title |
 | Records and recordings | What must be kept, for how long, and what a call recording requires | [Wax Design Decision 13](../wax/WAX-0013-event-chain-integrity-and-tamper-evidence.md), for how long personal data is kept |
 | Privacy and data security | What limits the use of a person's data, and what a breach requires | None yet |
 | Local rules | Whether any county, city, or other local place inside the jurisdiction has rules of its own | The jurisdiction tree of Wax Design Decision 8 |

@@ -2,9 +2,9 @@
 id: HIVE-0010
 title: "Contact Windows, Frequency, and Permission"
 status: Proposed
-version: 0.4
+version: 0.5
 area: hivear
-date: 2026-12-28
+date: 2026-12-29
 supersedes: none
 license: CC-BY-4.0
 ---
@@ -81,7 +81,7 @@ The check answers permitted or not permitted. When the answer is not permitted, 
 
 ## Where the Check Runs
 
-Every path that makes an outbound contact runs the check first: a collector's screen before a manual call or message, the work queues and dialer campaigns of [HiveAR Design Decision 3](HIVE-0003-demographic-history-golden-record-and-contact-intelligence.md) when they choose whom to contact, and the dialer, texting, and email integrations when they send. A Vendor Integration Module that makes contact calls the check and keeps no copy of the rules or the permissions. The licensing check of [HiveAR Design Decision 11](HIVE-0011-collector-licensing.md) runs on the same paths, so a debt held because the organization lacks a required authorization is never contacted. A contact the party starts, such as an inbound call, is not checked, although a rule can count it. When the check blocks a contact, the ways past it are an exception that the rule itself allows, with its evidence on record, and an override where the agency allows overrides.
+Every path that makes an outbound contact runs the check first: a collector's screen before a manual call or message, the work queues and dialer campaigns of [HiveAR Design Decision 3](HIVE-0003-demographic-history-golden-record-and-contact-intelligence.md) when they choose whom to contact, and the dialer, texting, and email integrations when they send. A Vendor Integration Module that makes contact calls the check and keeps no copy of the rules or the permissions. The licensing check of [HiveAR Design Decision 11](HIVE-0011-collector-licensing.md) runs on the same paths, so a debt held because the organization lacks a required authorization is never contacted. A contact the party starts, such as an inbound call, is not checked, although a rule can count it. The holds of [HiveAR Design Decision 21](HIVE-0021-debt-holds-and-the-action-check.md) are read on the same paths, by the check of that decision, which asks this one for a contact. That decision has its own override for the holds that an agency sets for itself, and passing a hold does not pass the checks of this decision. When the check blocks a contact, the ways past it are an exception that the rule itself allows, with its evidence on record, and an override where the agency allows overrides.
 
 ## Overrides
 
@@ -89,7 +89,7 @@ Whether a blocked contact can be overridden in the moment is an agency setting, 
 
 ## Scope and What Branches Off
 
-This decision defines the mechanisms and states no jurisdiction's values. The restrictions that a party places on contact, such as a request to stop, to use only one channel, or not to be contacted at work, are refusals under the contact permission. The language and the accessible format that a party asks for are not permissions. [HiveAR Design Decision 17](HIVE-0017-contact-language-and-accessible-formats.md) records them, shows them to whoever is about to make the contact, and records the language and the format used beside the evidence of the check. This decision does not define the communications module, whose channels and integrations remain on the module roadmap.
+This decision defines the mechanisms and states no jurisdiction's values. The restrictions that a party places on contact, such as a request to stop, to use only one channel, or not to be contacted at work, are refusals under the contact permission. The language and the accessible format that a party asks for are not permissions. [HiveAR Design Decision 17](HIVE-0017-contact-language-and-accessible-formats.md) records them, shows them to whoever is about to make the contact, and records the language and the format used beside the evidence of the check. Each contact also records its message type, which [HiveAR Design Decision 23](HIVE-0023-required-wording.md) defines, so that a rule can tell a collection message from a reply or a required notice. This decision does not define the communications module, whose channels and integrations remain on the module roadmap.
 
 ## Implementation Phasing
 
