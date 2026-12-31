@@ -17,6 +17,7 @@ You do not have to finish. A decision with six subjects answered and the rest ma
 - **Cite the source.** Name the statute, regulation, or case with its section, and the date you read it. A regulator's web page is guidance and not law, so say which one you read.
 - **Flag every rule.** Write "(needs verification)" after each statement of law. Only someone with compliance standing removes the flag, and the decision records who and when.
 - **Say which debts it reaches.** Consumer and commercial debts have separate findings. A rule about one says nothing about the other.
+- **State common facts once.** Where most rules share a definition of the debts and people they reach, a legal force, or an effective date, say so once under a heading such as What the Rules Reach, and leave those fields out of an entry unless it differs.
 - **State the rule and not the advice.** Say what the law requires in plain words. Do not say what an agency should do about it.
 - **Leave out court procedure.** Filing formats, court deadlines, and fee schedules belong to the legal module's Boilerplate Pack.
 - **Do not repeat the national rules.** State only what this jurisdiction adds or changes. Both apply, and the stricter one controls.
