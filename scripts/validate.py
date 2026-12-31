@@ -297,7 +297,9 @@ def check_version_bumps(base_ref):
         if new_v < old_v:
             err(full, 1, f"version went backwards: {old_v[0]}.{old_v[1]} to {new_v[0]}.{new_v[1]}")
         old_d, new_d = decision_section(old_text), decision_section(new_text)
-        if old_d and new_d and old_d != new_d and new_v[0] <= old_v[0]:
+        # A proposal stays at 0.x until it is accepted, so a minor bump is enough for it.
+        proposal = old_v[0] == 0 and new_v[0] == 0 and new_v[1] > old_v[1]
+        if old_d and new_d and old_d != new_d and new_v[0] <= old_v[0] and not proposal:
             err(full, 1, f"Decision section changed without a major version bump (still {new_v[0]}.{new_v[1]})")
 
 

@@ -14,6 +14,7 @@ To cite a decision, use its ID and version, for example "WAX-0006 v1.0". To pin 
 - START-HERE.md gains a path for answering open design questions with an AI assistant, and email to contribute@openarcollective.org replaces Discord as the route for anyone who would rather not use GitHub.
 - The Questions index workflow keeps a one-line-per-question index of the open design questions on the `questions-index` branch and labels a question `has-answer` when an answer block is posted. `scripts/seed_design_questions.py` opens design questions from Markdown drafts.
 - `templates/jurisdiction-decision.md` is a fill-in template for a decision that states the rules of one state, province, or local place, with one finding for each subject on the list of HIVE-0013.
+- The validator accepts a minor version bump when the Decision section of a proposal at 0.x changes, because a proposal reaches 1.0 only when it is accepted.
 
 ## v0.1.0 (2026-08-30)
 

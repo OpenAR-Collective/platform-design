@@ -2,7 +2,7 @@
 id: SHARED-0006
 title: "File Interface Engine"
 status: Accepted
-version: 3.0
+version: 4.0
 area: shared
 date: 2026-12-29
 supersedes: none
@@ -13,7 +13,7 @@ license: CC-BY-4.0
 
 ## Decision
 
-Wax will include a file interface engine that supports bidirectional data exchange between the platform and external systems. The engine defines a layout definition model for file grammar, a two-phase import pipeline with staging review and approval, an exceptions queue for change import conflicts, an export engine driven by the event store and read models, and a mapping and conditional logic layer shared with the workflow engine. The engine keeps every file as it was received, tracks it from its arrival until it is finished, and checks that it arrived whole. An import definition can let its files load without a person after a number of clean files, and people then work only on what failed a check. The engine targets any registered aggregate root; it is not restricted to debt records. HiveAR registers AR-specific aggregate types, import category rules, and a mandatory balancing gate as domain contributions to this engine.
+Wax will include a file interface engine that supports bidirectional data exchange between the platform and external systems. The engine defines a layout definition model for file grammar, a two-phase import pipeline with staging review and approval, an exceptions queue for change import conflicts, an export engine driven by the event store and read models, and a mapping and conditional logic layer shared with the workflow engine. The engine keeps every file as it was received, tracks it from its arrival until it is finished, and checks that it arrived whole. The organization decides for each import definition whether a person approves its files or whether files that pass every check load by themselves, and it can change that choice at any time. The engine targets any registered aggregate root; it is not restricted to debt records. HiveAR registers AR-specific aggregate types, import category rules, and a mandatory balancing gate as domain contributions to this engine.
 
 ## Wax Layer: File Interface Infrastructure
 
@@ -127,15 +127,19 @@ Auto-Approve Configuration
 
 Each import definition says how its files are approved:
 
-> **ALWAYS REVIEWED**: a person approves every file. This is the default.
+> **REVIEWED**: a person approves every file. This is the default for a new import definition.
 >
-> **AFTER CLEAN FILES**: a person approves each file until a number of clean files in a row has been loaded. After that, a file that passes every check is applied as soon as the load phase ends.
->
-> **AUTOMATIC**: every file that passes every check is applied at once. It suits a source that is already trusted.
+> **AUTOMATIC**: a file that passes every check is applied as soon as the load phase ends.
 
-The number of clean files is a system parameter, and its default is 4. An import definition can set a number of its own. A file is clean when no finding stopped it, no gate was overridden, and a person approved it without changing the import definition for it. Held records do not make a file unclean, because they concern single records. A file that is not clean starts the count again, and a withdrawn file does not count either way.
+The organization decides when to switch, for each import definition. A user with the permission can turn automatic loading on or off at any time, before the first file or after the hundredth, and the switch is recorded with who made it and when. The platform requires no number of files first. How much a format can be trusted depends on who sends it, how often, and what is at stake, and the organization knows those things. An organization can also change the default for its new import definitions.
 
-A change to the layout or the mapping starts the count again, because the earlier files prove nothing about the new mapping. A file that fails a check after the number has been reached stops and waits for a person, and the import definition stays automatic for the next file. An agency can return a definition to review at any time. An import that is applied without a person goes through the same checks and gates as any other, and its record says that no person approved it.
+To help with that choice, the screen that holds the setting shows how the recent files of the import definition went: which ones loaded cleanly, which ones stopped and why, and when the layout or the mapping last changed. This is information and never a condition.
+
+A change to the layout or the mapping leaves the setting as it was. The first file after such a change carries a NOTICE that says so, which stops nothing.
+
+A person can also approve a single file in advance, for example a one-off file that should load overnight. The file loads as soon as it has passed every check, or at a time that the person chose, and the import definition keeps its own setting.
+
+A file that fails a check stops and waits for a person, and the import definition stays automatic for the next file. An import that is applied without a person goes through the same checks and gates as any other, and its record says that no person approved it, or who approved it in advance.
 
 Aggregate Scope
 
@@ -185,9 +189,9 @@ HiveAR provides default post-record trigger registrations for new business and p
 
 ## Implementation Phasing
 
-**Wax v1 (MVP)**: Layout engine and native C# parser. Two-phase import pipeline with staging area, exceptions queue, and three-option resolution. The staged commands cleared once the import is finished. Export engine (delta and inventory). Mapping and conditional logic layer. Post-record trigger interface. Pre-approval gate hook interface. Record checks and held records. The source file kept as it was received. The states of a file and the screen that lists them, the checks on a whole file, and the three severities. Withdrawing a file and running it again. Auto-approve configuration, with the number of clean files. Custom parser registration interface. Schema for import and export definitions. Not included in v1: layout designer UI, mapping designer UI, value translation table management UI.
+**Wax v1 (MVP)**: Layout engine and native C# parser. Two-phase import pipeline with staging area, exceptions queue, and three-option resolution. The staged commands cleared once the import is finished. Export engine (delta and inventory). Mapping and conditional logic layer. Post-record trigger interface. Pre-approval gate hook interface. Record checks and held records. The source file kept as it was received. The states of a file and the screen that lists them, the checks on a whole file, and the three severities. Withdrawing a file and running it again. Auto-approve configuration, with the history of recent files beside it, and approving a single file in advance. Custom parser registration interface. Schema for import and export definitions. Not included in v1: layout designer UI, mapping designer UI, value translation table management UI.
 
-**Wax v2**: The source file kept as an encrypted document, and the staged values encrypted, as document storage and the encryption of personal data arrive. Schedules for expected files, alerts for late ones, and the order between files, as the job scheduler arrives.
+**Wax v2**: The source file kept as an encrypted document, and the staged values encrypted, as document storage and the encryption of personal data arrive. Schedules for expected files, alerts for late ones, the order between files, and a chosen time for a file that was approved in advance, as the job scheduler arrives.
 
 **HiveAR v1 (MVP)**: Import category registrations (net-new base class and four subtypes). Mandatory balancing gate for New Business and Payment imports, with calculated totals for clients that send none. Aggregate registrations for debts, entities, and payments. The record checks for debts and for people.
 
